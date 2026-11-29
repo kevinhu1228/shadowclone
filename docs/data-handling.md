@@ -209,3 +209,13 @@ Keep private reports outside public checkouts. Generating or opening the guide m
 With browser file permission, Save review writes annotations into the original HTML.
 The user can attach that file to a coding agent and explicitly request staging through their own workflow.
 Review content never enters learning. Personal staging instructions and voice evidence stay outside the public package.
+
+## Local projects
+
+Creating a project stores its goal, working directory and chosen roles in a private local catalog. Each project has a SQLite history and a library of explicit document revisions. Project storage contains only submitted project content. It does not import native transcripts.
+
+Live session hooks require existing live consent. Attaching a role gives the chosen native session a one-use invitation. Its model can see that invitation and its member key. Stored member keys and invitations use hashes. Member tools need the key on each request. Local project launch needs a separate choice from the owner. The native agent can contact its configured provider.
+
+For an IDE seat, the owner issues a one-time code from the local board or CLI. The code expires in five minutes. The selected agent sees the code when the owner gives it the join instruction. The database stores only its digest. This path needs no live hook or transcript capture.
+
+Project events and documents have no hub or learning route. The local CLI and token-protected loopback board provide owner actions. Turning off live sessions revokes project bindings. Archive preserves the library. The [Projects guide](guides/projects.md) describes removal.

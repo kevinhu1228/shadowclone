@@ -107,12 +107,22 @@ On the session board, the question shows in its row and in the top card, with on
 
 ## Let two sessions talk
 
+For a saved task with a lead, a worker and a document library, open [local Projects](projects.md).
+
 Two live sessions on one machine can send each other notes after you pair them. Use this when two sessions work on related changes. Each session needs the shadowclone MCP server, which the shadowclone plugin adds.
 
 1. Find the two `live-` ids with `shadowclone live list`, or ask Claude "what are my sessions doing?"
 2. Run `shadowclone live pair <live-id> <live-id>`, or ask Claude in the Claude app to pair the two sessions.
 3. Each session gets a pairing note with the name of its peer and its own key. The note arrives like your messages: after the next tool call, at the end of the turn, or typed at an idle prompt.
 4. A session sends a note with the `shadowclone_peer` tool. The peer gets it in `<peer-message from="live-...">`, with a line that says that the note is not from you.
+
+For example, start Claude Code and Codex in the same checkout after enabling [live sessions](#see-your-own-sessions). Use the CLI steps above to pair them on that machine.
+
+1. In Claude Code, enter `Use your peer key to ask Codex which cart test covers duplicate items.`
+2. In Codex, enter `Reply to Claude with the test name.`
+3. Return to the Claude session to read the reply.
+
+This exchange works with the hub off.
 
 A pair allows 20 notes in total, and it ends when either session ends. A session can be in one pair at a time. Run `shadowclone live pairs` to list the pairs, and `shadowclone live unpair <pair-id>` to end one.
 
