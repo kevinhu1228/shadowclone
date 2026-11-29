@@ -1,0 +1,15 @@
+name: Prompt smoke
+
+on: pull_request
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  prompts:
+    uses: theonly1me/agent-evals/.github/workflows/prompt-evals.yml@c0b3830f6397ae8a6b1fbc0e54c15e4446ce0fdd
+    with:
+      settings: '{"model":"gpt-6-luna","selector":"decisions","blocking":false,"maxCostUsd":0.10,"maxCalls":16}'
+    secrets:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
