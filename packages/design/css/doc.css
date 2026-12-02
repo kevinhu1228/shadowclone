@@ -1,0 +1,172 @@
+html[data-theme="cutout"] .small,
+html[data-theme="cutout"] .crumb,
+html[data-theme="cutout"] .message-meta,
+html[data-theme="cutout"] .doc-path,
+html[data-theme="cutout"] .tag {
+  font-family: var(--font-mono);
+}
+
+html[data-theme="cutout"] .needs-item .muted,
+html[data-theme="cutout"] .project-card .muted,
+html[data-theme="cutout"] .doc .muted {
+  color: var(--ink-soft);
+}
+
+html[data-theme="cutout"] .doc {
+  --ink: var(--ink-dark);
+  --ink-2: #463e52;
+  --ink-3: #574f63;
+  --line: rgba(21, 18, 28, 0.28);
+  --line-strong: rgba(21, 18, 28, 0.5);
+  --fill: rgba(75, 47, 176, 0.08);
+  --accent: var(--violet-deep);
+  color: var(--ink-dark);
+  background: var(--paper-warm);
+  border: 0;
+  border-radius: 0;
+  clip-path: var(--cut-card);
+  filter: drop-shadow(7px 7px 0 var(--violet-deep));
+}
+
+html[data-theme="cutout"] .doc-bar {
+  background: #000;
+  color: var(--paper-warm);
+  border-bottom: 3px solid var(--violet);
+}
+
+html[data-theme="cutout"] .doc-block :is(h2, h3) {
+  font-family: var(--font-display);
+  font-size: 26px;
+  letter-spacing: 0.02em;
+  color: #000;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  padding: 0;
+  border-bottom: 4px solid var(--violet);
+}
+
+html[data-theme="cutout"] .doc-block code {
+  color: #24145f;
+  background: rgba(75, 47, 176, 0.12);
+  border-color: rgba(75, 47, 176, 0.35);
+}
+
+html[data-theme="cutout"] .doc .button-ghost,
+html[data-theme="cutout"] .doc .add-block {
+  color: var(--violet-deep);
+}
+
+html[data-theme="cutout"] .doc :is(.muted, .small, .file-intent, .diff, summary) {
+  color: var(--ink-2);
+}
+
+html[data-theme="cutout"] .segmented {
+  border: 2px solid var(--paper-warm);
+  border-radius: 0;
+  background: #000;
+}
+
+html[data-theme="cutout"] .segmented button {
+  height: 28px;
+  box-shadow: none;
+  transform: none;
+  border: 0;
+  color: var(--paper-warm);
+  background: transparent;
+}
+
+html[data-theme="cutout"] .segmented button.is-active {
+  color: #000;
+  background: var(--violet);
+}
+
+html[data-theme="cutout"] .doc .diagram rect {
+  fill: #fff;
+  stroke: #000;
+  stroke-width: 2;
+}
+
+html[data-theme="cutout"] .doc .diagram .is-new rect {
+  fill: var(--lilac);
+  stroke: var(--violet-deep);
+}
+
+html[data-theme="cutout"] .doc .diagram :is(text, .node-title, .node-detail) {
+  fill: #000;
+  color: #000;
+}
+
+html[data-theme="cutout"] .doc .edge-label {
+  fill: var(--ink-soft);
+}
+
+html[data-theme="cutout"] .doc .edge {
+  fill: none;
+  stroke: #000;
+}
+
+html[data-theme="cutout"] .doc-bar {
+  --ink: var(--paper-warm);
+  --ink-2: #b8b0c6;
+  --ink-3: #a39bb1;
+}
+
+html[data-theme="cutout"] .doc-block {
+  border-radius: 0;
+  border: 2px dashed transparent;
+}
+
+html[data-theme="cutout"] .doc-block h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 18px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #000;
+}
+
+html[data-theme="cutout"] .doc .task .check {
+  border: 2px solid #000;
+  background: #fff;
+}
+
+html[data-theme="cutout"] .doc .task.is-done .check {
+  background: var(--violet);
+}
+
+html[data-theme="cutout"] :is(.doc, .doc-body, .doc-block) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+html[data-theme="cutout"] .doc-block :is(p, li) {
+  overflow-wrap: anywhere;
+}
+
+html[data-theme="cutout"] .doc :is(textarea, input:not([type="checkbox"])) {
+  color: var(--ink-dark);
+  background: #fff;
+  border: 2px solid #000;
+}
+
+html[data-theme="cutout"] .doc :is(textarea, input)::placeholder {
+  color: var(--ink-soft);
+}
+
+html[data-theme="cutout"] .doc :is(.files, .code, .conflict pre, .diagram-source pre) {
+  color: var(--ink-dark);
+  background: #fff;
+  border: 2px solid #000;
+  box-shadow: 4px 4px 0 #000;
+}
+
+html[data-theme="cutout"] .doc .files :is(span, small, .muted) {
+  color: var(--ink-soft);
+}
+
+html[data-theme="cutout"] .doc .source-editor {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.6;
+}

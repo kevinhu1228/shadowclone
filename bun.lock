@@ -125,6 +125,9 @@
         "zod": "^4.6.7",
       },
     },
+    "packages/design": {
+      "name": "@shadowclone/design",
+    },
     "packages/environment": {
       "name": "@shadowclone/environment",
       "dependencies": {
@@ -262,6 +265,7 @@
         "@shadowclone/builds": "workspace:*",
         "@shadowclone/clones": "workspace:*",
         "@shadowclone/core": "workspace:*",
+        "@shadowclone/design": "workspace:*",
         "@shadowclone/environment": "workspace:*",
         "@shadowclone/learning": "workspace:*",
         "@shadowclone/projects": "workspace:*",
@@ -275,10 +279,17 @@
       "name": "@shadowclone/tooling",
       "dependencies": {
         "@shadowclone/core": "workspace:*",
+        "@shadowclone/design": "workspace:*",
         "@shadowclone/skills": "workspace:*",
         "prettier": "3.10.1",
         "typescript": "~5.9",
         "zod": "^4.6.7",
+      },
+    },
+    "website": {
+      "name": "@shadowclone/website",
+      "dependencies": {
+        "@shadowclone/design": "workspace:*",
       },
     },
   },
@@ -461,6 +472,8 @@
 
     "@shadowclone/core": ["@shadowclone/core@workspace:packages/core"],
 
+    "@shadowclone/design": ["@shadowclone/design@workspace:packages/design"],
+
     "@shadowclone/environment": ["@shadowclone/environment@workspace:packages/environment"],
 
     "@shadowclone/evals": ["@shadowclone/evals@workspace:evals"],
@@ -490,6 +503,8 @@
     "@shadowclone/tooling": ["@shadowclone/tooling@workspace:tooling"],
 
     "@shadowclone/web": ["@shadowclone/web@workspace:packages/web"],
+
+    "@shadowclone/website": ["@shadowclone/website@workspace:website"],
 
     "@standard-schema/spec": ["@standard-schema/spec@1.1.0", "", {}, "sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w=="],
 
