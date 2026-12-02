@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { Role, Action } from "./browser";
-import { event, getThread, type WorkContext } from "./events";
+import { event, getThread, leadOnly, type WorkContext } from "./events";
+import { isWorker } from "./fields";
 import { projectText } from "./content";
 import { readProject } from "./catalog";
 import { referencedText } from "./grant";
@@ -45,16 +46,29 @@ export function updateAssignment(options: {
     }
     case "thread":
     case "assign": {
-      if (actor === "worker") throw new Error("Only the owner or lead can open a thread.");
+      if (isWorker(actor)) throw new Error("Only the owner or lead can open a thread.");
       if (action.operation === "assign" && (action.revision ?? 1) !== readProject(work).revision)
         throw new Error("Read the current project goal before assigning work.");
-      const recipient = action.operation === "assign" ? "worker" : action.recipient;
+      const recipient = action.recipient ?? (actor === "owner" ? "lead" : "worker");
+      if (actor === "owner" && isWorker(recipient)) throw new Error(leadOnly);
       const seat = db
         .query<{ generation: number; state: string }, [string, Role]>(
           "SELECT generation,state FROM seats WHERE projectId=? AND role=?",
         )
         .get(projectId, recipient);
-      if (!seat || seat.state === "empty") throw new Error("Attach or start the recipient first.");
+      if (!seat || seat.state === "empty") {
+        const ready = db
+          .query<{ role: string }, [string]>(
+            "SELECT role FROM seats WHERE projectId=? AND role!='lead' AND state!='empty' AND state!='disconnected' ORDER BY length(role), role",
+          )
+          .all(projectId)
+          .map((entry) => entry.role);
+        throw new Error(
+          ready.length
+            ? `Attach or start ${recipient} first, or choose a recipient: ${ready.join(", ")}.`
+            : "Attach or start the recipient first.",
+        );
+      }
       const id = randomUUID();
       db.query(
         "INSERT INTO work.threads(id,title,recipient,state,generation) VALUES(?,?,?,?,?)",
