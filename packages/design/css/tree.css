@@ -79,8 +79,8 @@ html[data-theme="cutout"] .map-node-source .map-node-gem {
 }
 
 html[data-theme="cutout"] .map-node-root circle {
-  fill: var(--violet);
-  stroke: #fff;
+  fill: #0b0a10;
+  stroke: var(--violet);
   stroke-width: 3;
 }
 
@@ -149,5 +149,5 @@ html[data-theme="cutout"] .skill-list-item.equipped {
 }
 
 html[data-theme="cutout"] .map-node-root .map-node-mark {
-  filter: brightness(0);
+  filter: none;
 }
