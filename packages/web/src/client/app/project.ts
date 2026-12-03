@@ -6,7 +6,7 @@ import { mountDocument } from "./doc/editor";
 import { needsMarkup, projectNeeds } from "./needs";
 import { renderBoard } from "./board";
 import { liveNowMarkup, watchLiveNow } from "./liveNow";
-import { handoffsMarkup, knowledgeMarkup, overviewMarkup, plansMarkup } from "./projectViews";
+import { handoffsMarkup, knowledgeMarkup, overviewMarkup, plansMarkup, threadsMarkup } from "./projectViews";
 import { type ProjectView, projectLink } from "./route";
 
 const tabs: readonly { readonly view: ProjectView; readonly label: string }[] = [
@@ -17,10 +17,10 @@ const tabs: readonly { readonly view: ProjectView; readonly label: string }[] = 
   { view: "knowledge", label: "Knowledge" },
 ];
 
-function bindRemotes(projectId: string): void {
+function bindFolders(projectId: string): void {
   const endpoint = `/api/projects/${encodeURIComponent(projectId)}`;
   const change = (body: unknown): void => {
-    request({ path: endpoint, body, schema: z.object({ remotes: z.array(z.string()) }) })
+    request({ path: endpoint, body, schema: z.object({ folders: z.array(z.string()) }) })
       .then(() => location.reload())
       .catch(showError);
   };
@@ -28,13 +28,13 @@ function bindRemotes(projectId: string): void {
   if (form instanceof HTMLFormElement)
     form.onsubmit = (event) => {
       event.preventDefault();
-      change({ operation: "link", remote: String(new FormData(form).get("remote") ?? "") });
+      change({ operation: "link", folder: String(new FormData(form).get("folder") ?? "") });
     };
   slot("project-body").addEventListener("click", (event) => {
     if (!(event.target instanceof Element)) return;
     const button = event.target.closest("[data-unlink]");
     if (button instanceof HTMLButtonElement)
-      change({ operation: "unlink", remote: button.dataset.unlink ?? "" });
+      change({ operation: "unlink", folder: button.dataset.unlink ?? "" });
   });
 }
 
@@ -65,7 +65,7 @@ export async function renderProject(options: {
     [summary.projectId, snapshot.decisions.filter((decision) => decision.answer === null).length],
   ]);
   if (options.view === "overview") {
-    const live = { projectId: summary.projectId, remotes: summary.remotes, snapshot };
+    const live = { projectId: summary.projectId, folders: summary.folders, snapshot };
     const index = await request({ path: "/api/projects", schema: projectIndex });
     body.innerHTML = overviewMarkup({
       summary,
@@ -92,10 +92,10 @@ export async function renderProject(options: {
       file: "decisions.md",
       section: "all",
     });
-    bindRemotes(options.id);
+    bindFolders(options.id);
   }
   if (options.view === "sessions") {
-    body.innerHTML = `<section><h2>Handoffs</h2>${handoffsMarkup({ summary, limit: 8 })}</section><h2>Live sessions</h2>`;
+    body.innerHTML = `<section><h2>Handoffs</h2>${handoffsMarkup({ summary, limit: 8 })}</section><section><h2>Threads</h2>${threadsMarkup(summary)}</section><h2>Live sessions</h2>`;
     slot("workspace").hidden = false;
     options.startLive(options.id);
   }

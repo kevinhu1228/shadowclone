@@ -44,8 +44,8 @@ export async function loadSummaries() {
 function card(options: { readonly summary: ContextSummary; readonly waiting: number }): string {
   const { summary, waiting } = options;
   const latest = summary.handoffs[0];
-  const repos = `${summary.remotes.length} ${summary.remotes.length === 1 ? "repo" : "repos"}`;
-  return `<li><a class="project-card" href="${projectLink({ id: summary.projectId })}"><span class="project-card-top"><strong>${escapeHtml(summary.name)}</strong>${waiting ? `<span class="badge">${waiting} for you</span>` : ""}</span><span>${escapeHtml(summary.state ?? summary.goal)}</span><span class="muted small">${latest ? `Last handoff: ${escapeHtml(latest.title)}. ` : ""}${repos}.</span></a></li>`;
+  const folders = `${summary.folders.length} ${summary.folders.length === 1 ? "folder" : "folders"}`;
+  return `<li><a class="project-card" href="${projectLink({ id: summary.projectId })}"><span class="project-card-top"><strong>${escapeHtml(summary.name)}</strong>${waiting ? `<span class="badge">${waiting} for you</span>` : ""}</span><span>${escapeHtml(summary.state ?? summary.goal)}</span><span class="muted small">${latest ? `Last handoff: ${escapeHtml(latest.title)}. ` : ""}${folders}.</span></a></li>`;
 }
 
 const bound = new WeakSet<HTMLElement>();
@@ -81,7 +81,7 @@ function bindQueue(): void {
     if (suggestDismiss) {
       request({
         path: "/api/projects",
-        body: { operation: "dismissSuggestion", remote: suggestDismiss },
+        body: { operation: "dismissSuggestion", folder: suggestDismiss },
         schema: z.unknown(),
       })
         .then(done)
@@ -92,7 +92,7 @@ function bindQueue(): void {
     if (suggestLink && select instanceof HTMLSelectElement)
       request({
         path: `/api/projects/${encodeURIComponent(select.value)}`,
-        body: { operation: "link", remote: suggestLink },
+        body: { operation: "link", folder: suggestLink },
         schema: z.unknown(),
       })
         .then(done)
@@ -117,7 +117,7 @@ export async function renderHome(): Promise<void> {
   const items = [
     ...projectItems,
     ...cloneNeeds(waiting),
-    ...suggestionNeeds({ remotes: suggestions, projects: summaries }),
+    ...suggestionNeeds({ folders: suggestions, projects: summaries }),
   ];
   slot("needs-section").hidden = items.length === 0;
   slot("needs").innerHTML = needsMarkup(items);
