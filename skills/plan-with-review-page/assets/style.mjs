@@ -74,6 +74,13 @@ blockquote { border-left: 4px solid var(--cutout-violet); }
 .panel code { color: #24145f; background: rgba(75, 47, 176, 0.12); }
 .panel .decision { --ink: var(--cutout-paper); --ink-2: #c9c1d6; color: var(--cutout-paper); background: var(--cutout-ink); box-shadow: none; }
 .panel .decision h3, .panel .decision h4 { color: #fff; border: 0; }
-.panel :is(.scroll, .files, .code, .diagram) { background: #fff; box-shadow: 4px 4px 0 #000; }
-.panel .code pre, .panel .diagram pre { color: var(--cutout-ink); }
+.panel :is(.scroll, .diagram) { background: #fff; box-shadow: 4px 4px 0 #000; }
+.panel .diagram pre { color: var(--cutout-ink); }
+.panel :is(.files, .code) { background: var(--cutout-ink); box-shadow: 4px 4px 0 #000; }
+.panel :is(.files li, .code pre) { color: #fff; background: var(--cutout-ink); border-color: rgba(255, 255, 255, 0.14); }
+.panel :is(.files, .decision) code { color: #fff; background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.2); }
+.panel .code pre code { color: #fff; background: none; }
+.panel .files .muted { color: #d9d2e6; }
+main, .panel { grid-template-columns: minmax(0, 1fr); }
+.files li > * { min-width: 0; overflow-wrap: anywhere; }
 `;

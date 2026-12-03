@@ -211,7 +211,8 @@
     "assets/markdown.mjs": ["5d81093ad21e822f2cc7cfe18fb1918afb08a653609a6e058e32bf4fe56471c0"],
     "assets/style.mjs": [
       "457aba9b5c29759f0f97b4e412f8fb959b5a0e7b8e6f6c31962d1d0bc40fcb93",
-      "ad69e49e796bb392fdbbd6d6d070b975c4a39f83b9e58ab6e924ec6d4119798a"
+      "ad69e49e796bb392fdbbd6d6d070b975c4a39f83b9e58ab6e924ec6d4119798a",
+      "f3fb5376e22145a71c803d43fa25ee2aa7c3fe68c8201c98404dd591bb39b792"
     ],
     "scripts/render.mjs": ["6cb22a2d33a6b17a802f87ba41e3525ea0cc906f30dbfd789cdae367b15d1ba6"],
     "assets/fonts/cutout.mjs": ["a1019c909c14b9d2a30f7d05a182d3dad4b1812629e05e03c52407013f28bfa2"],
