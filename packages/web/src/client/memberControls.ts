@@ -28,7 +28,7 @@ export function addWorkerRow(options: { readonly mutate: Mutate }): HTMLElement 
     element("strong", "More workers"),
     element(
       "p",
-      "New Claude Code and Codex sessions in a linked repository join on their own. Add a seat to launch one or to get an IDE agent code.",
+      "The lead starts Claude Code and Codex workers with shadowclone project spawn. Add a seat here to attach a running session, start one, or get an IDE agent code.",
     ),
     ...engines.map((entry) => button({ label: entry.label, run: () => options.mutate({ operation: "addWorker", engine: entry.engine }) })),
   );
