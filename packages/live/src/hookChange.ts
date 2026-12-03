@@ -36,6 +36,7 @@ export type HookContext = {
   readonly gitFacts: (cwd: string) => Promise<GitFacts>;
   readonly typeText: TypeText;
   readonly taskBriefs?: LiveTaskBriefs;
+  readonly agentProcess?: () => number | null;
   readonly projectNotice?: (input: {
     record: LiveRecord;
     event: string;

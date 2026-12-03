@@ -3,6 +3,7 @@ export { livePaths, type LivePaths } from "./paths";
 export { liveBriefKinds, liveIdPattern, liveQuestionIdPattern, pairIdPattern } from "./board";
 
 export { liveId, type LiveEngine, type LiveRecord, type Surface } from "./record";
+export { agentProcess } from "./agentProcess";
 
 export { handleLiveHook, runLiveHook } from "./hook";
 

@@ -7,6 +7,7 @@ import {
   taskBriefsCommand,
 } from "./liveBriefs";
 import {
+  agentProcess,
   handleLiveHook,
   livePaths,
   livePairLines,
@@ -60,6 +61,7 @@ async function hook(arguments_: readonly string[]): Promise<void> {
       environment: process.env,
       gitFacts: readGitFacts,
       typeText: terminalTyper(),
+      agentProcess: () => agentProcess({ engine, environment: process.env }),
       projectNotice: ({ record, event, cwd }) => {
         followProjectSession({
           ...projectStore(),

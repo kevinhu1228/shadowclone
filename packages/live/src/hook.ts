@@ -116,10 +116,13 @@ export async function handleLiveHook(options: {
     surface: surfaceFrom(context.environment),
   };
 
+  const pid =
+    input.data.hook_event_name === "SessionStart" || base.pid === undefined ? (context.agentProcess?.() ?? base.pid) : base.pid;
   const record = await withOpenQuestion({
     paths: context.paths,
     record: {
       ...base,
+      ...(pid === undefined ? {} : { pid }),
       ...(facts === null
         ? {}
         : { repository: facts.repository ?? path.basename(cwd), branch: facts.branch }),

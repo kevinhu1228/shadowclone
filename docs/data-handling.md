@@ -159,7 +159,7 @@ A machine that joins a hub writes `~/.shadowclone/hub/link.json` (mode 0600) wit
 
 ## Live sessions
 
-`shadowclone live enable` sets `remote.live-sessions` in `config.toml` and adds hooks to `~/.claude/settings.json` and `~/.codex/hooks.json`. It keeps your own hooks. The hooks write one file for each session in `~/.shadowclone/live/` (mode 0700, files 0600). The summary is the last assistant message through `redactSecrets`, at most 2 KB. A permission prompt adds its redacted notification text.
+`shadowclone live enable` sets `remote.live-sessions` in `config.toml` and adds hooks to `~/.claude/settings.json` and `~/.codex/hooks.json`. It keeps your own hooks. The hooks write one file for each session in `~/.shadowclone/live/` (mode 0700, files 0600). The file keeps the process id of the agent: `CLAUDE_PID` for Claude Code, or the outermost `codex` process above the hook for Codex. When that process stops, the session list marks the session ended. The process id stays on the machine. The summary is the last assistant message through `redactSecrets`, at most 2 KB. A permission prompt adds its redacted notification text.
 
 The hub and joined machines send the list and the summaries to each approved client. The hub also sends them as typed rows for the session board, with the same fields as the text. The board view runs in the sandbox of the client host and has no network access. A message that you send waits in `live-<id>.inbox.jsonl` until a hook delivers it. For an idle session, shadowclone types it into the tmux pane or cmux surface instead. A finished session record stays for 1 day. `live disable` removes the hooks and the folder.
 

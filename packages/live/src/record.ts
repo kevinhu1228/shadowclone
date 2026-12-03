@@ -24,6 +24,7 @@ export const liveRecordSchema = z.object({
   summary: z.string(),
   attention: z.string().nullable(),
   surface: surfaceSchema.nullable(),
+  pid: z.number().int().positive().optional(),
 });
 
 export type LiveRecord = z.infer<typeof liveRecordSchema>;
