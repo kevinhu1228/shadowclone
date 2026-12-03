@@ -17,8 +17,23 @@ export type Store = { directory: string };
 export type Workspace = { db: Database; projectId: string; folder: string };
 export const projectIdSchema = z.uuid();
 
+const blockedWriteCodes = new Set(["EPERM", "EACCES", "EROFS"]);
+
+function writableStore(options: { readonly directory: string; readonly run: () => void }): void {
+  try {
+    options.run();
+  } catch (error) {
+    const code = error instanceof Error && "code" in error ? String(error.code) : "";
+    if (!blockedWriteCodes.has(code)) throw error;
+    throw new Error(
+      `shadowclone cannot write to ${options.directory} (${code}). A sandbox can block this folder. Run the command outside the sandbox, or allow writes to this folder.`,
+      { cause: error },
+    );
+  }
+}
+
 export function privateDirectory(directory: string): void {
-  mkdirSync(directory, { recursive: true, mode: 0o700 });
+  writableStore({ directory, run: () => mkdirSync(directory, { recursive: true, mode: 0o700 }) });
   const stat = lstatSync(directory);
   if (!stat.isDirectory() || (stat.mode & 0o077) !== 0)
     throw new Error("Projects needs a private local storage directory.");
@@ -30,12 +45,10 @@ function privateDatabase(file: string): void {
     if (stat && (!stat.isFile() || stat.nlink !== 1 || (stat.mode & 0o077) !== 0))
       throw new Error("Invalid private project database.");
   }
-  const descriptor = openSync(
-    file,
-    constants.O_RDWR | constants.O_CREAT | constants.O_NOFOLLOW,
-    0o600,
-  );
-  closeSync(descriptor);
+  writableStore({
+    directory: path.dirname(file),
+    run: () => closeSync(openSync(file, constants.O_RDWR | constants.O_CREAT | constants.O_NOFOLLOW, 0o600)),
+  });
   const stat = lstatSync(file);
   if (!stat.isFile() || stat.nlink !== 1 || (stat.mode & 0o077) !== 0)
     throw new Error("Invalid private project database.");
