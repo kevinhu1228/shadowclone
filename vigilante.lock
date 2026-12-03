@@ -85,6 +85,12 @@ powers = [
     "oidc",
 ]
 
+[ci.".github/workflows/rerun-unstarted-jobs.yml"]
+powers = [
+    "token_write:actions",
+    "untrusted_trigger:workflow_run",
+]
+
 [ci.".github/workflows/shadowclone-relay.yml"]
 powers = [
     "token_write:actions",
