@@ -23,7 +23,7 @@ The repository is a Bun workspace. Each package is `@shadowclone/<name>` and has
 | [`harness`](../../packages/harness/AGENTS.md)         | Repository harness for `init --repo` and `check`     |
 | [`bot`](../../packages/bot/AGENTS.md)                 | GitHub Actions bot setup and workflows               |
 | [`clones`](../../packages/clones/AGENTS.md)           | Clones on a machine that the owner owns              |
-| [`projects`](../../packages/projects/AGENTS.md) | Local project history, context folders, linked remotes, participant identity and delivery |
+| [`projects`](../../packages/projects/AGENTS.md) | Local project history, context folders, project folders, thread pointers, participant identity and delivery |
 | [`web`](../../packages/web/AGENTS.md)                 | Local projects pages, skill tree, settings, voice capture, and skill drafts |
 | [`mcp`](../../packages/mcp/AGENTS.md)                 | MCP server                                           |
 | [`hub`](../../packages/hub/AGENTS.md)                 | Remote MCP server with OAuth and the session board   |
@@ -99,7 +99,8 @@ flowchart LR
     Agents --> Sources
     LocalOwner["Owner CLI or loopback Projects board"] --> Projects["projects: local threads, tasks and documents"]
     Agents -- "session-bound local MCP" --> Projects
-    Projects -- "context path at session start" --> Agents
+    Projects -- "context path for each project of the session folder" --> Agents
+    Agents -- "project join on owner or lead request" --> Projects
     Agents -- "read and write Markdown" --> Context["Project context folder: private local Git"]
     Projects -- "owner-authorized tmux launch" --> Agents
     Diff["Pull request diff and base standards"] --> Judge["review: rules, checks, model"]

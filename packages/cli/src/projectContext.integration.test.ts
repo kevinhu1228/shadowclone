@@ -12,13 +12,6 @@ async function sandbox() {
   const other = path.join(home, "other");
   await mkdir(shop);
   await mkdir(other);
-  for (const [directory, origin] of [
-    [shop, "git@github.com:Example/Shop.git"],
-    [other, "https://github.com/example/other.git"],
-  ] as const) {
-    Bun.spawnSync(["git", "-C", directory, "init", "--quiet"]);
-    Bun.spawnSync(["git", "-C", directory, "remote", "add", "origin", origin]);
-  }
   async function command(options: { readonly cwd: string; readonly args: readonly string[]; readonly input?: string }) {
     const child = Bun.spawn([process.execPath, path.join(import.meta.dir, "main.ts"), ...options.args], {
       cwd: options.cwd,
@@ -37,7 +30,7 @@ async function sandbox() {
   return { home, shop, other, command, remove: () => rm(home, { recursive: true, force: true }) };
 }
 
-test("a new project links its checkout, and any agent there can resume it by path", async () => {
+test("a new project uses its folder, and any agent can resume it by name or from inside that folder", async () => {
   const box = await sandbox();
   try {
     expect((await box.command({ cwd: box.shop, args: ["project", "create", "Shop", "Sell climbing gear"] })).exitCode).toBe(0);
@@ -53,23 +46,59 @@ test("a new project links its checkout, and any agent there can resume it by pat
   }
 }, 30_000);
 
-test("an unlinked checkout gets no pointer until the owner links it", async () => {
+test("a folder outside the project gets no pointer until the owner adds it", async () => {
   const box = await sandbox();
   try {
     await box.command({ cwd: box.shop, args: ["project", "create", "Shop", "Sell climbing gear"] });
     expect((await box.command({ cwd: box.other, args: ["project", "here"] })).output).toBe(
-      "No shadowclone project links this repository.",
+      "No shadowclone project includes this folder.",
     );
     const resume = await box.command({ cwd: box.other, args: ["resume"] });
     expect(resume.exitCode).not.toBe(0);
-    expect(resume.error).toContain("No project links this repository");
+    expect(resume.error).toContain("No project includes this folder");
     expect((await box.command({ cwd: box.other, args: ["project", "link", "Shop"] })).output).toBe(
-      "Shop links: github.com/example/other, github.com/example/shop",
+      `Shop uses these folders:\n- ${box.shop}\n- ${box.other}`,
     );
     expect((await box.command({ cwd: box.other, args: ["project", "here"] })).output).toContain('"Shop"');
-    expect((await box.command({ cwd: box.other, args: ["project", "unlink", "Shop", "github.com/example/other"] })).output).toBe(
-      "Shop links: github.com/example/shop",
+    expect((await box.command({ cwd: box.home, args: ["project", "unlink", "Shop", box.other] })).output).toBe(
+      `Shop uses these folders:\n- ${box.shop}`,
     );
+  } finally {
+    await box.remove();
+  }
+}, 30_000);
+
+test("two projects in one folder are both listed, and a claim without a project name takes nothing", async () => {
+  const box = await sandbox();
+  try {
+    await box.command({ cwd: box.shop, args: ["project", "create", "Shop", "Sell climbing gear"] });
+    await box.command({ cwd: box.shop, args: ["project", "create", "Shop admin", "Build the admin"] });
+    const here = await box.command({ cwd: box.shop, args: ["project", "here"] });
+    expect(here.output).toBe(
+      'Several shadowclone projects include this folder:\n- Shop admin: Build the admin\n- Shop: Sell climbing gear\nAsk the owner which project this task belongs to. Then run shadowclone resume "<project>".',
+    );
+    const claim = await box.command({ cwd: box.shop, args: ["project", "claim", "Totals", "--as", "Codex"] });
+    expect(claim.exitCode).not.toBe(0);
+    expect(claim.error).toContain("Or name the project with --project.");
+    const list = await box.command({ cwd: box.other, args: ["project", "list"] });
+    expect(list.output).toBe(
+      `Shop admin: Build the admin\n  folder: ${box.shop}\n  last activity: none yet\n\nShop: Sell climbing gear\n  folder: ${box.shop}\n  last activity: none yet`,
+    );
+  } finally {
+    await box.remove();
+  }
+}, 30_000);
+
+test("with projects off, project here says so and stays quiet about suggestions", async () => {
+  const box = await sandbox();
+  try {
+    await box.command({ cwd: box.shop, args: ["project", "create", "Shop", "Sell climbing gear"] });
+    expect((await box.command({ cwd: box.shop, args: ["project", "off"] })).exitCode).toBe(0);
+    expect((await box.command({ cwd: box.shop, args: ["project", "here"] })).output).toBe(
+      "shadowclone projects are off. Run shadowclone project on to use them.",
+    );
+    await box.command({ cwd: box.shop, args: ["project", "on"] });
+    expect((await box.command({ cwd: box.shop, args: ["project", "here"] })).output).toContain('"Shop"');
   } finally {
     await box.remove();
   }
@@ -88,6 +117,9 @@ test("a sandboxed agent reads the linked project's files through MCP", async () 
     expect(await call({ operation: "here" })).toContain("decisions.md");
     expect(await call({ operation: "read", file: "project.md" })).toContain("Sell climbing gear");
     expect(await call({ operation: "read", file: "../catalog.sqlite" })).toContain("inside the project context");
+    await box.command({ cwd: box.shop, args: ["project", "create", "Shop admin", "Build the admin"] });
+    expect(await call({ operation: "here" })).toContain("Ask the owner which project");
+    expect(await call({ operation: "read", file: "project.md", project: "Shop admin" })).toContain("Build the admin");
   } finally {
     await box.remove();
   }

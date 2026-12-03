@@ -8,7 +8,7 @@ import {
 import { createInput } from "@shadowclone/projects/browser";
 import { z } from "zod";
 
-const dismissInput = z.strictObject({ operation: z.literal("dismissSuggestion"), remote: z.string().min(1).max(400) });
+const dismissInput = z.strictObject({ operation: z.literal("dismissSuggestion"), folder: z.string().min(1).max(4096) });
 import type { BuildContext } from "@shadowclone/environment";
 import { browserJson } from "./security";
 
@@ -37,8 +37,8 @@ export async function projectApi(options: {
   const input: unknown = await options.request.json();
   const dismissal = dismissInput.safeParse(input);
   if (!id && dismissal.success) {
-    dismissSighting({ ...projects, remote: dismissal.data.remote });
-    return browserJson({ body: { dismissed: dismissal.data.remote } });
+    dismissSighting({ ...projects, folder: dismissal.data.folder });
+    return browserJson({ body: { dismissed: dismissal.data.folder } });
   }
   return browserJson({
     body: id

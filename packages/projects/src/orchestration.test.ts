@@ -122,7 +122,9 @@ test("session hooks require the selected session, project root and a top-level e
     await f.owner({ operation: "attach", role: "lead", liveId: lead.id });
     expect(await lead.hook("UserPromptSubmit", { agent_id: "child" })).toBeNull();
     expect(await lead.hook("UserPromptSubmit", { cwd: os.tmpdir() })).toBeNull();
-    expect(await f.handle("lead").hook("SessionStart")).toBeNull();
+    const other = JSON.stringify(await f.handle("lead").hook("SessionStart"));
+    expect(other).toContain("Read project.md first");
+    expect(other).not.toContain("invitation");
     expect(await lead.hook("UserPromptSubmit")).not.toBeNull();
   } finally {
     f.remove();

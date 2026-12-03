@@ -107,6 +107,7 @@ export async function handleLiveHook(options: {
     repository: path.basename(cwd),
     branch: null,
     folder: path.basename(cwd),
+    path: cwd,
     state: "idle",
     startedAt: now,
     updatedAt: now,

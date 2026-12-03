@@ -18,7 +18,7 @@ function engineName(engine: string): string {
 
 export function liveNowMarkup(options: {
   readonly projectId: string;
-  readonly remotes: readonly string[];
+  readonly folders: readonly string[];
   readonly snapshot: Snapshot;
   readonly index: Index;
 }): string {
@@ -26,7 +26,7 @@ export function liveNowMarkup(options: {
     (seat) => seat.liveId !== null || (seat.engine === "mcp" && seat.state === "connected"),
   );
   const seated = new Set(seats.map((seat) => seat.liveId));
-  const sessions = liveSessionsFor({ remotes: options.remotes, sessions: options.index.sessions }).filter(
+  const sessions = liveSessionsFor({ folders: options.folders, sessions: options.index.sessions }).filter(
     (session) => !seated.has(session.id),
   );
   const link = projectLink({ id: options.projectId, view: "sessions" });
@@ -43,12 +43,12 @@ export function liveNowMarkup(options: {
   if (rows.length) return `<ul class="rows">${rows.join("")}</ul>`;
   if (!options.index.enabled)
     return `<p class="muted">Live sessions are off. Turn them on, then restart your agent sessions.</p>${promptLine("shadowclone live enable")}`;
-  return `<p class="muted">No live sessions. Open any agent in a linked repository to continue.</p>`;
+  return `<p class="muted">No live sessions. Open an agent in a project folder, or ask a running one to join the project.</p>`;
 }
 
 export function watchLiveNow(options: {
   readonly projectId: string;
-  readonly remotes: readonly string[];
+  readonly folders: readonly string[];
   readonly snapshot: Snapshot;
 }): void {
   const timer = setInterval(() => {

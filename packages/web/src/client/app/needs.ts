@@ -1,5 +1,6 @@
 import type { ContextSummary } from "@shadowclone/projects/browser";
 import type { CloneItem } from "../../cloneProtocol";
+import { withHomeShortened } from "./homePaths";
 import { escapeHtml } from "./html";
 import { planLink, projectLink } from "./route";
 
@@ -79,7 +80,7 @@ export function cloneNeeds(items: readonly CloneItem[]): NeedsItem[] {
 }
 
 export function suggestionNeeds(options: {
-  readonly remotes: readonly string[];
+  readonly folders: readonly string[];
   readonly projects: readonly ContextSummary[];
 }): NeedsItem[] {
   const choices = options.projects
@@ -88,11 +89,11 @@ export function suggestionNeeds(options: {
         `<option value="${escapeHtml(project.projectId)}">${escapeHtml(project.name)}</option>`,
     )
     .join("");
-  return options.remotes.map((remote) => ({
-    project: remote,
-    title: "A session worked in a repository that no project links",
-    detail: "Link it, so that the next agent there gets the project context.",
-    actions: `${choices ? `<select data-suggest-project aria-label="Project">${choices}</select><button class="button-outline" data-suggest-link="${escapeHtml(remote)}">Link</button>` : ""}<button class="button-ghost" data-suggest-dismiss="${escapeHtml(remote)}">Dismiss</button>`,
+  return options.folders.map((folder) => ({
+    project: withHomeShortened(folder),
+    title: "A session worked in a folder that no project uses",
+    detail: "Add it to a project, so that the next agent there gets the project context.",
+    actions: `${choices ? `<select data-suggest-project aria-label="Project">${choices}</select><button class="button-outline" data-suggest-link="${escapeHtml(folder)}">Add</button>` : ""}<button class="button-ghost" data-suggest-dismiss="${escapeHtml(folder)}">Dismiss</button>`,
   }));
 }
 

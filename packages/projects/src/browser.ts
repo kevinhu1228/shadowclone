@@ -77,8 +77,8 @@ export const workAction = z.discriminatedUnion("operation", operations);
 const contextFile = z.string().min(1).max(240);
 export const contextActions = [
   z.strictObject({ operation: z.literal("context") }),
-  z.strictObject({ operation: z.literal("link"), remote: z.string().min(1).max(400) }),
-  z.strictObject({ operation: z.literal("unlink"), remote: z.string().min(1).max(400) }),
+  z.strictObject({ operation: z.literal("link"), folder: z.string().min(1).max(4096) }),
+  z.strictObject({ operation: z.literal("unlink"), folder: z.string().min(1).max(4096) }),
   z.strictObject({ operation: z.literal("readFile"), file: contextFile }),
   z.strictObject({
     operation: z.literal("writeFile"),

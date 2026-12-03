@@ -13,7 +13,8 @@ import { runWork } from "./work";
 import { projectText } from "./content";
 import { removeProject } from "./remove";
 import { openSightings } from "./context/sightings";
-import { contextOwnerAction, startContext } from "./contextActions";
+import { contextOwnerAction } from "./contextActions";
+import { openContext } from "./context";
 
 export function projectStore(paths: ProjectPaths = projectPaths): Store {
   return { directory: path.join(paths.shadowcloneDirectory, "projects") };
@@ -48,10 +49,11 @@ export async function indexProjects(options: ProjectContext & { root: string }) 
     enabled: await options.live.enabled(),
     sessions: sessions
       .filter((s) => s.state !== "ended")
-      .map(({ id, engine, folder, state, repository, branch, startedAt, updatedAt, surface }) => ({
+      .map(({ id, engine, folder, path, state, repository, branch, startedAt, updatedAt, surface }) => ({
         id,
         engine,
         folder,
+        path: path ?? null,
         state,
         repository,
         branch,
@@ -63,8 +65,8 @@ export async function indexProjects(options: ProjectContext & { root: string }) 
 }
 export function createLocalProject(options: ProjectContext & { input: CreateInput }) {
   const created = createProject(options);
-  const linkNote = startContext({ ...options, projectId: created.project.id, root: created.project.root });
-  return linkNote ? { ...created, linkNote } : created;
+  openContext({ ...options, projectId: created.project.id });
+  return created;
 }
 export async function ownerProject(
   options: ProjectContext & { id: string; input: unknown },

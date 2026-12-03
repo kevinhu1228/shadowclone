@@ -73,7 +73,7 @@ A project is like a Claude Project that every coding agent can use. shadowclone 
 
 ![Your projects: what needs you, and every project with its last handoff](docs/assets/projects-home.jpg)
 
-**Every agent knows where the work is.** A project keeps its context in a private Git folder on your machine. The folder holds what the project is, its rules, its plans, its decisions, and a handoff from each session. An agent in a linked repository gets a short note with the path of that folder. It reads only the files that its task needs.
+**Every agent knows where the work is.** A project keeps its context in a private Git folder on your machine. The folder holds what the project is, its rules, its plans, its decisions, and a handoff from each session. An agent in a project folder gets a short note with the path of that folder. A project can use many folders, and a folder can belong to many projects. It reads only the files that its task needs.
 
 **Plans you can read and edit.** Agents write plans in Markdown. You read them as formatted pages and edit them in place. Decisions show the recommended option, and the work continues with it until you choose. Diagrams in a plan draw as pictures.
 
@@ -88,7 +88,7 @@ shadowclone project board
 shadowclone project claim "Return Retry-After" --as "Codex"
 ```
 
-**One list of what needs you.** Decisions in plans, questions from your clones, finished clone pull requests, and repositories that no project links yet all wait on the home page. Answer them there, or on your phone through the hub.
+**One list of what needs you.** Decisions in plans, questions from your clones, finished clone pull requests, and folders that no project uses yet all wait on the home page. Answer them there, or on your phone through the hub.
 
 **Works in every agent.** With live sessions on, Claude Code and Codex get the project note at start. Any other agent runs `shadowclone project here`, or you paste `shadowclone resume "<name>"`. An agent in a sandbox uses the `shadowclone_project_context` MCP tool. See the [Projects guide](docs/guides/projects.md).
 

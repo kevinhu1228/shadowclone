@@ -7,6 +7,7 @@ import { localLive, livePaths, liveId, handleLiveHook } from "@shadowclone/live"
 import { createLocalProject, localProjects, ownerProject } from "./service";
 import { projectSession, projectWork } from "./member";
 import { projectHook } from "./membership";
+import { projectSessionNotice } from "./context/session";
 import type { Engine } from "./browser";
 
 export function projectFixture(lead: Exclude<Engine, "mcp"> = "claude") {
@@ -56,7 +57,7 @@ export function projectFixture(lead: Exclude<Engine, "mcp"> = "claude") {
               engine,
               cwd,
               event,
-            }),
+            }) ?? projectSessionNotice({ ...context, event, cwd, session: `${engine} session ${id}` }),
         },
       });
     async function enroll() {
@@ -70,7 +71,7 @@ export function projectFixture(lead: Exclude<Engine, "mcp"> = "claude") {
         .parse(await session({ operation: "join", projectId: project.id, invitation }));
       return { key, invitation };
     }
-    return { id, hook, enroll };
+    return { id, sessionId, hook, enroll };
   }
   return {
     context,

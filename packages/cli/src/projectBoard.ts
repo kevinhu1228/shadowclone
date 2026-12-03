@@ -1,4 +1,4 @@
-import { checkoutProject, claimStep, listProjects, projectBoard, projectStore, releaseStep } from "@shadowclone/projects";
+import { claimStep, noteThread, projectBoard, projectStore, releaseStep, resolveProject } from "@shadowclone/projects";
 
 export const boardUsage =
   "Project board: project board [project] | project claim <step> [--plan <plan>] [--as <name>] [--project <project>] | project release <step> [--plan <plan>] [--project <project>]";
@@ -21,15 +21,9 @@ function flags(args: readonly string[]): { readonly positional: string[]; readon
 }
 
 function projectId(query: string | undefined): string {
-  const store = projectStore();
-  if (!query) {
-    const view = checkoutProject({ ...store, cwd: process.cwd() });
-    if (!view) throw new Error("No project links this repository. Name the project with --project.");
-    return view.projectId;
-  }
-  const found = listProjects(store).find((project) => project.id === query || project.name.toLowerCase() === query.toLowerCase());
-  if (!found) throw new Error(`No project is named "${query}".`);
-  return found.id;
+  const projectId = resolveProject({ ...projectStore(), cwd: process.cwd(), project: query }).projectId;
+  noteThread({ ...projectStore(), projectId, cwd: process.cwd(), environment: process.env });
+  return projectId;
 }
 
 export function projectBoardCommand(args: readonly string[]): boolean {

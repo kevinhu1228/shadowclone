@@ -11,7 +11,7 @@ function stageLabel(stage: string): string {
 
 export function pointerMarkup(summary: ContextSummary): string {
   const note = withHomeShortened(summary.pointer);
-  return `<section class="card pointer"><h2>How agents find this project</h2><p class="muted">An agent that starts in a linked repository gets this note. It reads the files it needs. Nothing goes into its prompt.</p><pre class="pointer-note">${escapeHtml(note)}</pre><p class="muted small">For an agent without the shadowclone plugin, paste this line:</p>${promptLine(`shadowclone resume ${summary.name}`)}</section>`;
+  return `<section class="card pointer"><h2>How agents find this project</h2><p class="muted">An agent that starts in a project folder gets this note. It reads the files it needs. Nothing goes into its prompt.</p><pre class="pointer-note">${escapeHtml(note)}</pre><p class="muted small">For an agent without the shadowclone plugin, paste this line:</p>${promptLine(`shadowclone resume ${summary.name}`)}</section>`;
 }
 
 export function handoffsMarkup(options: {
@@ -40,10 +40,20 @@ export function plansMarkup(summary: ContextSummary): string {
   return `<section><div class="section-head"><h2>Plans</h2></div>${rows}<p class="muted small">To start one, ask any agent:</p>${promptLine(`Plan the next change for ${summary.name} with plan-with-review-page.`)}</section>`;
 }
 
+function foldersMarkup(summary: ContextSummary): string {
+  const rows = summary.folders.length
+    ? `<ul class="rows">${summary.folders.map((folder) => `<li class="remote-row"><code>${escapeHtml(withHomeShortened(folder))}</code><button class="button-ghost" data-unlink="${escapeHtml(folder)}">Remove</button></li>`).join("")}</ul>`
+    : `<p class="muted">No folders. Sessions in a project folder get this project.</p>`;
+  return `<section><h2>Folders</h2>${rows}<form id="link-form" class="link-form"><input name="folder" placeholder="/path/to/folder" required /><button class="button-outline">Add</button></form><p class="muted small">Or run this in the folder:</p>${promptLine(`shadowclone project link "${summary.name}"`)}</section>`;
+}
+
+export function threadsMarkup(summary: ContextSummary): string {
+  if (!summary.threads.length)
+    return `<p class="muted">No threads yet. A session joins when you ask it to:</p>${promptLine(`Join the shadowclone project "${summary.name}".`)}`;
+  return `<ul class="rows">${summary.threads.map((thread) => `<li><strong>${thread.engine === "claude" ? "Claude Code" : "Codex"} <span class="muted small">${escapeHtml(new Date(thread.last).toLocaleString())}</span></strong><code class="muted small">${escapeHtml(withHomeShortened(thread.folder))}</code>${promptLine(thread.resume)}</li>`).join("")}</ul>`;
+}
+
 export function knowledgeMarkup(summary: ContextSummary): string {
   const files = summary.files.filter((file) => file.startsWith("files/"));
-  const remotes = summary.remotes.length
-    ? `<ul class="rows">${summary.remotes.map((remote) => `<li class="remote-row"><code>${escapeHtml(remote)}</code><button class="button-ghost" data-unlink="${escapeHtml(remote)}">Unlink</button></li>`).join("")}</ul>`
-    : `<p class="muted">No linked repositories. Sessions in a linked repository get this project.</p>`;
-  return `<section><h2>Instructions for every agent</h2><div id="instructions-doc"></div></section><section><h2>Decisions</h2><div id="decisions-doc"></div></section><div class="two-columns"><section><h2>Files</h2>${files.length ? `<ul class="rows">${files.map((file) => `<li><code>${escapeHtml(file)}</code></li>`).join("")}</ul>` : `<p class="muted">Designs, images, and references go in <code>files/</code>.</p>`}</section><section><h2>Linked repos</h2>${remotes}<form id="link-form" class="link-form"><input name="remote" placeholder="github.com/owner/repository" required /><button class="button-outline">Link</button></form><p class="muted small">Or run this in a checkout:</p>${promptLine(`shadowclone project link "${summary.name}"`)}</section></div><p class="muted small">Context folder: <code>${escapeHtml(withHomeShortened(summary.directory))}</code></p>`;
+  return `<section><h2>Instructions for every agent</h2><div id="instructions-doc"></div></section><section><h2>Decisions</h2><div id="decisions-doc"></div></section><div class="two-columns"><section><h2>Files</h2>${files.length ? `<ul class="rows">${files.map((file) => `<li><code>${escapeHtml(file)}</code></li>`).join("")}</ul>` : `<p class="muted">Designs, images, and references go in <code>files/</code>.</p>`}</section>${foldersMarkup(summary)}</div><p class="muted small">Context folder: <code>${escapeHtml(withHomeShortened(summary.directory))}</code></p>`;
 }

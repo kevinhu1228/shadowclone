@@ -6,15 +6,13 @@ import { projectSnapshot } from "./browser";
 import { claimStep, projectBoard, releaseStep } from "./context/board";
 import { contextSummary } from "./contextViews";
 import { projectFixture } from "./fixtures";
-import { joinCheckout } from "./members";
+import { joinSeat } from "./members";
 
 const member = z.object({ key: z.string() });
 const threadResult = z.object({ threadId: z.uuid() });
 
 function linkedFixture() {
   const f = projectFixture();
-  Bun.spawnSync(["git", "-C", f.root, "init", "--quiet"]);
-  Bun.spawnSync(["git", "-C", f.root, "remote", "add", "origin", "git@github.com:example/shop.git"]);
   const sessions = new Map<number, ReturnType<typeof f.handle>>();
   const join = async (index: number) => {
     const handle = f.handle(index % 2 ? "worker" : "lead");
@@ -22,8 +20,9 @@ function linkedFixture() {
     await handle.hook("SessionStart");
     const record = await f.context.live.get(handle.id);
     if (!record) throw new Error("Missing live record.");
-    const note = joinCheckout({
+    const note = joinSeat({
       ...f.context,
+      projectId: f.project.id,
       cwd: f.root,
       liveId: handle.id,
       started: record.startedAt,
@@ -44,7 +43,6 @@ async function updates(f: ReturnType<typeof projectFixture>): Promise<string[]> 
 test("the first session of the lead engine becomes the lead, the others join as workers, and the lead hears each worker", async () => {
   const { f, join, sessions } = linkedFixture();
   try {
-    await f.owner({ operation: "link", remote: "github.com/example/shop" });
     for (const index of [1, 2, 3]) await join(index);
     const view = projectSnapshot.parse(await f.owner({ operation: "read" }));
     expect(view.seats.map((seat) => [seat.role, seat.state])).toEqual([
@@ -54,7 +52,7 @@ test("the first session of the lead engine becomes the lead, the others join as 
     ]);
     expect(view.seats.find((seat) => seat.role === "lead")?.liveId).toBe(sessions.get(2)?.id);
     expect(await updates(f)).toHaveLength(2);
-    expect(joinCheckout({ ...f.context, cwd: f.root, liveId: sessions.get(1)?.id ?? "", started: "x", engine: "codex" })).toBeNull();
+    expect(joinSeat({ ...f.context, projectId: f.project.id, cwd: f.root, liveId: sessions.get(1)?.id ?? "", started: "x", engine: "codex" })).toBeNull();
   } finally {
     f.remove();
   }
@@ -63,7 +61,6 @@ test("the first session of the lead engine becomes the lead, the others join as 
 test("each worker sees only its own thread, and each report reaches the lead", async () => {
   const { f, join } = linkedFixture();
   try {
-    await f.owner({ operation: "link", remote: "github.com/example/shop" });
     const lead = await f.handle("lead").enroll();
     const keys = [await join(1), await join(2), await join(3)];
     const roles = ["worker", "worker-2", "worker-3"];
@@ -118,7 +115,6 @@ test("the lead gets an update when a worker takes, gives back, and finishes a bo
 test("a worker that ends its session gives back its steps, and a lead assign with no recipient names the ready workers", async () => {
   const { f, join, sessions } = linkedFixture();
   try {
-    await f.owner({ operation: "link", remote: "github.com/example/shop" });
     const lead = await f.handle("lead").enroll();
     const worker = await join(1);
     const { directory } = contextSummary.parse(await f.owner({ operation: "overview" }));
@@ -141,7 +137,6 @@ test("a worker that ends its session gives back its steps, and a lead assign wit
 test("a member takes a step with its key, the board names its engine, and another member cannot give it back", async () => {
   const { f, join } = linkedFixture();
   try {
-    await f.owner({ operation: "link", remote: "github.com/example/shop" });
     await f.handle("lead").enroll();
     const [first, second] = [await join(1), await join(3)];
     const { directory } = contextSummary.parse(await f.owner({ operation: "overview" }));
@@ -159,13 +154,10 @@ test("a member takes a step with its key, the board names its engine, and anothe
 test("a session that missed its join note gets a fresh invitation on its next prompt", async () => {
   const f = projectFixture();
   try {
-    Bun.spawnSync(["git", "-C", f.root, "init", "--quiet"]);
-    Bun.spawnSync(["git", "-C", f.root, "remote", "add", "origin", "git@github.com:example/shop.git"]);
-    await f.owner({ operation: "link", remote: "github.com/example/shop" });
     const handle = f.handle("worker");
     await handle.hook("SessionStart");
     const record = await f.context.live.get(handle.id);
-    joinCheckout({ ...f.context, cwd: f.root, liveId: handle.id, started: record?.startedAt ?? "", engine: "codex" });
+    joinSeat({ ...f.context, projectId: f.project.id, cwd: f.root, liveId: handle.id, started: record?.startedAt ?? "", engine: "codex" });
     expect(JSON.stringify(await handle.hook("PostToolUse"))).not.toContain("invitation");
     const note = JSON.stringify(await handle.hook("UserPromptSubmit"));
     const invitation = /invitation (scproject_[0-9a-f]{64})/.exec(note)?.[1] ?? "";

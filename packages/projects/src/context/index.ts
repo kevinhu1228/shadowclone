@@ -4,22 +4,21 @@ import { readProject } from "../catalog";
 import { type Store, withCatalog, withWorkspace } from "../database";
 import { listContextFiles, readContextFile, writeContextFile } from "./files";
 import { contextPointer } from "./pointer";
-import { readOriginRemote } from "./remote";
-import { linkedRemotes, linkRemote, projectForRemote, unlinkRemote } from "./remotes";
+import { addFolder, projectFolders, projectsForFolder, realFolder, removeFolder, sessionFolder, type FolderMatch } from "./sources";
 import { commitContext, contextDirectory, ensureContext } from "./store";
 import { noHandoffYet } from "./plainText";
 import { settleBoard } from "./board";
 import { projectState, summarizeHandoff, summarizePlan } from "./summary";
+import { projectThreads } from "./threads";
 import type { ContextSummary } from "../contextViews";
 
-export { normalizeRemote, readOriginRemote } from "./remote";
 export { contextPointer } from "./pointer";
 
 export type ProjectContextView = {
   readonly projectId: string;
   readonly name: string;
   readonly directory: string;
-  readonly remotes: readonly string[];
+  readonly folders: readonly string[];
   readonly files: readonly string[];
 };
 
@@ -34,57 +33,59 @@ export function openContext(options: Store & { readonly projectId: string }): Pr
         projectId: project.id,
         name: project.name,
         directory,
-        remotes: linkedRemotes({ db: work.db, projectId: project.id }),
+        folders: projectFolders({ db: work.db, projectId: project.id }),
         files: listContextFiles(directory),
       };
     },
   });
 }
 
-export function changeRemote(
-  options: Store & { readonly projectId: string; readonly remote: string; readonly linked: boolean },
+export function changeFolder(
+  options: Store & { readonly projectId: string; readonly folder: string; readonly linked: boolean },
 ): readonly string[] {
+  const folder = options.linked ? realFolder(options.folder) : path.resolve(options.folder);
   return withWorkspace({
     ...options,
     id: options.projectId,
     run: (work) =>
       work.db
         .transaction(() => {
-          if (options.linked) linkRemote({ db: work.db, projectId: work.projectId, remote: options.remote });
-          else unlinkRemote({ db: work.db, projectId: work.projectId, remote: options.remote });
-          return linkedRemotes({ db: work.db, projectId: work.projectId });
+          if (options.linked) addFolder({ db: work.db, projectId: work.projectId, folder, main: false });
+          else removeFolder({ db: work.db, projectId: work.projectId, folder });
+          return projectFolders({ db: work.db, projectId: work.projectId });
         })
         .immediate(),
   });
 }
 
-export function checkoutProject(options: Store & { readonly cwd: string }): ProjectContextView | null {
-  if (!existsSync(path.join(options.directory, "catalog.sqlite"))) return null;
-  const remote = readOriginRemote(options.cwd);
-  if (!remote) return null;
-  const found = withCatalog({ ...options, run: (db) => projectForRemote({ db, remote }) });
-  return found ? openContext({ ...options, projectId: found.id }) : null;
-}
-
-export function checkoutPointer(options: Store & { readonly cwd: string }): string | null {
-  const view = checkoutProject(options);
-  return view ? contextPointer({ name: view.name, directory: view.directory }) : null;
+export function folderProjects(options: Store & { readonly cwd: string }): FolderMatch[] {
+  if (!existsSync(path.join(options.directory, "catalog.sqlite"))) return [];
+  const folder = sessionFolder(options.cwd);
+  return withCatalog({ ...options, run: (db) => projectsForFolder({ db, folder }) });
 }
 
 export function readContext(options: Store & { readonly projectId: string; readonly file: string }): string {
   return readContextFile({ directory: openContext(options).directory, file: options.file });
 }
 
-export function recordHandoff(options: Store & { readonly cwd: string; readonly session: string }): string | null {
-  const view = checkoutProject(options);
-  if (!view) return null;
-  settleBoard({ ...options, projectId: view.projectId });
-  return commitContext({ directory: view.directory, message: `Handoff from ${options.session}` });
+export function recordHandoff(options: Store & { readonly cwd: string; readonly session: string }): readonly string[] {
+  return folderProjects(options).flatMap((project) => {
+    settleBoard({ ...options, projectId: project.id });
+    const commit = commitContext({
+      directory: contextDirectory({ ...options, projectId: project.id }),
+      message: `Handoff from ${options.session}`,
+    });
+    return commit ? [commit] : [];
+  });
 }
 
 export function summarizeContext(options: Store & { readonly projectId: string }): ContextSummary {
   const view = openContext(options);
-  const project = withWorkspace({ ...options, id: options.projectId, run: (work) => readProject(work) });
+  const { project, threads } = withWorkspace({
+    ...options,
+    id: options.projectId,
+    run: (work) => ({ project: readProject(work), threads: projectThreads({ db: work.db, projectId: work.projectId }) }),
+  });
   const markdown = (folder: string) => view.files.filter((file) => file.startsWith(`${folder}/`) && file.endsWith(".md"));
   const handoffs = markdown("sessions")
     .map((file) => summarizeHandoff({ directory: view.directory, file }))
@@ -97,7 +98,8 @@ export function summarizeContext(options: Store & { readonly projectId: string }
     directory: view.directory,
     pointer: contextPointer({ name: view.name, directory: view.directory }),
     state: written ?? handoffs[0]?.excerpt ?? (view.files.includes("project.md") ? noHandoffYet : null),
-    remotes: [...view.remotes],
+    folders: [...view.folders],
+    threads,
     plans: markdown("plans").map((file) => summarizePlan({ directory: view.directory, file })),
     handoffs: handoffs.slice(0, 8),
     files: [...view.files],
