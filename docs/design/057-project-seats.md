@@ -38,7 +38,7 @@ A session start in a project folder gets nothing. `project here` and `resume "<p
 
 ### `project open` returns
 
-`project open [project]` starts the page server as a background process, opens the browser, prints the address, and exits. `--no-open` skips the browser. The argument is a project id or a name. The server writes its address and token to `~/.shadowclone/projects/page.json` (mode 0600). The next `project open` uses that server while it runs. The server stops after 2 hours without a request.
+`project open [project]` starts the page server as a background process in the current folder, opens the browser, prints the address, and exits. `--no-open` skips the browser. The argument is a project id or a name. The server gives its address to the command through a private temporary file, which the command deletes. The server stops 2 hours after its last request, or 10 minutes after its start if no page loads. Each call starts its own server, so **Start a project here** uses the folder of that call.
 
 ### The Overview names the project's sessions
 
@@ -56,7 +56,7 @@ If shadowclone cannot create the project store, the error names the folder and s
 
 - Seats that sessions took on 0.0.58 stay until the owner detaches them on the Sessions view.
 - A worker in tmux needs tmux. A background worker needs no terminal, but nobody can type into it.
-- One page server can stay for up to 2 hours after the last page closes. Its token is in a private file. A local process that reads it can already read the project catalog.
+- A page server can stay for up to 2 hours after the last page closes. Several calls start several servers.
 - A Codex agent that runs under another process name gets no process id, so its record keeps the 7-day rule.
 
 ## Verification
@@ -68,9 +68,9 @@ If shadowclone cannot create the project store, the error names the folder and s
 - A launched background worker binds to its seat at `SessionStart`.
 - `project claim` refuses a session with no seat and records the role of a seated session.
 - `project create --worker codex --worker claude` makes `worker` (codex) and `worker-2` (claude).
-- `project open <name> --no-open` prints the address and exits. A second call prints the same origin.
+- `project open <name> --no-open` prints an address that serves the page, and exits.
 - A live record whose process id does not run lists as `ended`.
 
 ### Data handling
 
-The live record now keeps the agent process id. The page server writes its token to a private file. A background worker writes its output to a private log in the project folder. All three stay under `~/.shadowclone/` and never go to the hub.
+The live record now keeps the agent process id. A background worker writes its output to a private log in the project folder. Both stay under `~/.shadowclone/` and never go to the hub. The page address and its token pass through a private temporary file that exists only while `project open` runs.

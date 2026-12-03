@@ -108,7 +108,7 @@ Each flag has a `--no-` form. If you pass one consent flag, you must pass all th
 
 ## Project commands
 
-Use `shadowclone project open [id]` for the local board. Use `shadowclone project tui [id]` for the terminal. Use `project status <id> --json` for a snapshot. See the [Projects guide](projects.md).
+Use `shadowclone project open [project]` for the local board. It starts the page in the background, opens the browser, prints the address, and returns. Add `--no-open` to only print the address. The page stops 2 hours after its last request. Use `shadowclone project tui [id]` for the terminal. Use `project status <id> --json` for a snapshot. See the [Projects guide](projects.md).
 
 - `shadowclone resume [project]`: print the note that tells an agent where the project context is. With no project, it uses the project that uses this folder. If several projects use it, it lists them.
 - `shadowclone project here`: print the note for this folder, list each project that uses it, or say that no project uses it. A session gets this note only when it asks.

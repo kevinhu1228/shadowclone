@@ -1,5 +1,6 @@
 import {
   createLocalProject,
+  findProject,
   indexProjects,
   leadProject,
   listingText,
@@ -13,7 +14,7 @@ import {
 } from "@shadowclone/projects";
 import { projectEngine, projectRole, projectSnapshot } from "@shadowclone/projects/browser";
 import { z } from "zod";
-import { runWebWizard } from "./webWizard";
+import { openProjectPage, serveProjectPage } from "./projectPage";
 import { projectTerminal } from "./projectTerminal";
 import { contextUsage, projectContextCommand } from "./projectContext";
 import { boardUsage, projectBoardCommand } from "./projectBoard";
@@ -21,7 +22,7 @@ import { createdSummary, createFlags } from "./projectCreate";
 import { projectSpawnCommand, spawnUsage } from "./projectSpawn";
 
 export const projectsUsage =
-  `${contextUsage}\n${boardUsage}\n${spawnUsage}\nProjects: project open [id] [--no-open] | tui [id] | list [--json] | on | off | create <name> <goal> [--root <directory>] [--lead claude|codex|mcp] [--worker claude|codex|mcp]... [--allow-start] [--json] | invite <id> <lead|worker|worker-<n>> | add-worker <id> <claude|codex|mcp> | status <id> --json | action <id> <json>`;
+  `${contextUsage}\n${boardUsage}\n${spawnUsage}\nProjects: project open [project] [--no-open] | tui [id] | list [--json] | on | off | create <name> <goal> [--root <directory>] [--lead claude|codex|mcp] [--worker claude|codex|mcp]... [--allow-start] [--json] | invite <id> <lead|worker|worker-<n>> | add-worker <id> <claude|codex|mcp> | status <id> --json | action <id> <json>`;
 export async function projectCommand(args: readonly string[]) {
   const [operation = "open", id, value, ...argsLeft] = args;
   if (projectContextCommand(args) || projectBoardCommand(args)) return;
@@ -33,10 +34,12 @@ export async function projectCommand(args: readonly string[]) {
       const positional = args.slice(1).filter((arg) => arg !== "--no-open");
       if (positional.length > 1) throw new Error(projectsUsage);
       const [requested] = positional;
-      if (requested && !z.uuid().safeParse(requested).success)
-        throw new Error(`"${requested}" is not a project ID. Run shadowclone project list to see your project IDs.`);
-      return runWebWizard({ projects: true, projectId: requested, open: !args.includes("--no-open") });
+      const projectId = requested ? findProject({ ...projectStore(), query: requested }).id : undefined;
+      return openProjectPage({ projectId, open: !args.includes("--no-open") });
     }
+    case "serve-page":
+      if (value) throw new Error(projectsUsage);
+      return serveProjectPage(id);
     case "tui":
       return projectTerminal(id);
     case "list":

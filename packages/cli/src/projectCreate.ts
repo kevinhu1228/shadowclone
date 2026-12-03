@@ -35,6 +35,6 @@ export function createdSummary(created: ReturnType<typeof createLocalProject>): 
   return [
     `Created the project "${created.project.name}" (${created.project.id}).`,
     `Lead: ${engineOf("lead")}. Workers: ${workers.join(", ")}.`,
-    `Open it with: shadowclone project open ${created.project.id}`,
+    `Open it with: shadowclone project open "${created.project.name}"`,
   ].join("\n");
 }
