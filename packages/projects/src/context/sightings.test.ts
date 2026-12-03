@@ -23,6 +23,8 @@ test("a session in a folder outside every project becomes one suggestion until t
     expect((await indexProjects({ ...f.context, root: f.root })).suggestions).toEqual([atlas]);
     await f.owner({ operation: "link", folder: atlas });
     expect(openSightings(f.context)).toEqual([]);
+    await f.owner({ operation: "unlink", folder: atlas });
+    expect(openSightings(f.context)).toEqual([]);
     start(ledger);
     dismissSighting({ ...f.context, folder: ledger });
     start(ledger);

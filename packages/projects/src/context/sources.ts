@@ -39,6 +39,7 @@ export function addFolder(options: {
 
 export function removeFolder(options: { readonly db: Database; readonly projectId: string; readonly folder: string }): void {
   options.db.query("DELETE FROM sources WHERE projectId=? AND folder=?").run(options.projectId, options.folder);
+  options.db.query("UPDATE sightings SET dismissed=1 WHERE folder=?").run(options.folder);
 }
 
 export function projectsForFolder(options: { readonly db: Database; readonly folder: string }): FolderMatch[] {
