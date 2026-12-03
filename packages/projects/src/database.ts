@@ -1,4 +1,5 @@
 import { updateHookMarker } from "./hookMarker";
+import { catalogMigrations } from "./catalogMigrations";
 import { Database } from "bun:sqlite";
 import {
   closeSync,
@@ -43,7 +44,7 @@ function privateDatabase(file: string): void {
 export function withCatalog<T>(options: Store & { run: (db: Database) => T }): T {
   privateDirectory(options.directory);
   const file = path.join(options.directory, "catalog.sqlite");
-  if (!existsSync(file) && readdirSync(options.directory).length)
+  if (!existsSync(file) && readdirSync(options.directory).some((name) => name !== "off"))
     throw new Error("The Projects catalog is missing. Restore it before opening a project.");
   privateDatabase(file);
   const db = new Database(file, { strict: true });
@@ -52,42 +53,16 @@ export function withCatalog<T>(options: Store & { run: (db: Database) => T }): T
     const version = db
       .query<{ user_version: number }, []>("PRAGMA user_version")
       .get()?.user_version;
-    if (version !== 0 && version !== 1 && version !== 2 && version !== 3 && version !== 4)
+    if (version === undefined || version < 0 || version > catalogMigrations.length)
       throw new Error("Unsupported Projects catalog version.");
     if (
       version === 0 &&
       readdirSync(options.directory).some((name) => projectIdSchema.safeParse(name).success)
     )
       throw new Error("The Projects catalog is empty. Restore it before opening a project.");
-    if (version === 0)
-      db.transaction(() =>
-        db.exec(`
-      CREATE TABLE IF NOT EXISTS projects(id TEXT PRIMARY KEY, name TEXT NOT NULL, goal TEXT NOT NULL, root TEXT NOT NULL, archived INTEGER NOT NULL DEFAULT 0, allowStart INTEGER NOT NULL,revision INTEGER NOT NULL DEFAULT 1);
-      CREATE TABLE IF NOT EXISTS seats(projectId TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE, role TEXT NOT NULL, engine TEXT NOT NULL, liveId TEXT UNIQUE, started TEXT, generation INTEGER NOT NULL DEFAULT 0, state TEXT NOT NULL DEFAULT 'empty', invitation TEXT, expires INTEGER, member TEXT, nonce TEXT UNIQUE, terminal TEXT, reservedAt INTEGER, notified INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(projectId,role));
-      PRAGMA user_version=1;
-    `),
-      ).immediate();
-    if (version === 0 || version === 1)
-      db.transaction(() =>
-        db.exec(`
-      CREATE TABLE IF NOT EXISTS remotes(remote TEXT PRIMARY KEY, projectId TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE);
-      PRAGMA user_version=2;
-    `),
-      ).immediate();
-    if (version !== 3 && version !== 4)
-      db.transaction(() =>
-        db.exec(`
-      CREATE TABLE IF NOT EXISTS sightings(remote TEXT PRIMARY KEY, seen TEXT NOT NULL, dismissed INTEGER NOT NULL DEFAULT 0);
-      PRAGMA user_version=3;
-    `),
-      ).immediate();
-    if (version !== 4)
-      db.transaction(() =>
-        db.exec(`
-      ALTER TABLE seats ADD COLUMN folder TEXT;
-      PRAGMA user_version=4;
-    `),
-      ).immediate();
+    catalogMigrations.forEach((migration, index) => {
+      if (version <= index) db.transaction(() => db.exec(migration)).immediate();
+    });
     const changes = () => db.query<{ n: number }, []>("SELECT total_changes() AS n").get()?.n;
     const previous = changes();
     try {

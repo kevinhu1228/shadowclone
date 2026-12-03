@@ -3,8 +3,13 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { hookContext, hookInput, temporaryHome } from "./fixtures";
 import { handleLiveHook, runLiveHook } from "./hook";
+import { liveBoardDetail } from "./boardRows";
 import { liveId } from "./record";
 import { appendInbox, readRecord } from "./store";
+
+function recordMissing(): never {
+  throw new Error("The hook wrote no live record.");
+}
 
 const id = liveId({ engine: "claude", sessionId: "11111111-2222-3333-4444-555555555555" });
 
@@ -58,6 +63,10 @@ describe("the live session hooks", () => {
         surface: { kind: "cmux", surface: "SURFACE-1", socket: null },
       });
       expect(record?.summary.startsWith("Fixed it.")).toBe(true);
+      expect(liveBoardDetail(record ?? recordMissing()).session.folder).toBe("app");
+      const hubRow: string = JSON.stringify(liveBoardDetail(record ?? recordMissing()));
+      expect(record?.path).toBe("/work/app");
+      expect(hubRow.includes("/work/app")).toBe(false);
       expect(record?.summary.length).toBeLessThanOrEqual(2048);
       expect(stored).not.toContain("a".repeat(36));
       expect(stored).toContain("[redacted:github-token]");

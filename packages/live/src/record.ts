@@ -17,6 +17,7 @@ export const liveRecordSchema = z.object({
   repository: z.string(),
   branch: z.string().nullable(),
   folder: z.string(),
+  path: z.string().optional(),
   state: z.enum(liveStates),
   startedAt: z.string(),
   updatedAt: z.string(),

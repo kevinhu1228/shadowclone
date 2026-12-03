@@ -12,6 +12,7 @@ import {
   type Decision,
   type Document,
 } from "./browser";
+import { addFolder } from "./context/sources";
 import { type Store, type Workspace, withCatalog, withWorkspace } from "./database";
 
 export function listProjects(store: Store): Project[] {
@@ -78,6 +79,7 @@ export function createProject(options: Store & { input: CreateInput }): Snapshot
               root,
               Number(input.allowStart),
             );
+          addFolder({ db: work.db, projectId: work.projectId, folder: root, main: true });
           const seat = work.db.query("INSERT INTO seats(projectId,role,engine) VALUES(?,?,?)");
           seat.run(work.projectId, "lead", input.lead);
           seat.run(work.projectId, "worker", input.worker);

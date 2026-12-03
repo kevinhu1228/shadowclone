@@ -10,8 +10,6 @@ test("an agent claims a plan step from the CLI, and another agent sees the claim
   const home = await realpath(await mkdtemp(path.join(os.tmpdir(), "project-board-cli-")));
   const shop = path.join(home, "shop");
   await mkdir(shop);
-  Bun.spawnSync(["git", "-C", shop, "init", "--quiet"]);
-  Bun.spawnSync(["git", "-C", shop, "remote", "add", "origin", "git@github.com:example/shop.git"]);
   async function command(options: { readonly args: readonly string[]; readonly input?: string }) {
     const child = Bun.spawn([process.execPath, path.join(import.meta.dir, "main.ts"), ...options.args], {
       cwd: shop,

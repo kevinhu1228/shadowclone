@@ -10,20 +10,22 @@ export { memberToolSchema, participantWork, projectSession, projectWork } from "
 export { projectHook, revokeBindings } from "./membership";
 
 export { listProjects } from "./catalog";
+export { listingText, listProjectFolders, type ProjectListing } from "./listing";
 export {
-  changeRemote,
-  checkoutPointer,
-  checkoutProject,
+  changeFolder,
   contextPointer,
-  normalizeRemote,
+  folderProjects,
   openContext,
   readContext,
-  readOriginRemote,
   recordHandoff,
   saveContextEdit,
   summarizeContext,
   type ProjectContextView,
 } from "./context";
+export { findProject, hereText, projectsHere, resolveProject, type ProjectsHere } from "./context/here";
+export { projectsAreOff, projectsOffText, switchProjects } from "./context/switch";
+export { threadFromEnvironment, type ThreadEnvironment } from "./context/threads";
+export { joinProject, noteThread, resumeProject } from "./join";
 export { projectSessionNotice } from "./context/session";
 export { claimStep, projectBoard, releaseStep } from "./context/board";
 export { dismissSighting, openSightings, recordSighting } from "./context/sightings";

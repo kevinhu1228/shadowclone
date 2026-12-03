@@ -1,8 +1,13 @@
 import {
   createLocalProject,
   indexProjects,
+  joinProject,
+  listingText,
+  listProjectFolders,
   localProjects,
   ownerProject,
+  projectStore,
+  switchProjects,
 } from "@shadowclone/projects";
 import { projectEngine, projectRole } from "@shadowclone/projects/browser";
 import { z } from "zod";
@@ -13,7 +18,7 @@ import { boardUsage, projectBoardCommand } from "./projectBoard";
 import { createdSummary, createFlags } from "./projectCreate";
 
 export const projectsUsage =
-  `${contextUsage}\n${boardUsage}\nProjects: project open [id] [--no-open] | tui [id] | list | create <name> <goal> [--root <directory>] [--lead claude|codex|mcp] [--worker claude|codex|mcp] [--allow-start] [--json] | invite <id> <lead|worker|worker-<n>> | add-worker <id> <claude|codex|mcp> | status <id> --json | action <id> <json>`;
+  `${contextUsage}\n${boardUsage}\nProjects: project open [id] [--no-open] | tui [id] | list [--json] | join <project> | on | off | create <name> <goal> [--root <directory>] [--lead claude|codex|mcp] [--worker claude|codex|mcp] [--allow-start] [--json] | invite <id> <lead|worker|worker-<n>> | add-worker <id> <claude|codex|mcp> | status <id> --json | action <id> <json>`;
 export async function projectCommand(args: readonly string[]) {
   const [operation = "open", id, value, ...argsLeft] = args;
   if (projectContextCommand(args) || projectBoardCommand(args)) return;
@@ -32,9 +37,22 @@ export async function projectCommand(args: readonly string[]) {
     case "tui":
       return projectTerminal(id);
     case "list":
+      if (id && id !== "--json") throw new Error(projectsUsage);
       console.log(
-        JSON.stringify(await indexProjects({ ...context, root: process.cwd() }), null, 2),
+        id
+          ? JSON.stringify(await indexProjects({ ...context, root: process.cwd() }), null, 2)
+          : listingText(listProjectFolders(projectStore())),
       );
+      return;
+    case "join":
+      if (!id || value) throw new Error(projectsUsage);
+      console.log(await joinProject({ ...context, query: id, cwd: process.cwd(), environment: process.env }));
+      return;
+    case "on":
+    case "off":
+      if (id) throw new Error(projectsUsage);
+      switchProjects({ ...projectStore(), on: operation === "on" });
+      console.log(operation === "on" ? "shadowclone projects are on." : "shadowclone projects are off. Agents will not propose or join projects.");
       return;
     case "create": {
       if (!id || !value) throw new Error(projectsUsage);
@@ -64,7 +82,7 @@ export async function projectCommand(args: readonly string[]) {
         .object({ role: projectRole })
         .parse(await ownerProject({ ...context, id, input: { operation: "addWorker", engine } }));
       if (engine !== "mcp") {
-        console.log(`Added ${role}. Attach a running ${engine === "claude" ? "Claude Code" : "Codex"} session to it, or start one, on the Sessions page. A new session in a linked repository joins as its own worker without this step.`);
+        console.log(`Added ${role}. Attach a running ${engine === "claude" ? "Claude Code" : "Codex"} session to it, or start one, on the Sessions page. Or ask a running session to run shadowclone project join with the project name.`);
         return;
       }
       const invite = z

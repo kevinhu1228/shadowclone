@@ -70,6 +70,7 @@ export const projectIndex = z.object({
       id: z.string(),
       engine: projectEngine,
       folder: z.string(),
+      path: z.string().nullable(),
       state: z.string(),
       repository: z.string(),
       branch: z.string().nullable(),

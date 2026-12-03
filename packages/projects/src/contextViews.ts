@@ -18,6 +18,15 @@ export const handoffSummary = z.object({
   modified: z.string(),
 });
 
+export const threadLink = z.object({
+  engine: z.enum(["claude", "codex"]),
+  threadId: z.string(),
+  folder: z.string(),
+  first: z.string(),
+  last: z.string(),
+  resume: z.string(),
+});
+
 export const contextSummary = z.object({
   projectId: z.uuid(),
   name: z.string(),
@@ -25,7 +34,8 @@ export const contextSummary = z.object({
   directory: z.string(),
   pointer: z.string(),
   state: z.string().nullable(),
-  remotes: z.array(z.string()),
+  folders: z.array(z.string()),
+  threads: z.array(threadLink),
   plans: z.array(planSummary),
   handoffs: z.array(handoffSummary),
   files: z.array(z.string()),
@@ -50,3 +60,4 @@ export type BoardItem = z.infer<typeof boardItem>;
 export type PlanSummary = z.infer<typeof planSummary>;
 export type HandoffSummary = z.infer<typeof handoffSummary>;
 export type ContextSummary = z.infer<typeof contextSummary>;
+export type ThreadLink = z.infer<typeof threadLink>;

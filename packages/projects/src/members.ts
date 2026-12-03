@@ -3,11 +3,9 @@ import { realpathSync } from "node:fs";
 import path from "node:path";
 import type { Engine } from "./browser";
 import { projectText } from "./content";
-import { withCatalog, withWorkspace, type Store, type Workspace } from "./database";
+import { withWorkspace, type Store, type Workspace } from "./database";
 import { digest } from "./digest";
 import { newKey } from "./memberKey";
-import { readOriginRemote } from "./context/remote";
-import { projectForRemote } from "./context/remotes";
 
 const invitationMilliseconds = 300_000;
 
@@ -61,21 +59,18 @@ export function removeWorker(options: { readonly work: Workspace; readonly role:
   if (!removed.changes) throw new Error("No such worker in this project.");
 }
 
-export function joinCheckout(
+export function joinSeat(
   options: Store & {
+    readonly projectId: string;
     readonly cwd: string;
     readonly liveId: string;
     readonly started: string;
     readonly engine: Exclude<Engine, "mcp">;
   },
 ): string | null {
-  const remote = readOriginRemote(options.cwd);
-  if (!remote) return null;
-  const project = withCatalog({ ...options, run: (db) => projectForRemote({ db, remote }) });
-  if (!project) return null;
   return withWorkspace({
     ...options,
-    id: project.id,
+    id: options.projectId,
     run: (work) =>
       work.db
         .transaction(() => {
