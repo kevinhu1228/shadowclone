@@ -99,10 +99,10 @@ flowchart LR
     Agents --> Sources
     LocalOwner["Owner CLI or loopback Projects board"] --> Projects["projects: local threads, tasks and documents"]
     Agents -- "session-bound local MCP" --> Projects
-    Projects -- "context path for each project of the session folder" --> Agents
-    Agents -- "project join on owner or lead request" --> Projects
+    Projects -- "context path for seated sessions and on owner request" --> Agents
+    Agents -- "project create and project lead on owner request" --> Projects
     Agents -- "read and write Markdown" --> Context["Project context folder: private local Git"]
-    Projects -- "owner-authorized tmux launch" --> Agents
+    Projects -- "lead spawn or owner start: tmux or headless launch" --> Agents
     Diff["Pull request diff and base standards"] --> Judge["review: rules, checks, model"]
     Diff --> Sandbox["Toolchain sandbox: worktree and isolated state"]
     Runtime["Read-only tool runtimes"] --> Sandbox

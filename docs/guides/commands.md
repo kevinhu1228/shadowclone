@@ -111,13 +111,14 @@ Each flag has a `--no-` form. If you pass one consent flag, you must pass all th
 Use `shadowclone project open [id]` for the local board. Use `shadowclone project tui [id]` for the terminal. Use `project status <id> --json` for a snapshot. See the [Projects guide](projects.md).
 
 - `shadowclone resume [project]`: print the note that tells an agent where the project context is. With no project, it uses the project that uses this folder. If several projects use it, it lists them.
-- `shadowclone project here`: print the note for this folder, list each project that uses it, or say that no project uses it.
+- `shadowclone project here`: print the note for this folder, list each project that uses it, or say that no project uses it. A session gets this note only when it asks.
 - `shadowclone project list [--json]`: print each project's name, goal, folders, and last activity.
-- `shadowclone project join <project>`: give a seat to the agent thread that runs the command, and tell the lead. Run it only when the owner or the lead asks.
+- `shadowclone project lead <project>`: give the lead seat to the agent thread that runs the command, if no live session holds it. Run it only when the owner asks.
+- `shadowclone project spawn claude|codex "<task>" [--background] [--folder <directory>]`: run by the lead only. Start a worker session with the task, in tmux or headless, and give it a worker seat. A project allows 4 live workers. The owner changes the limit with `project action <id> '{"operation":"setMaxWorkers","count":<n>}'`.
 - `shadowclone project link <project> [folder]` and `project unlink <project> [folder]`: add a folder to a project, or remove it. Without a folder, both use the current folder.
-- `shadowclone project on` and `project off`: turn projects on or off. When they are off, agents get no note and do not propose or join projects.
+- `shadowclone project on` and `project off`: turn projects on or off. When they are off, agents do not propose or lead projects.
 - `shadowclone project context <project>`: print the context folder, the project folders, and the files as JSON.
 - `shadowclone project board [project]`: list the plan steps that are open, taken, or done. If several projects use the folder, name one.
-- `shadowclone project claim <step> --as <name> [--plan <plan>] [--project <project>]` and `project release <step>`: take an open plan step so that no other agent starts it, or give it back. Without `--as`, the claim uses `SHADOWCLONE_SESSION_NAME`.
+- `shadowclone project claim <step> [--plan <plan>]` and `project release <step>`: take an open plan step so that no other agent starts it, or give it back. Only a session that holds a seat can run them. The step records its role, such as `worker-2`.
 - `shadowclone project add-worker <id> <claude|codex|mcp>`: add a worker seat. For `mcp`, it prints the one-time code for the IDE agent.
 - `shadowclone project invite <id> <role>`: issue a new one-time code for an IDE agent seat, such as `lead`, `worker`, or `worker-2`.
