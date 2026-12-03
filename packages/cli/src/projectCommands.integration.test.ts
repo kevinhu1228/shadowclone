@@ -23,13 +23,16 @@ test("project create prints a short summary, --json prints the record, and open 
     expect(created.exitCode).toBe(0);
     const [first, second, third] = created.output.split("\n");
     expect(first).toMatch(/^Created the project "Shop" \([0-9a-f-]{36}\)\.$/);
-    expect(second).toBe("Lead: Claude Code. Worker: Codex.");
+    expect(second).toBe("Lead: Claude Code. Workers: worker (Codex).");
     expect(third).toMatch(/^Open it with: shadowclone project open [0-9a-f-]{36}$/);
     expect(created.output).not.toContain("{");
 
-    const record = await command(["project", "create", "Kiosk", "Sell tickets", "--worker", "mcp", "--json"]);
-    const parsed = z.object({ project: z.object({ name: z.string() }) }).parse(JSON.parse(record.output));
+    const record = await command(["project", "create", "Kiosk", "Sell tickets", "--worker", "mcp", "--worker", "codex", "--json"]);
+    const parsed = z
+      .object({ project: z.object({ name: z.string() }), seats: z.array(z.object({ role: z.string(), engine: z.string() })) })
+      .parse(JSON.parse(record.output));
     expect(parsed.project.name).toBe("Kiosk");
+    expect(parsed.seats.map((seat) => `${seat.role}:${seat.engine}`)).toEqual(["lead:claude", "worker:mcp", "worker-2:codex"]);
 
     const wrongFlag = await command(["project", "open", "--no-browser"]);
     expect(wrongFlag.exitCode).not.toBe(0);

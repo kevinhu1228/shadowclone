@@ -1,22 +1,17 @@
 import type { Store } from "../database";
-import { hereText, projectsHere } from "./here";
+import { projectsHere } from "./here";
 import { recordHandoff } from "./index";
 import { recordSighting } from "./sightings";
 import { projectsAreOff } from "./switch";
 
-export function projectSessionNotice(
+export function followProjectSession(
   options: Store & {
     readonly event: string;
     readonly cwd: string;
     readonly session: string;
   },
-): string | null {
-  if (projectsAreOff(options)) return null;
-  if (options.event === "SessionStart") {
-    const here = projectsHere(options);
-    if (here.kind === "none") recordSighting(options);
-    return here.kind === "one" || here.kind === "several" ? hereText(here) : null;
-  }
+): void {
+  if (projectsAreOff(options)) return;
+  if (options.event === "SessionStart" && projectsHere(options).kind === "none") recordSighting(options);
   if (options.event === "Stop" || options.event === "SessionEnd") recordHandoff(options);
-  return null;
 }

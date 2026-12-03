@@ -9,6 +9,7 @@ export const projectView = z.object({
   archived: z.number(),
   allowStart: z.number(),
   revision: z.number(),
+  maxWorkers: z.number(),
 });
 const seat = z.object({
   role: projectRole,

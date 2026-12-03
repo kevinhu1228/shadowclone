@@ -6,10 +6,12 @@ import { projectSnapshot } from "./browser";
 import { claimStep, projectBoard, releaseStep } from "./context/board";
 import { contextSummary } from "./contextViews";
 import { projectFixture } from "./fixtures";
-import { joinSeat } from "./members";
+import { takeLeadSeat } from "./leadSeat";
 
 const member = z.object({ key: z.string() });
 const threadResult = z.object({ threadId: z.uuid() });
+
+const addedRole = z.object({ role: z.string() });
 
 function linkedFixture() {
   const f = projectFixture();
@@ -17,18 +19,12 @@ function linkedFixture() {
   const join = async (index: number) => {
     const handle = f.handle(index % 2 ? "worker" : "lead");
     sessions.set(index, handle);
+    const engine = index % 2 ? "codex" : "claude";
+    const role = index === 1 ? "worker" : addedRole.parse(await f.owner({ operation: "addWorker", engine })).role;
     await handle.hook("SessionStart");
-    const record = await f.context.live.get(handle.id);
-    if (!record) throw new Error("Missing live record.");
-    const note = joinSeat({
-      ...f.context,
-      projectId: f.project.id,
-      cwd: f.root,
-      liveId: handle.id,
-      started: record.startedAt,
-      engine: record.engine,
-    });
-    const invitation = /invitation (scproject_[0-9a-f]{64})/.exec(note ?? "")?.[1];
+    await f.owner({ operation: "attach", role, liveId: handle.id });
+    const note = JSON.stringify(await handle.hook("UserPromptSubmit"));
+    const invitation = /invitation (scproject_[0-9a-f]{64})/.exec(note)?.[1];
     if (!invitation) throw new Error("Missing invitation.");
     return member.parse(await f.session({ operation: "join", projectId: f.project.id, invitation })).key;
   };
@@ -39,24 +35,6 @@ async function updates(f: ReturnType<typeof projectFixture>): Promise<string[]> 
   const view = projectSnapshot.parse(await f.owner({ operation: "read" }));
   return view.events.filter((entry) => entry.kind === "update").map((entry) => entry.text);
 }
-
-test("the first session of the lead engine becomes the lead, the others join as workers, and the lead hears each worker", async () => {
-  const { f, join, sessions } = linkedFixture();
-  try {
-    for (const index of [1, 2, 3]) await join(index);
-    const view = projectSnapshot.parse(await f.owner({ operation: "read" }));
-    expect(view.seats.map((seat) => [seat.role, seat.state])).toEqual([
-      ["lead", "connected"],
-      ["worker", "connected"],
-      ["worker-2", "connected"],
-    ]);
-    expect(view.seats.find((seat) => seat.role === "lead")?.liveId).toBe(sessions.get(2)?.id);
-    expect(await updates(f)).toHaveLength(2);
-    expect(joinSeat({ ...f.context, projectId: f.project.id, cwd: f.root, liveId: sessions.get(1)?.id ?? "", started: "x", engine: "codex" })).toBeNull();
-  } finally {
-    f.remove();
-  }
-});
 
 test("each worker sees only its own thread, and each report reaches the lead", async () => {
   const { f, join } = linkedFixture();
@@ -151,13 +129,21 @@ test("a member takes a step with its key, the board names its engine, and anothe
   }
 });
 
-test("a session that missed its join note gets a fresh invitation on its next prompt", async () => {
+test("a lead that missed its join note gets a fresh invitation on its next prompt", async () => {
   const f = projectFixture();
   try {
-    const handle = f.handle("worker");
+    const handle = f.handle("lead");
     await handle.hook("SessionStart");
     const record = await f.context.live.get(handle.id);
-    joinSeat({ ...f.context, projectId: f.project.id, cwd: f.root, liveId: handle.id, started: record?.startedAt ?? "", engine: "codex" });
+    takeLeadSeat({
+      ...f.context,
+      projectId: f.project.id,
+      cwd: f.root,
+      liveId: handle.id,
+      started: record?.startedAt ?? "",
+      engine: "claude",
+      liveSessions: new Set([handle.id]),
+    });
     expect(JSON.stringify(await handle.hook("PostToolUse"))).not.toContain("invitation");
     const note = JSON.stringify(await handle.hook("UserPromptSubmit"));
     const invitation = /invitation (scproject_[0-9a-f]{64})/.exec(note)?.[1] ?? "";

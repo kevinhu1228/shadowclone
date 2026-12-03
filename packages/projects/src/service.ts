@@ -6,7 +6,8 @@ import { localLive, liveSessionsEnabled, livePaths, type LiveSessions } from "@s
 import { ownerAction, type CreateInput } from "./browser";
 import { createProject, listProjects, readProject, snapshot } from "./catalog";
 import { withWorkspace, type Store, type Workspace } from "./database";
-import { startSession, launchLocal, type Launcher } from "./launcher";
+import { startSession, type Launcher } from "./launcher";
+import { launchLocal } from "./localLaunch";
 import { disconnect, inviteIde } from "./membership";
 import { addWorker, removeWorker } from "./members";
 import { runWork } from "./work";
@@ -172,6 +173,9 @@ export async function ownerProject(
                   work.db
                     .query("UPDATE projects SET name=? WHERE id=?")
                     .run(projectText(action.name), work.projectId);
+                  return snapshot(work);
+                case "setMaxWorkers":
+                  work.db.query("UPDATE projects SET maxWorkers=? WHERE id=?").run(action.count, work.projectId);
                   return snapshot(work);
                 default:
                   return runWork({ work: { ...work, actor: "owner", generation: 0 }, action });

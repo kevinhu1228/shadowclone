@@ -7,7 +7,7 @@ import { localLive, livePaths, liveId, handleLiveHook } from "@shadowclone/live"
 import { createLocalProject, localProjects, ownerProject } from "./service";
 import { projectSession, projectWork } from "./member";
 import { projectHook } from "./membership";
-import { projectSessionNotice } from "./context/session";
+import { followProjectSession } from "./context/session";
 import type { Engine } from "./browser";
 
 export function projectFixture(lead: Exclude<Engine, "mcp"> = "claude") {
@@ -49,15 +49,10 @@ export function projectFixture(lead: Exclude<Engine, "mcp"> = "claude") {
           environment: {},
           typeText: async () => false,
           gitFacts: async () => ({ repository: "example/shop", branch: "main" }),
-          projectNotice: ({ record, event, cwd }) =>
-            projectHook({
-              ...context,
-              liveId: record.id,
-              started: record.startedAt,
-              engine,
-              cwd,
-              event,
-            }) ?? projectSessionNotice({ ...context, event, cwd, session: `${engine} session ${id}` }),
+          projectNotice: ({ record, event, cwd }) => {
+            followProjectSession({ ...context, event, cwd, session: `${engine} session ${id}` });
+            return projectHook({ ...context, liveId: record.id, started: record.startedAt, engine, cwd, event });
+          },
         },
       });
     async function enroll() {

@@ -4,41 +4,16 @@ import { newKey } from "./memberKey";
 import { type Workspace, withWorkspace, type Store } from "./database";
 import { readProject } from "./catalog";
 
-type Launch = {
-  engine: Exclude<Engine, "mcp">;
-  root: string;
-  terminal: string;
-  nonce: string;
-  role: Role;
+export type Launch = {
+  readonly engine: Exclude<Engine, "mcp">;
+  readonly root: string;
+  readonly terminal: string;
+  readonly nonce: string;
+  readonly role: Role;
+  readonly prompt: string;
+  readonly log: string | null;
 };
 export type Launcher = (launch: Launch) => Promise<void>;
-export const launchLocal: Launcher = async (options) => {
-  const tmux = Bun.which("tmux"),
-    agent = Bun.which(options.engine);
-  if (!tmux || !agent)
-    throw new Error("Install tmux and the selected agent, or attach a running session.");
-  const child = Bun.spawn(
-    [
-      tmux,
-      "new-session",
-      "-d",
-      "-s",
-      options.terminal,
-      "-c",
-      options.root,
-      "-e",
-      "SHADOWCLONE_PROJECT_LAUNCH=" + options.nonce,
-      "--",
-      agent,
-      "The owner started this project session. Follow the shadowclone project hook invitation and read the project inbox.",
-    ],
-    { stdout: "ignore", stderr: "pipe" },
-  );
-  if ((await child.exited) !== 0)
-    throw new Error(
-      "tmux could not start the project session. Inspect tmux and reconnect before retrying.",
-    );
-};
 function reserve(options: { work: Workspace; role: Role }): Launch | null {
   const { work, role } = options;
   const project = readProject(work);
@@ -60,7 +35,15 @@ function reserve(options: { work: Workspace; role: Role }): Launch | null {
       "UPDATE seats SET state='starting',nonce=?,terminal=?,reservedAt=?,generation=generation+1 WHERE projectId=? AND role=?",
     )
     .run(digest(nonce), terminal, Date.now(), work.projectId, role);
-  return { engine: seat.engine, role, root: project.root, terminal, nonce };
+  return {
+    engine: seat.engine,
+    role,
+    root: project.root,
+    terminal,
+    nonce,
+    prompt: "The owner started this project session. Follow the shadowclone project hook invitation and read the project inbox.",
+    log: null,
+  };
 }
 export async function startSession(
   options: Store & {

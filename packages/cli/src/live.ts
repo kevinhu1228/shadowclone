@@ -1,4 +1,4 @@
-import { projectSessionNotice, projectStore, projectHook, revokeBindings } from "@shadowclone/projects";
+import { followProjectSession, projectStore, projectHook, revokeBindings } from "@shadowclone/projects";
 import {
   briefCommand,
   detachedBriefWriter,
@@ -18,6 +18,7 @@ import {
   switchLiveSessions,
   terminalTyper,
   type LiveEngine,
+  type Surface,
 } from "@shadowclone/live";
 
 export const liveUsage =
@@ -37,6 +38,12 @@ function projectTerminalName(pane: string): string | undefined {
   return result.exitCode === 0 ? result.stdout.toString().trim() : undefined;
 }
 
+function launchTerminal(options: { readonly event: string; readonly surface: Surface | null }): string | undefined {
+  if (!process.env.SHADOWCLONE_PROJECT_LAUNCH || options.event !== "SessionStart") return undefined;
+  if (options.surface?.kind === "tmux") return projectTerminalName(options.surface.pane);
+  return process.env.SHADOWCLONE_PROJECT_TERMINAL;
+}
+
 async function hook(arguments_: readonly string[]): Promise<void> {
   const engine = engineOf(arguments_[0]);
   const consent = await liveConsent().catch(() => null);
@@ -53,8 +60,14 @@ async function hook(arguments_: readonly string[]): Promise<void> {
       environment: process.env,
       gitFacts: readGitFacts,
       typeText: terminalTyper(),
-      projectNotice: ({ record, event, cwd }) =>
-        projectHook({
+      projectNotice: ({ record, event, cwd }) => {
+        followProjectSession({
+          ...projectStore(),
+          event,
+          cwd,
+          session: `${record.engine === "claude" ? "Claude Code" : "Codex"} session ${record.id}`,
+        });
+        return projectHook({
           ...projectStore(),
           liveId: record.id,
           started: record.startedAt,
@@ -62,19 +75,9 @@ async function hook(arguments_: readonly string[]): Promise<void> {
           event,
           cwd,
           nonce: process.env.SHADOWCLONE_PROJECT_LAUNCH,
-          terminal:
-            process.env.SHADOWCLONE_PROJECT_LAUNCH &&
-            event === "SessionStart" &&
-            record.surface?.kind === "tmux"
-              ? projectTerminalName(record.surface.pane)
-              : undefined,
-        }) ??
-        projectSessionNotice({
-          ...projectStore(),
-          event,
-          cwd,
-          session: `${record.engine === "claude" ? "Claude Code" : "Codex"} session ${record.id}`,
-        }),
+          terminal: launchTerminal({ event, surface: record.surface }),
+        });
+      },
       ...(consent.taskBriefs ? { taskBriefs: detachedBriefWriter } : {}),
     },
     input: await Bun.stdin.text(),

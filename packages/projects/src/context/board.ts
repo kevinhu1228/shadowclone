@@ -138,7 +138,7 @@ export function claimStep(options: Store & StepTarget & { readonly projectId: st
   });
 }
 
-export function releaseStep(options: Store & StepTarget & { readonly projectId: string }) {
+export function releaseStep(options: Store & StepTarget & { readonly projectId: string; readonly session?: string }) {
   return withWorkspace({
     ...options,
     id: options.projectId,

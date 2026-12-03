@@ -1,7 +1,18 @@
 import type { Role } from "./browser";
 import type { Workspace } from "./database";
 
+const backgroundStartMilliseconds = 120_000;
+
+function failSilentBackgroundStarts(work: Workspace): void {
+  work.db
+    .query(
+      "UPDATE seats SET state='launch failed',nonce=NULL WHERE projectId=? AND state='starting' AND terminal LIKE 'background-%' AND reservedAt<?",
+    )
+    .run(work.projectId, Date.now() - backgroundStartMilliseconds);
+}
+
 export function reconcileTerminals(work: Workspace): void {
+  failSilentBackgroundStarts(work);
   const seats = work.db
     .query<{ role: Role; terminal: string; generation: number; state: string }, [string, number]>(
       "SELECT role,terminal,generation,state FROM seats WHERE projectId=? AND terminal IS NOT NULL AND state IN ('starting','attached','invited','connected') AND reservedAt<?",

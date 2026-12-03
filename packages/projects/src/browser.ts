@@ -125,6 +125,7 @@ export const ownerAction = z.discriminatedUnion("operation", [
   z.strictObject({ operation: z.literal("reassign"), ...thread, ...request }),
   z.strictObject({ operation: z.literal("cancel"), ...thread, ...request }),
   z.strictObject({ operation: z.literal("rename"), name: title }),
+  z.strictObject({ operation: z.literal("setMaxWorkers"), count: z.number().int().min(1).max(32) }),
   z.strictObject({ operation: z.literal("archive") }),
   z.strictObject({ operation: z.literal("remove"), confirm: id }),
 ]);
@@ -134,6 +135,7 @@ export const createInput = z.strictObject({
   root: z.string().min(1),
   lead: projectEngine,
   worker: projectEngine,
+  moreWorkers: z.array(projectEngine).default([]),
   allowStart: z.boolean().default(false),
 });
 export type Role = z.infer<typeof projectRole>;

@@ -25,7 +25,9 @@ export {
 export { findProject, hereText, projectsHere, resolveProject, type ProjectsHere } from "./context/here";
 export { projectsAreOff, projectsOffText, switchProjects } from "./context/switch";
 export { threadFromEnvironment, type ThreadEnvironment } from "./context/threads";
-export { joinProject, noteThread, resumeProject } from "./join";
-export { projectSessionNotice } from "./context/session";
+export { leadProject, resumeProject, seatCreator } from "./lead";
+export { notLeadText, spawnWorker, type SpawnedWorker } from "./spawn";
+export { sessionSeat, type SessionSeat } from "./sessionSeat";
+export { followProjectSession } from "./context/session";
 export { claimStep, projectBoard, releaseStep } from "./context/board";
 export { dismissSighting, openSightings, recordSighting } from "./context/sightings";

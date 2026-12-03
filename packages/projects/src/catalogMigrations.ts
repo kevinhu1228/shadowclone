@@ -15,4 +15,6 @@ export const catalogMigrations: readonly string[] = [
   CREATE TABLE threadLinks(projectId TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE, engine TEXT NOT NULL, threadId TEXT NOT NULL, folder TEXT NOT NULL, first TEXT NOT NULL, last TEXT NOT NULL, PRIMARY KEY(projectId,engine,threadId));
   INSERT INTO sources(projectId,folder,main,added) SELECT id,root,1,strftime('%Y-%m-%dT%H:%M:%fZ','now') FROM projects;
   PRAGMA user_version=5;`,
+  `ALTER TABLE projects ADD COLUMN maxWorkers INTEGER NOT NULL DEFAULT 4;
+  PRAGMA user_version=6;`,
 ];
