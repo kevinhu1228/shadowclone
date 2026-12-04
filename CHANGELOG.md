@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.64](https://github.com/theonly1me/shadowclone/compare/v0.0.63...v0.0.64) (2026-12-04)
+
+
+### Documentation
+
+* bring back the cut-out letter banner with the control plane line ([#344](https://github.com/theonly1me/shadowclone/issues/344)) ([6c7e8fd](https://github.com/theonly1me/shadowclone/commit/6c7e8fd6e53fa17f0fbd99615f440019403d914a))
+
 ## [0.0.63](https://github.com/theonly1me/shadowclone/compare/v0.0.62...v0.0.63) (2026-12-04)
 
 
