@@ -61,6 +61,7 @@ html[data-theme="cutout"] .tabs {
 
 @media (max-width: 640px) {
   html[data-theme="cutout"] .bar {
+    flex-wrap: wrap;
     gap: 10px;
     padding-inline: 14px;
   }
