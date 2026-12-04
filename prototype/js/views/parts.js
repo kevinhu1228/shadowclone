@@ -7,8 +7,9 @@ export function shell({ section, body }) {
     <header class="bar">
       <a class="logo" href="#/"><img src="favicon.svg" alt="" />shadowclone</a>
       <nav class="bar-nav">
-        ${link("projects", count ? `Projects <span class="count">${count}</span>` : "Projects", "#/")}
+        ${link("overview", "Overview", "#/")}
         ${link("skills", "Skills", "/skills/")}
+        ${link("projects", count ? `Projects <span class="count">${count}</span>` : "Projects", "#/projects")}
         ${link("settings", "Settings", "#/settings/agents")}
       </nav>
     </header>

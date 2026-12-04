@@ -1,6 +1,6 @@
 # Design prototype
 
-A clickable prototype of the local pages that [design record 052](../docs/design/052-shared-projects.md) describes. It shows projects as the start page, editable plans, live sessions, the skill tree, and the settings that agents configure. All data is synthetic.
+A clickable prototype of the local pages that [design record 052](../docs/design/052-shared-projects.md) describes. The start page is the Overview, with the three parts of the [control plane](../docs/design/058-control-plane.md). The prototype also shows projects, editable plans, live sessions, the skill tree, and the settings that agents configure. All data is synthetic.
 
 ## Build and open it
 

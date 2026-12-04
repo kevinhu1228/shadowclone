@@ -29,7 +29,7 @@ export function renderPlan({ tab }) {
   return shell({
     section: "projects",
     body: `
-      <p class="crumb"><a href="#/">Projects</a> / <a href="#/project/kitebird/plans">Kitebird</a> / Plan</p>
+      <p class="crumb"><a href="#/projects">Projects</a> / <a href="#/project/kitebird/plans">Kitebird</a> / Plan</p>
       <section class="intro">
         <h1>${planDoc.title}</h1>
         ${stageLine()}

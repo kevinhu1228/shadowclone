@@ -56,7 +56,7 @@ export function renderProject({ projectId, view }) {
   return shell({
     section: "projects",
     body: `
-      <p class="crumb"><a href="#/">Projects</a> / ${project.name}</p>
+      <p class="crumb"><a href="#/projects">Projects</a> / ${project.name}</p>
       <section class="intro">
         <h1>${project.name}</h1>
         <p>${project.goal}</p>

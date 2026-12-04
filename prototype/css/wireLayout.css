@@ -92,6 +92,12 @@
   }
 
   .bar {
+    flex-wrap: wrap;
+    row-gap: 10px;
     padding: 12px 18px;
+  }
+
+  .bar-nav {
+    flex-wrap: wrap;
   }
 }
