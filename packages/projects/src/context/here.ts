@@ -59,6 +59,6 @@ export function resolveProject(options: Store & { readonly cwd: string; readonly
   if (options.project) return openContext({ ...options, projectId: findProject({ ...options, query: options.project }).id });
   const here = projectsHere(options);
   if (here.kind === "one") return here.view;
-  if (here.kind === "several") throw new Error(`${severalText(here.matches)}\nOr name the project with --project.`);
-  throw new Error(`${noProjectText} Name the project with --project.`);
+  if (here.kind === "several") throw new Error(`${severalText(here.matches)}\nOr name the project: shadowclone project board "<project>".`);
+  throw new Error(`${noProjectText} Name the project: shadowclone project board "<project>".`);
 }

@@ -83,6 +83,7 @@ export function createProject(options: Store & { input: CreateInput }): Snapshot
           const seat = work.db.query("INSERT INTO seats(projectId,role,engine) VALUES(?,?,?)");
           seat.run(work.projectId, "lead", input.lead);
           seat.run(work.projectId, "worker", input.worker);
+          for (const [index, engine] of input.moreWorkers.entries()) seat.run(work.projectId, `worker-${index + 2}`, engine);
           work.db
             .query(
               "INSERT INTO work.threads(id,title,recipient,state,generation) VALUES(?, 'Project chat', 'lead','chat',0)",

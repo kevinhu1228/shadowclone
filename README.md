@@ -73,7 +73,7 @@ A project is like a Claude Project that every coding agent can use. shadowclone 
 
 ![Your projects: what needs you, and every project with its last handoff](docs/assets/projects-home.jpg)
 
-**Every agent knows where the work is.** A project keeps its context in a private Git folder on your machine. The folder holds what the project is, its rules, its plans, its decisions, and a handoff from each session. An agent in a project folder gets a short note with the path of that folder. A project can use many folders, and a folder can belong to many projects. It reads only the files that its task needs.
+**Every agent knows where the work is.** A project keeps its context in a private Git folder on your machine. The folder holds what the project is, its rules, its plans, its decisions, and a handoff from each session. Only the agents in the project read it: the session that created it, and the workers that this lead starts. A session that you open for other work hears nothing about the project. A project can use many folders, and a folder can belong to many projects. An agent reads only the files that its task needs.
 
 **Plans you can read and edit.** Agents write plans in Markdown. You read them as formatted pages and edit them in place. Decisions show the recommended option, and the work continues with it until you choose. Diagrams in a plan draw as pictures.
 
@@ -85,12 +85,12 @@ A project is like a Claude Project that every coding agent can use. shadowclone 
 
 ```bash
 shadowclone project board
-shadowclone project claim "Return Retry-After" --as "Codex"
+shadowclone project spawn codex "Return Retry-After on each 429"
 ```
 
 **One list of what needs you.** Decisions in plans, questions from your clones, finished clone pull requests, and folders that no project uses yet all wait on the home page. Answer them there, or on your phone through the hub.
 
-**Works in every agent.** With live sessions on, Claude Code and Codex get the project note at start. Any other agent runs `shadowclone project here`, or you paste `shadowclone resume "<name>"`. An agent in a sandbox uses the `shadowclone_project_context` MCP tool. See the [Projects guide](docs/guides/projects.md).
+**The lead starts its workers.** Ask an agent to start a project, and it becomes the lead. The lead starts each worker as a new Claude Code or Codex session, in tmux or in the background, with its task. To read a project in another agent, paste `shadowclone resume "<name>"`. See the [Projects guide](docs/guides/projects.md).
 
 In the same project, one lead can work with any number of workers on this machine. In Rex, cmux, T3 Code or another local MCP client, select **IDE agent (MCP)** and give that agent its one-time join code.
 

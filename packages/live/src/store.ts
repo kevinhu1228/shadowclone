@@ -11,6 +11,7 @@ import {
 import type { LivePaths } from "./paths";
 import { liveIdPattern, pairIdPattern } from "./board";
 import { liveRecordSchema, type LiveRecord } from "./record";
+import { processRuns } from "./agentProcess";
 
 const endedKeepMilliseconds = 86_400_000;
 
@@ -119,6 +120,10 @@ export async function listRecords(options: {
       ((record.state === "ended" && age > endedKeepMilliseconds) || age > staleMilliseconds)
     ) {
       await removeSessionFiles({ paths: options.paths, id: record.id });
+    } else if (record !== null && record.state !== "ended" && record.pid !== undefined && !processRuns(record.pid)) {
+      const ended: LiveRecord = { ...record, state: "ended", attention: null, updatedAt: options.now.toISOString() };
+      await writeRecord({ paths: options.paths, record: ended });
+      records.push(ended);
     } else if (record !== null) {
       records.push(record);
     }

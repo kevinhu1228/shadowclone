@@ -68,7 +68,7 @@ test("a folder outside the project gets no pointer until the owner adds it", asy
   }
 }, 30_000);
 
-test("two projects in one folder are both listed, and a claim without a project name takes nothing", async () => {
+test("two projects in one folder are both listed, and the board asks which project to show", async () => {
   const box = await sandbox();
   try {
     await box.command({ cwd: box.shop, args: ["project", "create", "Shop", "Sell climbing gear"] });
@@ -77,9 +77,9 @@ test("two projects in one folder are both listed, and a claim without a project 
     expect(here.output).toBe(
       'Several shadowclone projects include this folder:\n- Shop admin: Build the admin\n- Shop: Sell climbing gear\nAsk the owner which project this task belongs to. Then run shadowclone resume "<project>".',
     );
-    const claim = await box.command({ cwd: box.shop, args: ["project", "claim", "Totals", "--as", "Codex"] });
-    expect(claim.exitCode).not.toBe(0);
-    expect(claim.error).toContain("Or name the project with --project.");
+    const board = await box.command({ cwd: box.shop, args: ["project", "board"] });
+    expect(board.exitCode).not.toBe(0);
+    expect(board.error).toContain('Or name the project: shadowclone project board "<project>".');
     const list = await box.command({ cwd: box.other, args: ["project", "list"] });
     expect(list.output).toBe(
       `Shop admin: Build the admin\n  folder: ${box.shop}\n  last activity: none yet\n\nShop: Sell climbing gear\n  folder: ${box.shop}\n  last activity: none yet`,

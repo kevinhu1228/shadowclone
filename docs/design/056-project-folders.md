@@ -1,5 +1,7 @@
 # Projects that reference folders
 
+> [057](057-project-seats.md) replaces the start note, `project join`, and claims by name. The folder and thread pointer parts still apply.
+
 ## Problem
 
 [052](052-shared-projects.md) links a project to repository remotes, and a remote links to one project at a time. Two pieces of work in one repository cannot be two projects. A folder that is not a Git checkout cannot be part of a project.

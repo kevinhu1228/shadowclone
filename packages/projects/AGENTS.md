@@ -15,7 +15,7 @@ Owns local projects, participant bindings, task threads, decisions and the docum
 
 ## Rules
 
-Only the owner can answer a project decision. The owner binds a session, or a session binds itself with `project join` when the owner or the lead asks. Each join notifies the lead, and the owner can remove the seat. A folder never joins a session to a project on its own. A participant reads project work after redeeming its own invitation. Keep secrets out of snapshots. A project document contains only material submitted for that project. The owner can issue a five-minute join code for an IDE seat. That seat can operate through local MCP with live capture off. Never read native transcripts. Give an agent the path of the context store, never its text. Commit each owner edit and each handoff in the context store, and redact secrets first.
+Only the owner can answer a project decision. A session gets a seat in four ways only. It creates the project, it runs `project lead` for a free lead seat, the lead starts it with `project spawn`, or the owner attaches it. A folder never gives a session a seat or a note on its own. Only a seated session can claim a plan step. A participant reads project work after redeeming its own invitation. Keep secrets out of snapshots. A project document contains only material submitted for that project. The owner can issue a five-minute join code for an IDE seat. That seat can operate through local MCP with live capture off. Never read native transcripts. Give an agent the path of the context store, never its text. Commit each owner edit and each handoff in the context store, and redact secrets first.
 
 ## Tests
 

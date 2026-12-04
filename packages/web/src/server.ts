@@ -12,6 +12,7 @@ export function serveBuildWizard(
     readonly projects?: boolean;
     readonly projectId?: string;
     readonly port?: number;
+    readonly onRequest?: () => void;
   },
 ) {
   const token = `${crypto.randomUUID()}${crypto.randomUUID()}`;
@@ -42,7 +43,10 @@ export function serveBuildWizard(
         },
       }),
     },
-    fetch: handler,
+    fetch: (request) => {
+      options.onRequest?.();
+      return handler(request);
+    },
   });
 
   origin = `http://127.0.0.1:${server.port}`;

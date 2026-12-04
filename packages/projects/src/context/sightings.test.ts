@@ -5,7 +5,7 @@ import path from "node:path";
 import { indexProjects } from "../service";
 import { projectFixture } from "../fixtures";
 import { dismissSighting, openSightings } from "./sightings";
-import { projectSessionNotice } from "./session";
+import { followProjectSession } from "./session";
 
 function outsideFolder(name: string): string {
   return realpathSync(mkdtempSync(path.join(os.tmpdir(), `projects-${name}-`)));
@@ -16,8 +16,8 @@ test("a session in a folder outside every project becomes one suggestion until t
   const atlas = outsideFolder("atlas");
   const ledger = outsideFolder("ledger");
   try {
-    const start = (cwd: string) => projectSessionNotice({ ...f.context, event: "SessionStart", cwd, session: "Codex" });
-    expect(start(atlas)).toBeNull();
+    const start = (cwd: string) => followProjectSession({ ...f.context, event: "SessionStart", cwd, session: "Codex" });
+    start(atlas);
     start(atlas);
     expect(openSightings(f.context)).toEqual([atlas]);
     expect((await indexProjects({ ...f.context, root: f.root })).suggestions).toEqual([atlas]);

@@ -5,7 +5,8 @@ import { showError, slot } from "../projectWidgets";
 import { mountDocument } from "./doc/editor";
 import { needsMarkup, projectNeeds } from "./needs";
 import { renderBoard } from "./board";
-import { liveNowMarkup, watchLiveNow } from "./liveNow";
+import { watchLiveNow } from "./liveNow";
+import { liveNowMarkup } from "./liveNowView";
 import { handoffsMarkup, knowledgeMarkup, overviewMarkup, plansMarkup, threadsMarkup } from "./projectViews";
 import { type ProjectView, projectLink } from "./route";
 

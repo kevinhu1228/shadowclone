@@ -1,13 +1,7 @@
 import { randomUUID } from "node:crypto";
-import { realpathSync } from "node:fs";
-import path from "node:path";
 import type { Engine } from "./browser";
 import { projectText } from "./content";
-import { withWorkspace, type Store, type Workspace } from "./database";
-import { digest } from "./digest";
-import { newKey } from "./memberKey";
-
-const invitationMilliseconds = 300_000;
+import type { Workspace } from "./database";
 
 function workerNumber(role: string): number {
   if (role === "worker") return 1;
@@ -57,51 +51,4 @@ export function removeWorker(options: { readonly work: Workspace; readonly role:
     .query("DELETE FROM seats WHERE projectId=? AND role=?")
     .run(options.work.projectId, options.role);
   if (!removed.changes) throw new Error("No such worker in this project.");
-}
-
-export function joinSeat(
-  options: Store & {
-    readonly projectId: string;
-    readonly cwd: string;
-    readonly liveId: string;
-    readonly started: string;
-    readonly engine: Exclude<Engine, "mcp">;
-  },
-): string | null {
-  return withWorkspace({
-    ...options,
-    id: options.projectId,
-    run: (work) =>
-      work.db
-        .transaction(() => {
-          if (work.db.query("SELECT 1 FROM seats WHERE liveId=?").get(options.liveId)) return null;
-          const invitation = newKey();
-          const folder = realpathSync(options.cwd);
-          const expires = Date.now() + invitationMilliseconds;
-          const lead = work.db
-            .query(
-              "UPDATE seats SET liveId=?,started=?,generation=generation+1,state='invited',invitation=?,expires=?,folder=? WHERE projectId=? AND role='lead' AND engine=? AND state='empty' AND liveId IS NULL",
-            )
-            .run(options.liveId, options.started, digest(invitation), expires, folder, work.projectId, options.engine);
-          const join = `Call shadowclone_project with operation join, projectId ${work.projectId} and invitation ${invitation}. Keep credentials private.`;
-          if (lead.changes)
-            return `This session joined the project as its lead. ${join} The owner talks to you. Pass each worker the context that its step needs, and read the updates that workers send to project chat.`;
-          const base = work.db
-            .query(
-              "UPDATE seats SET engine=?,liveId=?,started=?,generation=generation+1,state='invited',invitation=?,expires=?,folder=? WHERE projectId=? AND role='worker' AND state='empty' AND liveId IS NULL",
-            )
-            .run(options.engine, options.liveId, options.started, digest(invitation), expires, folder, work.projectId);
-          const role = base.changes ? "worker" : nextWorker(work);
-          if (!base.changes)
-            work.db
-              .query(
-                "INSERT INTO seats(projectId,role,engine,liveId,started,generation,state,invitation,expires,folder) VALUES(?,?,?,?,?,1,'invited',?,?,?)",
-              )
-              .run(work.projectId, role, options.engine, options.liveId, options.started, digest(invitation), expires, folder);
-          const engineName = options.engine === "claude" ? "Claude Code" : "Codex";
-          notifyLead({ work, author: role, text: `${engineName} joined as ${role} in ${path.basename(folder)}.` });
-          return `This session joined the project as ${role}. ${join} Before you start, take an open board step with shadowclone_project_work action takeStep, and send short updates to the lead. The owner talks to the lead, and the lead passes you context.`;
-        })
-        .immediate(),
-  });
 }

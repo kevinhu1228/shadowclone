@@ -27,7 +27,7 @@ test("a version 4 catalog keeps each project root as its main folder and drops r
       }),
     });
     expect(upgraded).toEqual({
-      version: 5,
+      version: 6,
       tables: ["projects", "seats", "sightings", "sources", "threadLinks"],
       matches: [{ id: "p1", name: "Shop", goal: "Test the cart" }],
     });

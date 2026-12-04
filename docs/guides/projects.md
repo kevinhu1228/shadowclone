@@ -4,7 +4,7 @@ A project is a ledger of one piece of work. It keeps the context, plans, decisio
 
 ## Start a project
 
-1. In the folder where the work starts, run `shadowclone project create "<name>" "<goal>"`. Or open `shadowclone project open` and select **Start a project here**. The folder does not need to be a Git checkout. The command prints the project ID and the command that opens it. Add `--json` to print the full project record.
+1. In the folder where the work starts, ask your agent to start a project, or run `shadowclone project create "<name>" "<goal>"`. Or open `shadowclone project open` and select **Start a project here**. The folder does not need to be a Git checkout. The command prints the project ID and the command that opens it. Add `--json` to print the full project record. If a Claude Code or Codex session runs the command, that session becomes the lead.
 2. That folder is the main folder of the project. If the work also changes another folder, run `shadowclone project link "<name>"` in it, or give the folder: `shadowclone project link "<name>" ~/code/docs-site`. To remove a folder, run `shadowclone project unlink "<name>" <folder>`.
 3. Any number of projects can use the same folder. Each project is one piece of work, not one repository.
 4. Shadowclone keeps the context in a private Git folder: `~/.shadowclone/projects/<project-id>/context/`.
@@ -20,17 +20,15 @@ A project is a ledger of one piece of work. It keeps the context, plans, decisio
 
 ## How agents use it
 
-An agent gets the path of the context, never its text. It reads only the files that its task needs.
+Only the agents in a project use it: the lead, and the workers that the lead starts. A session that you open for other work hears nothing about a project, even in a project folder. An agent gets the path of the context, never its text. It reads only the files that its task needs.
 
-- **With live sessions on:** a Claude Code or Codex session that starts in a project folder, or below it, gets a short note. The note names the project and the context path. If several projects use the folder, the note lists each name and goal and tells the agent to ask you which one.
-- **With the bundled skill:** the `shadowclone-projects` skill tells any agent to run `shadowclone project here` before task work.
-- **By name:** tell the agent the project in your own words, such as "continue the cart fix project". The agent runs `shadowclone project list`, which prints each project's name, goal, folders, and last activity, and finds the match.
-- **In any other agent:** paste `shadowclone resume "<name>"`. It prints the same note.
+- **Seated sessions:** the lead and each worker get the context path with their seat.
+- **By name:** tell any agent the project in your own words, such as "continue the cart fix project". The agent runs `shadowclone project list` to find the match, then `shadowclone resume "<name>"`. This gives it the context path, but no seat.
 - **In a sandbox:** an agent that cannot read the context folder calls the `shadowclone_project_context` MCP tool.
 
-An agent never creates a project on its own. If no project fits and the task is new work, the skill lets it propose a name and a goal. It creates the project only after you agree.
+An agent never creates a project on its own. If the task is new work that needs several agents, the skill lets it propose a name and a goal. It creates the project only after you agree.
 
-To turn projects off, run `shadowclone project off`. Then `shadowclone project here` says that projects are off, sessions get no note, and agents do not propose or join projects. Run `shadowclone project on` to turn them on again.
+To turn projects off, run `shadowclone project off`. Then `shadowclone project here` says that projects are off, and agents do not propose or lead projects. Run `shadowclone project on` to turn them on again.
 
 Before an agent stops, it writes a handoff in `sessions/`. When a live session stops, shadowclone commits the changes in the context folder of each project that uses its folder. Each of your edits is one commit too. Shadowclone redacts recognized secrets before each commit.
 
@@ -39,15 +37,15 @@ Before an agent stops, it writes a handoff in `sessions/`. When a live session s
 The board shows the steps of every plan in the project. An open step (`- [ ]`) is free. A step that a session took shows that session's name. A checked step (`- [x]`) is done.
 
 1. An agent runs `shadowclone project board` to see the steps.
-2. It takes a step with `shadowclone project claim "<start of the step>" --as "<agent name>"`. If another session has it, the command names that session and takes nothing. A claim needs a session name, so that other agents know who took the step. The name is free text, so use it for agents outside the project. A project member takes a step with its member key instead (see below).
-3. If several projects use the folder, the board commands list them and take nothing. Add `--project "<name>"` to name one.
+2. The lead or a worker takes a step with `shadowclone project claim "<start of the step>"`. The step records its role, such as `worker-2 (Codex)`. If another agent has it, the command names that agent and takes nothing. A session without a seat cannot take a step.
+3. If several projects use the folder, `project board` lists them and shows nothing. Name one: `shadowclone project board "<name>"`.
 4. It checks the step in the plan when the work is done, or runs `shadowclone project release "<start of the step>"` when it stops early.
 
-A claim ends after 24 hours. An agent without a shell uses the `board`, `claim`, and `release` operations of the `shadowclone_project_context` MCP tool. Your phone shows the open work of each project on the hub board.
+A claim ends after 24 hours. A member without a shell uses the `takeStep` and `giveBackStep` actions of `shadowclone_project_work`. Your phone shows the open work of each project on the hub board.
 
 ## Read and edit on the local page
 
-Run `shadowclone project open`. The start page lists what needs you across all projects, then one card for each project. The queue shows plan decisions and live session questions. It also shows clone questions that you answer there, clone pull requests ready for review, and folders that a session used without a project. Add such a folder to a project, or dismiss it.
+Run `shadowclone project open`, or ask the lead to show you the page. The command opens the page in your browser, prints its address, and returns. The start page lists what needs you across all projects, then one card for each project. The queue shows plan decisions and live session questions. It also shows clone questions that you answer there, clone pull requests ready for review, and folders that a session used without a project. Add such a folder to a project, or dismiss it.
 
 - **Overview:** where the project is, what needs you, the live sessions, the latest handoffs, and the note that agents get.
 - **Plans:** each plan file. Open a plan to read the part for you or the part for the next agent. Click any part to edit it as Markdown. Click outside it to save, or press Esc to cancel. Answer a decision with one click. If an agent changed the file while you edited it, the page shows both versions and you keep one.
@@ -62,11 +60,13 @@ Run `shadowclone project open`. The start page lists what needs you across all p
 A project has one lead and any number of workers. Each one can be Claude Code, Codex, or an IDE agent such as Cursor.
 
 - **You talk to the lead.** Give the lead your context and goals. The lead passes each worker the context that its step needs, and it owns the result.
-- **A session joins when you ask.** Turn on live sessions. Then tell a running Claude Code or Codex session "join the cart fix project". It runs `shadowclone project join "<name>"`, which gives a seat to the thread that ran it. It fills the empty first worker seat, or else gets a new one such as `worker-3`. If no session holds the lead seat, a session of the lead's engine becomes the lead. The lead gets a note such as "Codex joined as worker-3 in shop". A session never joins because it started in a project folder. A worker can use its own checkout or worktree.
-- **The lead adds agents.** The lead, or you, runs `shadowclone project add-worker <id> claude|codex|mcp`. Then start the agent on the **Sessions** view, or tell a running session to join.
+- **The creator leads.** Turn on live sessions. The Claude Code or Codex session that creates the project takes the lead seat. If the lead session ends, tell another session "lead the cart fix project". It runs `shadowclone project lead "<name>"`, which takes the lead seat only while no live session holds it.
+- **The lead starts its workers.** The lead runs `shadowclone project spawn claude|codex "<task>"`. Shadowclone uses an empty seat of that engine, or adds one such as `worker-3`. It starts the agent in tmux, and prints the `tmux attach` command. With `--background`, the agent runs headless with its own permission settings, and its output goes to a private log. With `--folder <directory>`, it starts in another checkout or worktree. No other session can join.
+- **A worker limit.** A project allows 4 live workers. The lead cannot start a fifth until one ends. Change the limit with `shadowclone project action <id> '{"operation":"setMaxWorkers","count":<n>}'`.
+- **You can still add seats.** Run `shadowclone project add-worker <id> claude|codex|mcp`. Then attach a running session or start one on the **Sessions** view.
 - **Add an IDE agent.** Select **Add an IDE agent worker** on the **Sessions** view, or run `shadowclone project add-worker <id> mcp`. Give the one-time code to the agent.
 - **Workers take steps under their role.** A worker uses the `takeStep` and `giveBackStep` actions of `shadowclone_project_work`. The project records its role and engine, such as `worker-3 (Codex)`, and only that worker or you can give the step back.
-- **Workers report on their own.** The lead gets a one-line update in project chat for each change. A change is a worker that joins, takes a step, finishes a step, gives a step back, or ends its session. The lead does not poll the workers unless you ask.
+- **Workers report on their own.** The lead gets a one-line update in project chat for each change. A change is a worker that starts, takes a step, finishes a step, gives a step back, or ends its session. The lead does not poll the workers unless you ask.
 - **Remove a worker.** Select **Remove** on an added worker. Its threads stay in the history.
 
 shadowclone does not create branches or worktrees for workers. Claims stop two agents from taking the same step, but not from editing the same files. Decide how workers share the repository, and tell the lead.

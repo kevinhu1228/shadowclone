@@ -2,7 +2,6 @@ import {
   changeFolder,
   findProject,
   hereText,
-  noteThread,
   openContext,
   projectStore,
   projectsHere,
@@ -19,13 +18,12 @@ export function resumeCommand(args: readonly string[]): void {
   const store = projectStore();
   const cwd = process.cwd();
   if (query) {
-    console.log(resumeProject({ ...store, query, cwd, environment: process.env }));
+    console.log(resumeProject({ ...store, query }));
     return;
   }
   const here = projectsHere({ ...store, cwd });
   if (here.kind === "none")
     throw new Error('No project includes this folder. Run shadowclone resume "<project>", or shadowclone project list.');
-  if (here.kind === "one") noteThread({ ...store, projectId: here.view.projectId, cwd, environment: process.env });
   console.log(hereText(here));
 }
 
