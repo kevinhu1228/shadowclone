@@ -27,7 +27,7 @@ A control plane decides and coordinates, and another part does the work. Your ag
 
 **What it is not.** shadowclone is not a coding agent and not a model. It writes no code. It is not a harness: each agent stays in the terminal, IDE, or app that you run it in. It is not only a skills library. The library is shadowclone skills. The control plane delivers it, keeps it current, shares the work, and starts the runs.
 
-**Free and open source.** shadowclone runs on your machine, under the MIT license. It needs no account and no server. It works with the agents and subscriptions that you already have. Read [what is shadowclone](docs/overview.md) and [why I built it](docs/motivation.md).
+**Free and open source.** shadowclone runs on your machine, under the MIT license. It needs no account and no server. It works with the agents and subscriptions that you already have. Read [what is shadowclone](docs/overview.md) and [the motivation](docs/motivation.md).
 
 ![The skill map, with skills grouped by category and the details of one skill](docs/assets/agent-builds.jpg)
 
@@ -81,7 +81,9 @@ To add the plugin, run `/plugin install shadowclone@shadowclone` after `/plugin 
 
 ![Your projects: what needs you, and every project with its last handoff](docs/assets/projects-home.jpg)
 
-**A lead and its workers.** Ask an agent to start a project, and it becomes the lead. The lead starts each worker as a new Claude Code or Codex session, in tmux or in the background, with its task. Up to 4 workers run at once. In Rex, cmux, T3 Code, or another local MCP client, select **IDE agent (MCP)** and give that agent its one-time join code. A session that you open for other work hears nothing about the project.
+**A lead and its workers.** Ask an agent to start a project, and it becomes the lead. The lead starts each worker as a new Claude Code or Codex session, in tmux or in the background, with its task. Up to 4 workers run at once.
+
+In Rex, cmux, T3 Code, or another local MCP client, select **IDE agent (MCP)** and give that agent its one-time join code. A session that you open for other work hears nothing about the project.
 
 **Plans you can read and edit.** Agents write plans in Markdown. You read them as formatted pages and edit them in place. Decisions show the recommended option, and the work continues with it until you choose. Diagrams in a plan draw as pictures.
 
@@ -100,7 +102,9 @@ To read a project in another agent, paste `shadowclone resume "<name>"`. See the
 
 **On this machine.** The lead starts workers in tmux or in the background. One list shows what needs you: decisions in plans, questions from your clones, and finished clone pull requests.
 
-**In a clone, while you are away.** Tell your agent "start a clone to fix the flaky date parser test", or run `shadowclone clone start`. Claude Code or Codex works as you, with your skills, on your Claude or ChatGPT plan or a key. Each clone runs in a fresh Docker container on a machine that you own, and your tokens stay in a file on that machine. It stops when its draft pull request has green CI. See the [clones guide](docs/guides/clones.md).
+**In a clone, while you are away.** Tell your agent "start a clone to fix the flaky date parser test", or run `shadowclone clone start`. Claude Code or Codex works as you, with your skills, on your Claude or ChatGPT plan or a key.
+
+Each clone runs in a fresh Docker container on a machine that you own, and your tokens stay in a file on that machine. It stops when its draft pull request has green CI. See the [clones guide](docs/guides/clones.md).
 
 ```text
 $ shadowclone clone start --repo you/app "fix the flaky date parser test"
@@ -109,7 +113,9 @@ $ shadowclone clone list
 k3x9m2qa done you/app shadowclone/k3x9m2qa #43 2026-10-18T14:02:11Z fix the flaky date parser test
 ```
 
-**On GitHub, for your team.** The Actions bot runs in GitHub Actions with your selected skills and one provider API key: Anthropic, OpenAI, an OpenAI-compatible endpoint, or Cursor. Anyone with write access can tag it. It works on issues, opens pull requests, and follows checks and review feedback. You decide when to merge. The bot reads the key from a GitHub environment, and shadowclone never sees it. See the [Actions bot guide](docs/guides/actions-bot.md).
+**On GitHub, for your team.** The Actions bot runs in GitHub Actions with your selected skills and one provider API key: Anthropic, OpenAI, an OpenAI-compatible endpoint, or Cursor. Anyone with write access can tag it. It works on issues, opens pull requests, and follows checks and review feedback. You decide when to merge.
+
+The bot reads the key from a GitHub environment, and shadowclone never sees it. See the [Actions bot guide](docs/guides/actions-bot.md).
 
 **In reviews.** Run `shadowclone review 123` for a local review with your Claude subscription. Equip `guided-pr-review` and `shadowclone-review` for a guided review that you read before you see the agent's findings. Comment `@<bot> review` on a pull request for a review on GitHub. See [reviews](docs/guides/reviews.md).
 
@@ -156,7 +162,7 @@ Read the docs at [docs.shadowclone.co](https://docs.shadowclone.co), or in [`doc
 
 | Part              | Guides                                                                                                                                                                                                                                                |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Start here        | [What is shadowclone](docs/overview.md), [Why I built it](docs/motivation.md)                                                                                                                                                                         |
+| Start here        | [What is shadowclone](docs/overview.md), [Motivation](docs/motivation.md)                                                                                                                                                                             |
 | What they know    | [Agent builds](docs/guides/agent-builds.md), [Learning](docs/guides/learning.md), [Skill maintenance](docs/guides/skills.md), [Repository setup](docs/guides/repositories.md), [Pi](docs/guides/pi.md), [OpenCode](docs/guides/opencode.md)           |
 | What they work on | [Projects](docs/guides/projects.md)                                                                                                                                                                                                                   |
 | Where they run    | [Delegated work](docs/guides/delegated-work.md), [Clones](docs/guides/clones.md), [Actions bot](docs/guides/actions-bot.md), [Reviews](docs/guides/reviews.md), [Hub](docs/guides/hub.md)                                                             |

@@ -1,10 +1,10 @@
 # Architecture
 
-shadowclone is a control plane for coding agents. This page shows its packages, how they depend on each other, how data moves, and where the trust boundaries are. For skills, local records keep evidence, scope, publication decisions, and revisions. Native instructions keep universal rules automatic and require a scoped catalog lookup for task-specific learned skills.
+shadowclone is a control plane for coding agents. For skills, local records keep evidence, scope, publication decisions, and revisions. Native instructions keep universal rules automatic and require a scoped catalog lookup for task-specific learned skills.
 
 ## The three parts
 
-shadowclone is a control plane for coding agents. [What is shadowclone](../overview.md) explains the three parts. Each package serves one part, or the base that the parts share.
+[What is shadowclone](../overview.md) explains the three parts. Each package serves one part, or the base that the parts share.
 
 | Part | Packages |
 | --- | --- |
