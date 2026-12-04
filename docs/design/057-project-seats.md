@@ -70,6 +70,7 @@ If shadowclone cannot create the project store, the error names the folder and s
 - `project create --worker codex --worker claude` makes `worker` (codex) and `worker-2` (claude).
 - `project open <name> --no-open` prints an address that serves the page, and exits.
 - A live record whose process id does not run lists as `ended`.
+- Four prompt smoke cases check the skill text on each pull request. In `skills/shadowclone-projects/`, a session in a project folder runs no project command. A lead starts a Codex worker with `project spawn`, and runs `project open` itself. In `skills/plan-with-review-page/`, a session without a seat writes its plan under `/tmp/agent-artifacts/`.
 
 ### Data handling
 

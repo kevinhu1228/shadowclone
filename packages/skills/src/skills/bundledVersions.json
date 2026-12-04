@@ -222,6 +222,9 @@
     ],
     "assets/fonts/OFL-plex-mono.txt": [
       "db37434349ae1b473c9af8caa034a9dedc514330d2eeb099fc0cf007f8ba30ff"
+    ],
+    "plan-in-temp-without-seat.eval.json": [
+      "d679d483b468d8c617bb554fc35e288300cbe59c1ff62c62bdf6e767b1fd9aa5"
     ]
   },
   "prove-regression-tests": {
@@ -266,6 +269,15 @@
       "837c2d8973a9eb6854eb5df35e293ab05507c0597effc5fd94da9b1df0347744",
       "9a7da862b2e5635e15598e8a232b953714fcd15b30e8a9d5db6469d1b9a2defa",
       "3fb8d92cf92ccabb4d98d0b664e1fd46fb48147d90957d024c58a4bde69ca721"
+    ],
+    "lead-opens-project-page.eval.json": [
+      "93e6b08dd7ab1e4c060d8bc9f399dc728257e9410ae52d39aeb326dd8fdb06bc"
+    ],
+    "lead-starts-codex-worker.eval.json": [
+      "7e6f656288b86a757181921e0c4a9a13f26376aee7e125af216cbe599ea1a29b"
+    ],
+    "no-seat-in-project-folder.eval.json": [
+      "06f8c4fcca67fc7ef6625c17ab01076bf002d391ad18bb7fc694c7a9fa81e12c"
     ]
   },
   "shadowclone-review": {
