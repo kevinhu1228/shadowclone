@@ -1,0 +1,17 @@
+{
+  "name": "@shadowclone/docs-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun run scripts/prepare.ts && astro build && bun run scripts/headers.ts",
+    "dev": "bun run scripts/prepare.ts && astro dev",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test scripts"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "0.43.2",
+    "@shadowclone/design": "workspace:*",
+    "astro": "7.4.14",
+    "mermaid": "12.1.0"
+  }
+}

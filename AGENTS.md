@@ -10,6 +10,7 @@ Follow `CONTRIBUTING.md` when you edit code or prose. Read `.claude/skills/data-
 - `skills/`, `preferences/`, `plugins/`: bundled content that installers find at the root.
 - `evals/`, `tooling/`: private workspaces for evaluations and repository checks.
 - `website/`: the shadowclone.co site. Netlify builds it from `netlify.toml`. It takes its look from `packages/design`.
+- `docs-site/`: the docs.shadowclone.co site. It builds the pages in `docs/` with Astro Starlight, and Netlify builds it from `docs-site/netlify.toml`.
 - `prototype/`: the clickable design prototype, built from the same design library.
 
 ## Package rules

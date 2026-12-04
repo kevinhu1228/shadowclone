@@ -1,0 +1,11 @@
+---
+import Default from "@astrojs/starlight/components/MarkdownContent.astro";
+---
+
+<Default><slot /></Default>
+
+<script>
+  import { drawDiagrams } from "../client/diagrams";
+
+  drawDiagrams().catch(() => undefined);
+</script>

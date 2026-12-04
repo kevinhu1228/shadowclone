@@ -1,6 +1,6 @@
 # Documentation
 
-shadowclone is a control plane for coding agents. It controls what your agents know, what they work on, and where they run. The docs follow those three parts. The same pages are on the docs site at [docs.shadowclone.co](https://docs.shadowclone.co).
+shadowclone is a control plane for coding agents. It controls what your agents know, what they work on, and where they run. The docs follow those three parts. You can read them on GitHub or at [docs.shadowclone.co](https://docs.shadowclone.co).
 
 ## Start here
 

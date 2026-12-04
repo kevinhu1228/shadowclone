@@ -31,6 +31,7 @@ const skippedDirectories = [
   "out",
   "coverage",
   ".turbo",
+  ".astro",
 ] as const;
 
 export type Violation = {

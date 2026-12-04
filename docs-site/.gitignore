@@ -1,0 +1,5 @@
+.astro
+src/content/docs
+src/generated
+public/images
+public/favicon.svg

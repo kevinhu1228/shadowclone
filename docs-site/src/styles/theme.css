@@ -1,0 +1,137 @@
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --sl-color-white: #ffffff;
+  --sl-color-gray-1: color-mix(in srgb, var(--cutout-paper) 92%, #ffffff);
+  --sl-color-gray-2: color-mix(in srgb, var(--cutout-paper) 82%, var(--cutout-lilac));
+  --sl-color-gray-3: color-mix(in srgb, var(--cutout-lilac) 55%, var(--cutout-night));
+  --sl-color-gray-4: color-mix(in srgb, var(--cutout-lilac) 30%, var(--cutout-night));
+  --sl-color-gray-5: color-mix(in srgb, var(--cutout-violet-deep) 35%, var(--cutout-night-raised));
+  --sl-color-gray-6: var(--cutout-night-raised);
+  --sl-color-black: var(--cutout-night);
+  --sl-color-accent-low: var(--cutout-violet-deep);
+  --sl-color-accent: var(--cutout-violet);
+  --sl-color-accent-high: var(--cutout-lilac);
+  --sl-color-text-accent: var(--cutout-violet);
+  --sl-color-bg-nav: #000000;
+  --sl-color-hairline-light: var(--cutout-violet-deep);
+  --sl-font: "Archivo", system-ui, sans-serif;
+  --sl-font-mono: var(--cutout-font-mono);
+  --sl-content-width: 46rem;
+}
+
+body {
+  background:
+    repeating-linear-gradient(-58deg, transparent 0 46px, color-mix(in srgb, var(--cutout-violet) 2%, transparent) 46px 92px),
+    radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--cutout-violet) 10%, transparent), transparent 34%),
+    var(--cutout-night);
+  background-attachment: fixed;
+}
+
+header.header {
+  border-bottom: 0;
+  box-shadow: 0 6px 0 var(--cutout-violet);
+}
+
+.site-title {
+  gap: 0.6rem;
+  font-family: var(--cutout-font-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.sl-markdown-content :is(h1, h2, h3),
+h1#_top {
+  font-family: var(--cutout-font-display);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+h1#_top {
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  line-height: 1;
+}
+
+.sl-markdown-content h2 {
+  padding-top: 0.6rem;
+  border-top: 2px dashed var(--sl-color-gray-5);
+}
+
+.sl-markdown-content a {
+  color: var(--cutout-violet);
+  text-underline-offset: 3px;
+}
+
+.sl-markdown-content code:not(pre code) {
+  padding: 0.1em 0.35em;
+  color: var(--cutout-paper);
+  background: var(--sl-color-gray-5);
+  border-radius: 0;
+}
+
+.sl-markdown-content :is(pre, .expressive-code figure) {
+  border-radius: 0;
+}
+
+.sl-markdown-content table {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sl-markdown-content :is(th, td) {
+  border: 1px solid var(--sl-color-gray-5);
+}
+
+.sl-markdown-content th {
+  font-family: var(--cutout-font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--sl-color-gray-6);
+}
+
+.sl-markdown-content img {
+  border: 2px solid #000000;
+  box-shadow: 6px 6px 0 var(--cutout-violet-deep);
+}
+
+.diagram {
+  margin-inline: 0;
+  padding: 1rem;
+  background: var(--cutout-paper);
+  box-shadow: 6px 6px 0 var(--cutout-violet-deep);
+}
+
+.diagram img {
+  display: block;
+  margin: 0 auto;
+  border: 0;
+  box-shadow: none;
+}
+
+.diagram pre {
+  overflow-x: auto;
+  color: var(--cutout-ink);
+  background: transparent;
+}
+
+nav.sidebar a[aria-current="page"] {
+  font-weight: 600;
+  color: #000000;
+  background: #ffffff;
+  box-shadow: 4px 4px 0 var(--cutout-violet);
+}
+
+nav.sidebar .group-label .large {
+  font-family: var(--cutout-font-display);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cutout-lilac);
+}

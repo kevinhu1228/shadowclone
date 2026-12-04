@@ -48,6 +48,10 @@
       "project": ["build/**/*.ts", "src/**/*.ts"],
       "ignoreDependencies": ["@shadowclone/design"]
     },
+    "docs-site": {
+      "entry": ["scripts/*.ts", "scripts/**/*.test.ts"],
+      "project": ["scripts/**/*.ts", "src/**/*.{ts,astro,mdx}"]
+    },
     "tooling": {
       "entry": ["src/*.ts", "src/**/*.test.ts"],
       "project": ["src/**/*.ts"]
