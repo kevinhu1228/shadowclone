@@ -30,7 +30,7 @@ A project allows 4 live workers. `project spawn` refuses a fifth until a worker 
 
 ### No note for other sessions
 
-A session start in a project folder gets nothing. `project here` and `resume "<project>"` still work when the owner asks for a project. The bundled skill uses them only then. A seated session gets the context pointer with its seat.
+A session start in a project folder gets nothing. `project here` and `resume "<project>"` still work when the owner asks for a project. The bundled skill uses them only then. The bundled `plan-with-review-page` skill writes a plan into a project only for a seat holder, or for a project that the owner named. A seated session gets the context pointer with its seat.
 
 ### Plan steps
 

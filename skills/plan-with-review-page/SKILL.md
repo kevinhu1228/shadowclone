@@ -43,7 +43,7 @@ The plan is the reference for the person who approves the work and for the next 
 
 ### Write
 
-1. Run `shadowclone project here`. If it names a project, put the plan at `plans/<slug>.md` in that project's context folder. Otherwise, put it at `/tmp/agent-artifacts/<repo>/<date>-<slug>/plan.md`. If the sandbox blocks `/tmp`, use the temporary folder of the agent.
+1. If this session holds a seat in a shadowclone project, put the plan at `plans/<slug>.md` in that project's context folder. Do the same if the owner named a project for this plan. Otherwise, put it at `/tmp/agent-artifacts/<repo>/<date>-<slug>/plan.md`. If the sandbox blocks `/tmp`, use the temporary folder of the agent.
 2. Start the file with front matter: `title`, `status` (draft, approved, in progress, or done), `stage` (plan, build, verify, review, or merged), and `updated`.
 3. Write `## For you` for the person who approves the work. Define each project term the first time you use it. Use these `###` headings in this order:
    - **Summary:** what changes, why, and the result, in two or three sentences.
