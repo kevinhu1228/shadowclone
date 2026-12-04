@@ -16,6 +16,21 @@ export function isProseFile(file: string): boolean {
   return !matchesAny({ patterns: proseExclusions.excluded, file });
 }
 
+async function gitIgnored(options: {
+  readonly rootDirectory: string;
+  readonly files: readonly string[];
+}): Promise<ReadonlySet<string>> {
+  const child = Bun.spawn(["git", "check-ignore", "--stdin", "-z"], {
+    cwd: options.rootDirectory,
+    stdin: new Blob([options.files.join("\0")]),
+    stdout: "pipe",
+    stderr: "ignore",
+  });
+  const [output] = await Promise.all([new Response(child.stdout).text(), child.exited]);
+
+  return new Set(output.split("\0").filter((file) => file.length > 0));
+}
+
 export async function listProseFiles(options: {
   readonly rootDirectory: string;
 }): Promise<readonly string[]> {
@@ -31,5 +46,7 @@ export async function listProseFiles(options: {
     }
   }
 
-  return files.sort();
+  const ignored = await gitIgnored({ rootDirectory: options.rootDirectory, files });
+
+  return files.filter((file) => !ignored.has(file)).sort();
 }
