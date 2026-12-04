@@ -105,8 +105,5 @@ powers = [
     "secret:SHADOWCLONE_GUIDANCE",
 ]
 
-[agent.".mcp.json"]
-powers = ["mcp_server:shadowclone: bun run ./packages/mcp/src/server.ts"]
-
 [agent."plugins/shadowclone/.mcp.json"]
 powers = ["mcp_server:shadowclone: shadowclone mcp"]
