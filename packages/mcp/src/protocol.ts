@@ -15,6 +15,20 @@ export type JsonRpcRequest = {
   readonly params: unknown;
 };
 
+export function internalError(options: {
+  readonly request: JsonRpcRequest;
+  readonly error: unknown;
+}): Readonly<Record<string, unknown>> {
+  return {
+    jsonrpc: "2.0",
+    id: options.request.id,
+    error: {
+      code: -32603,
+      message: options.error instanceof Error ? options.error.message : "Internal error",
+    },
+  };
+}
+
 export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }

@@ -1,7 +1,13 @@
 import { localProjects } from "@shadowclone/projects";
 import { isProjectCall, runProjectTool } from "./projects";
 import { createAskTool, isAskCall } from "./ask";
-import { handleMcpRequest, isRecord, parseRequest } from "./protocol";
+import {
+  handleMcpRequest,
+  internalError,
+  isRecord,
+  type JsonRpcRequest,
+  parseRequest,
+} from "./protocol";
 import { runPreferenceTool } from "./preferences";
 import { createBotTool } from "./bot";
 import { createCloneSetupTool } from "./cloneSetup";
@@ -80,8 +86,12 @@ export async function serveMcp(
       buffer = buffer.slice(lineEnd + 1);
 
       if (line.length > 0) {
+        let answering: JsonRpcRequest | null = null;
+
         try {
           const request = parseRequest(JSON.parse(line));
+
+          answering = request;
 
           if (request === null) {
             await send({
@@ -99,6 +109,7 @@ export async function serveMcp(
             pending
               .then((toolResult) => handleMcpRequest({ request, context: "", toolResult }))
               .then((response) => (response === null ? undefined : send(response)))
+              .catch((error: unknown) => send(internalError({ request, error })))
               .catch(noop);
           } else {
             const context =
@@ -142,12 +153,12 @@ export async function serveMcp(
               await send(response);
             }
           }
-        } catch {
-          await send({
-            jsonrpc: "2.0",
-            id: null,
-            error: { code: -32700, message: "Parse error" },
-          });
+        } catch (error) {
+          await send(
+            answering === null
+              ? { jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }
+              : internalError({ request: answering, error }),
+          );
         }
       }
 
