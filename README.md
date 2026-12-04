@@ -1,23 +1,33 @@
 <div align="center">
 
-<img src="docs/assets/shadowclone-banner.jpg" alt="shadowclone: Teach one agent. Every agent knows." width="1280">
+<img src="docs/assets/shadowclone-banner.jpg" alt="shadowclone: a control plane for coding agents." width="1280">
 
 [![npm](https://img.shields.io/npm/v/@shadowclone/cli)](https://www.npmjs.com/package/@shadowclone/cli)
 [![CI](https://img.shields.io/github/actions/workflow/status/theonly1me/shadowclone/ci.yml?branch=main&label=CI)](https://github.com/theonly1me/shadowclone/actions/workflows/ci.yml)
 [![license](https://img.shields.io/github/license/theonly1me/shadowclone)](LICENSE)
 [![HOL Guard](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dtheonly1me%252Fshadowclone%26metric%3Dtrust)](https://hol.org/registry/plugins/theonly1me%2Fshadowclone)
 
-[Quick start](#quick-start) · [Skills](#skills-that-make-every-agent-work-your-way) · [Projects](#one-project-for-every-agent) · [Clones](#a-clone-works-while-you-are-away) · [Reviews](#reviews-on-your-machine-and-on-github) · [Compare](#how-shadowclone-compares-to-other-tools) · [Privacy](#privacy) · [Docs](#docs)
+[Quick start](#quick-start) · [What they know](#what-they-know) · [What they work on](#what-they-work-on) · [Where they run](#where-they-run) · [Privacy](#privacy) · [Docs](https://docs.shadowclone.co)
 
 </div>
 
-**Still copying prompts between Claude and Codex? Teach one agent. Every agent knows.**
+**Works with the agents and harnesses that you already use.**
 
-**Correct one agent, and every agent learns.** shadowclone keeps one set of skills and instructions current for Claude Code, Codex, Cursor, Pi, Antigravity, and OpenCode. It learns from your corrections and updates the skills in the background.
+## A control plane for coding agents
 
-**Switch agents, and the work picks up where it stopped.** Projects share the same plans, decisions, and handoffs with every agent. One lead and any number of agents work at the same time, and each one takes its own step from a shared board.
+Each agent keeps its own rules, memory, and threads. shadowclone keeps them in one place and gives them to every agent that you use. It works with Claude Code, Codex, Cursor, Pi, Antigravity, and OpenCode.
 
-**Free and open source.** shadowclone runs on your machine, under the MIT license. It needs no account and no server. It works with the agents and subscriptions that you already have: Claude Code, Codex, Cursor, Pi, Antigravity, and OpenCode.
+A control plane decides and coordinates, and another part does the work. Your agents do the work: they read code, write code, and run tools. shadowclone controls three things for each of them:
+
+| Part | The question | What shadowclone does |
+| --- | --- | --- |
+| [What they know](#what-they-know) | How should my agents work? | One set of skills and instructions in every agent, kept current from your corrections |
+| [What they work on](#what-they-work-on) | What is the work, and who does which part? | Projects with shared plans, decisions, a board, and handoffs, for a lead and its workers |
+| [Where they run](#where-they-run) | Where does the work happen, and how do I reach it? | Workers on this machine, clones in Docker, a bot on GitHub, reviews, and your phone |
+
+**What it is not.** shadowclone is not a coding agent and not a model. It writes no code. It is not a harness: each agent stays in the terminal, IDE, or app that you run it in. It is not only a skills library. The library is shadowclone skills. The control plane delivers it, keeps it current, shares the work, and starts the runs.
+
+**Free and open source.** shadowclone runs on your machine, under the MIT license. It needs no account and no server. It works with the agents and subscriptions that you already have. Read [what is shadowclone](docs/overview.md) and [why I built it](docs/motivation.md).
 
 ![The skill map, with skills grouped by category and the details of one skill](docs/assets/agent-builds.jpg)
 
@@ -36,12 +46,11 @@ The agent installs and configures shadowclone in about 5 minutes. You answer the
 3. It opens the skill page, where you pick skills and select **Equip**.
 4. It learns from your past sessions while you pick skills, if you agreed.
 
-Then start your first project in a repository:
+Then pick a part to start with:
 
-```bash
-shadowclone project create "Kitebird" "A booking app for small climbing gyms"
-shadowclone project open
-```
+- **What they know:** work as usual. Correct an agent once, and the correction reaches the others.
+- **What they work on:** ask your agent to "start a project for this", and it becomes the lead.
+- **Where they run:** ask your agent to "set up shadowclone clones for this repository".
 
 <details>
 <summary>Install by hand</summary>
@@ -56,24 +65,23 @@ To add the plugin, run `/plugin install shadowclone@shadowclone` after `/plugin 
 
 </details>
 
-## Skills that make every agent work your way
+## What they know
 
-**Start with a build.** shadowclone includes 15 workflow skills for planning, debugging, implementation, verification, and review. Pick skills on the skill map and select **Equip**. The same skills reach all six agents. Browse them in [`skills/`](skills/), or [install them without the CLI](docs/guides/skills.md#install-skills-without-shadowclone).
+**Start with shadowclone skills.** shadowclone includes 16 skills for planning, debugging, implementation, tests, verification, review, and projects. Pick skills on the skill map and select **Equip**. The same skills reach all six agents. Browse them in [`skills/`](skills/), or [install them without the CLI](docs/guides/skills.md#install-skills-without-shadowclone).
 
-
-**Choose where skills apply.** Use a personal build, a private build for one repository, or a shared build that a team commits. Pi can use any model it supports. See [Agent builds](docs/guides/agent-builds.md).
+**One source, every format.** shadowclone writes your skills and short instructions into the files that each agent reads. Use a personal build, a private build for one repository, or a shared build that a team commits. Pi can use any model it supports. See [Agent builds](docs/guides/agent-builds.md).
 
 **Learn from corrections.** If you allow it, shadowclone reads your past sessions and turns repeated corrections into skills and short native instructions. Repository rules stay in their repository. Every rule is a file that you can read, edit, and undo. See the [learning guide](docs/guides/learning.md).
 
 **Keep guidance current.** Background learning reviews new rules after each session. With automatic maintenance on, it applies lasting guidance and discards rules that a skill already covers. You can review and undo each change.
 
-## One project for every agent
+## What they work on
 
-A project is like a Claude Project that every coding agent can use. shadowclone is not a new agent or a new harness. Each agent stays in its own tool, and the project follows the work.
+**One project, every agent.** A project keeps one piece of work in a private Git folder on your machine. The folder holds what the project is, its rules, its plans, its decisions, and a handoff from each session. Any agent reads it by path, so you can switch agents and continue where the work stopped. A project can use many folders, and a folder can belong to many projects.
 
 ![Your projects: what needs you, and every project with its last handoff](docs/assets/projects-home.jpg)
 
-**Every agent knows where the work is.** A project keeps its context in a private Git folder on your machine. The folder holds what the project is, its rules, its plans, its decisions, and a handoff from each session. Only the agents in the project read it: the session that created it, and the workers that this lead starts. A session that you open for other work hears nothing about the project. A project can use many folders, and a folder can belong to many projects. An agent reads only the files that its task needs.
+**A lead and its workers.** Ask an agent to start a project, and it becomes the lead. The lead starts each worker as a new Claude Code or Codex session, in tmux or in the background, with its task. Up to 4 workers run at once. In Rex, cmux, T3 Code, or another local MCP client, select **IDE agent (MCP)** and give that agent its one-time join code. A session that you open for other work hears nothing about the project.
 
 **Plans you can read and edit.** Agents write plans in Markdown. You read them as formatted pages and edit them in place. Decisions show the recommended option, and the work continues with it until you choose. Diagrams in a plan draw as pictures.
 
@@ -81,22 +89,18 @@ A project is like a Claude Project that every coding agent can use. shadowclone 
 
 **A board that agents share.** The open steps of every plan make the project board. An agent takes a step before it starts, so two agents never start the same work. You can take a step too, or give one back.
 
-![The project board, with open, in progress, and done steps](docs/assets/project-board.jpg)
-
 ```bash
 shadowclone project board
 shadowclone project spawn codex "Return Retry-After on each 429"
 ```
 
-**One list of what needs you.** Decisions in plans, questions from your clones, finished clone pull requests, and folders that no project uses yet all wait on the home page. Answer them there, or on your phone through the hub.
+To read a project in another agent, paste `shadowclone resume "<name>"`. See the [Projects guide](docs/guides/projects.md).
 
-**The lead starts its workers.** Ask an agent to start a project, and it becomes the lead. The lead starts each worker as a new Claude Code or Codex session, in tmux or in the background, with its task. To read a project in another agent, paste `shadowclone resume "<name>"`. See the [Projects guide](docs/guides/projects.md).
+## Where they run
 
-In the same project, one lead can work with any number of workers on this machine. In Rex, cmux, T3 Code or another local MCP client, select **IDE agent (MCP)** and give that agent its one-time join code.
+**On this machine.** The lead starts workers in tmux or in the background. One list shows what needs you: decisions in plans, questions from your clones, and finished clone pull requests.
 
-## A clone works while you are away
-
-**Ask, and it works as you.** Tell your agent "start a clone to fix the flaky date parser test", or run `shadowclone clone start`. Claude Code or Codex works with your skills, on your Claude or ChatGPT plan or a key. It stops when its draft pull request has green CI. The pull request shows your name.
+**In a clone, while you are away.** Tell your agent "start a clone to fix the flaky date parser test", or run `shadowclone clone start`. Claude Code or Codex works as you, with your skills, on your Claude or ChatGPT plan or a key. Each clone runs in a fresh Docker container on a machine that you own, and your tokens stay in a file on that machine. It stops when its draft pull request has green CI. See the [clones guide](docs/guides/clones.md).
 
 ```text
 $ shadowclone clone start --repo you/app "fix the flaky date parser test"
@@ -105,75 +109,27 @@ $ shadowclone clone list
 k3x9m2qa done you/app shadowclone/k3x9m2qa #43 2026-10-18T14:02:11Z fix the flaky date parser test
 ```
 
-**Runs on your machine.** Each clone runs in a fresh Docker container on a machine that you own. Your tokens stay in a file on that machine. Clones never push to the default branch, and each commit names the agent.
+**On GitHub, for your team.** The Actions bot runs in GitHub Actions with your selected skills and one provider API key: Anthropic, OpenAI, an OpenAI-compatible endpoint, or Cursor. Anyone with write access can tag it. It works on issues, opens pull requests, and follows checks and review feedback. You decide when to merge. The bot reads the key from a GitHub environment, and shadowclone never sees it. See the [Actions bot guide](docs/guides/actions-bot.md).
 
-**Set it up with one sentence.** Ask your agent to "set up shadowclone clones for this repository." You approve your skills and paste two tokens. See the [clones guide](docs/guides/clones.md).
+**In reviews.** Run `shadowclone review 123` for a local review with your Claude subscription. Equip `guided-pr-review` and `shadowclone-review` for a guided review that you read before you see the agent's findings. Comment `@<bot> review` on a pull request for a review on GitHub. See [reviews](docs/guides/reviews.md).
 
-**Reach your work from your phone.** The hub puts your clones and projects behind Tailscale Funnel as an MCP connector. Ask Claude on your phone what your clones are doing, see the open work in each project, and answer questions there. See the [hub guide](docs/guides/hub.md).
-
-## Reviews on your machine and on GitHub
-
-**Review a pull request.** Run a local review with your Claude subscription:
-
-```bash
-shadowclone review 123
-```
-
-The reviewer combines repository standards, mechanical checks, and code analysis. Each finding has evidence checked against the source. The result stays in a local file. Run `shadowclone review --base main` to review committed branch changes before you open a PR.
-
-**Read a guided review.** Equip `guided-pr-review` and `shadowclone-review`, then ask your agent:
-
-```text
-Use guided-pr-review to review PRs 1, 2, and 3.
-```
-
-The agent writes a guide with the actual diffs, behavior traces, and a reading order across the PRs. In an agent with artifacts, the guide is an artifact. In other agents, it is a local HTML page. You add notes inline, and you reveal the agent's findings after you form your own review. See [reviews](docs/guides/reviews.md).
-
-**Review in the cloud.** Comment `@<bot> review` on a pull request, also on one from a fork. The Actions bot posts its findings on GitHub under its own identity. See [cloud review](docs/guides/reviews.md#review-in-the-cloud).
-
-## An Actions bot for your team
-
-**Share an agent with your team.** A bot runs in GitHub Actions with your selected skills and one provider API key: Anthropic, OpenAI, an OpenAI-compatible endpoint, or Cursor. Anyone with write access can tag it. It works on issues, opens pull requests, and follows checks and review feedback. You decide when to merge.
-
-**Ask the agent to configure it.** After local setup, ask:
-
-```text
-Set up the shadowclone Actions bot here with the account octo-shadow.
-```
-
-The agent prepares the skills repository and workflows. Then it gives you one link where you add the bot token and the API key on GitHub. Merge the setup PR, and the agent runs a check. The [Actions bot guide](docs/guides/actions-bot.md) covers providers, setup, and how to pause work and continue locally.
-
-**Keep your key on GitHub.** The bot reads the API key from a GitHub environment, and shadowclone never sees it. Anyone with write access can tag the bot, so set a spending limit in your provider console.
-
-## How shadowclone compares to other tools
-
-shadowclone gives one set of skills to the agents that you already use, on your machine and on GitHub. The table uses each project's own pages, checked on 2 December 2026. "Not stated" means that those pages do not answer the question.
-
-| Tool                                                                   | What it is                                                                                   | Agents                                                | Learns from your sessions              | Same guidance in the cloud      | Reviews pull requests                 |
-| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------- | -------------------------------------- | ------------------------------- | ------------------------------------- |
-| shadowclone                                                            | Skills, instructions, learning, and a GitHub Actions bot for the agents that you already use | Claude Code, Codex, Cursor, Pi, Antigravity, OpenCode | Yes, from the sessions that you allow  | Yes, clones and a bot           | Yes, locally, guided, and on GitHub   |
-| [pstack](https://github.com/cursor/plugins/tree/main/pstack)           | A skill and principle pack                                                                   | Cursor and Claude Code                                | No. You run `/reflect` to edit a skill | Not stated                      | Yes, `/interrogate` and Comment Sicko |
-| [Hermes Agent](https://github.com/NousResearch/hermes-agent)           | Its own agent with a learning loop                                                           | Hermes, on any model and provider that you pick       | Yes, it writes skills after tasks      | Yes, on a server with chat apps | Not stated                            |
-| [Claude Code auto memory](https://code.claude.com/docs/en/memory)      | Built-in notes from corrections                                                              | Claude Code                                           | Yes, notes from your corrections       | No. Memory stays on one machine | No                                    |
-| [Claude Subconscious](https://github.com/letta-ai/claude-subconscious) | A background Letta agent                                                                     | Claude Code                                           | Yes, through a Letta agent             | Not stated                      | No                                    |
-| [imprint](https://github.com/n33kos/imprint)                           | A plugin that trains one profile                                                             | Claude Code                                           | Yes, when you run `/imprint:train`     | Not stated                      | No                                    |
-
-Claude Code loads its auto memory beside shadowclone skills, so you can use both. See the [comparison guide](docs/guides/comparison.md) for each tool and its sources.
+**On your phone.** The hub puts your clones and projects behind Tailscale Funnel as an MCP connector. Ask Claude on your phone what your clones are doing, see the open work in each project, and answer questions there. See the [hub guide](docs/guides/hub.md).
 
 ## How it works
 
 ```mermaid
 flowchart LR
-  P[Project context] --> D[Agents on your machine]
-  D --> P
   A[Consented sessions] --> B[Learning]
   B --> C[Skills and native instructions]
-  C --> D
+  C --> D[Agents on your machine]
+  P[Project context] --> D
+  D --> P
   C --> E[Clones that work as you]
   C --> F[Actions bot on GitHub]
+  H[Hub on your phone] --> E
 ```
 
-Each project keeps its plans, decisions, and handoffs in a private Git folder. Agents read that folder by path. shadowclone indexes references to enabled sessions and copies no transcript. It redacts text and learns rules. One session can give an explicit rule, and an inferred pattern needs three independent sessions. Rules become skills that you can read, edit, and undo. shadowclone changes the guidance, not the model. See the [architecture](docs/architecture/README.md).
+shadowclone indexes references to enabled sessions and copies no transcript. It redacts text and learns rules. One session can give an explicit rule, and an inferred pattern needs three independent sessions. Rules become skills that you can read, edit, and undo. Each project keeps its plans, decisions, and handoffs in a private Git folder. Agents read that folder by path. shadowclone changes the guidance, not the model. See the [architecture](docs/architecture/README.md).
 
 ## Eval and Results
 
@@ -196,26 +152,17 @@ Read the [privacy policy](PRIVACY.md) and [data handling](docs/data-handling.md)
 
 ## Docs
 
-| Guide                                            | Use it to              |
-| ------------------------------------------------ | ---------------------- |
-| [Projects](docs/guides/projects.md)              | Share work and context |
-| [Agent builds](docs/guides/agent-builds.md)      | Pick skills and scope  |
-| [Learning](docs/guides/learning.md)              | Learn from sessions    |
-| [Skill maintenance](docs/guides/skills.md)       | Review updates, undo   |
-| [Repository setup](docs/guides/repositories.md)  | Share checks           |
-| [Pi setup](docs/guides/pi.md)                    | Use Pi models          |
-| [OpenCode setup](docs/guides/opencode.md)        | Use OpenCode           |
-| [Delegated work](docs/guides/delegated-work.md)  | Ready a pull request   |
-| [Actions bot](docs/guides/actions-bot.md)        | Set up the GitHub bot  |
-| [Clones](docs/guides/clones.md)                  | Work as you, anywhere  |
-| [Hub](docs/guides/hub.md)                        | Reach your clones      |
-| [Reviews](docs/guides/reviews.md)                | Review a pull request  |
-| [MCP server](docs/guides/mcp.md)                 | Give agents the tools  |
-| [Command reference](docs/guides/commands.md)     | Find every command     |
-| [Enterprise controls](docs/guides/enterprise.md) | Set scope and policy   |
-| [Comparison](docs/guides/comparison.md)          | Compare related tools  |
+Read the docs at [docs.shadowclone.co](https://docs.shadowclone.co), or in [`docs/`](docs/README.md).
 
-More: [documentation index](docs/README.md), [motivation](docs/motivation.md), [design records](docs/design/README.md), [security](SECURITY.md).
+| Part              | Guides                                                                                                                                                                                                                                                |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Start here        | [What is shadowclone](docs/overview.md), [Why I built it](docs/motivation.md)                                                                                                                                                                         |
+| What they know    | [Agent builds](docs/guides/agent-builds.md), [Learning](docs/guides/learning.md), [Skill maintenance](docs/guides/skills.md), [Repository setup](docs/guides/repositories.md), [Pi](docs/guides/pi.md), [OpenCode](docs/guides/opencode.md)           |
+| What they work on | [Projects](docs/guides/projects.md)                                                                                                                                                                                                                   |
+| Where they run    | [Delegated work](docs/guides/delegated-work.md), [Clones](docs/guides/clones.md), [Actions bot](docs/guides/actions-bot.md), [Reviews](docs/guides/reviews.md), [Hub](docs/guides/hub.md)                                                             |
+| Reference         | [Commands](docs/guides/commands.md), [MCP server](docs/guides/mcp.md), [Enterprise controls](docs/guides/enterprise.md), [Comparison with related tools](docs/guides/comparison.md)                                                                    |
+
+More: [design records](docs/design/README.md), [security](SECURITY.md).
 
 ## Contributing
 
