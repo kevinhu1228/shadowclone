@@ -110,6 +110,8 @@ h1#_top {
 
 .diagram img {
   display: block;
+  max-width: 100%;
+  height: auto;
   margin: 0 auto;
   border: 0;
   box-shadow: none;

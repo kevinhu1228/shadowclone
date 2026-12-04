@@ -14,6 +14,12 @@ const themeVariables = {
   fontSize: "15px",
 };
 
+function viewBoxSize(svg: string): { readonly width: number; readonly height: number } | null {
+  const [, box = ""] = svg.match(/viewBox="([^"]+)"/) ?? [];
+  const [, , width = 0, height = 0] = box.trim().split(/\s+/).map(Number);
+  return width > 0 && height > 0 ? { width: Math.ceil(width), height: Math.ceil(height) } : null;
+}
+
 export async function drawDiagrams(): Promise<void> {
   const figures = [...document.querySelectorAll<HTMLElement>("figure.diagram[data-diagram]")];
   if (!figures.length) return;
@@ -26,6 +32,11 @@ export async function drawDiagrams(): Promise<void> {
     const image = document.createElement("img");
     image.alt = "Diagram";
     image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(drawn.svg)}`;
+    const size = viewBoxSize(drawn.svg);
+    if (size) {
+      image.width = size.width;
+      image.height = size.height;
+    }
     fallback.replaceWith(image);
   }
 }

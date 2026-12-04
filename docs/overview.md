@@ -26,14 +26,8 @@ flowchart TB
     W["What they work on: projects, plans, the board, handoffs"]
     R["Where they run: this machine, clones, GitHub, your phone"]
   end
-  CP --> A1["Claude Code"]
-  CP --> A2["Codex"]
-  CP --> A3["Cursor"]
-  CP --> A4["Pi"]
-  CP --> A5["Antigravity"]
-  CP --> A6["OpenCode"]
-  A1 -. "corrections, with your consent" .-> K
-  A2 -. "corrections, with your consent" .-> K
+  CP -- "controls" --> A["Your agents: Claude Code, Codex, Cursor, Pi, Antigravity, and OpenCode"]
+  A -. "corrections, with your consent" .-> K
 ```
 
 ## The three parts
