@@ -123,3 +123,17 @@ test("excluded files are skipped and the data handling skill is checked", async 
     ".claude/skills/data-handling/SKILL.md",
   ]);
 });
+
+test("files that Git ignores, such as local worktrees, are not checked", async () => {
+  const rootDirectory = await treeWith({
+    "README.md": "# Readme\n",
+    ".delta/worktrees/copy/docs/guide.md": `# Guide\n\n${longSentence}\n`,
+    ".claude/worktrees/copy/docs/guide.md": `# Guide\n\n${longSentence}\n`,
+    "docs/guide.md": `# Guide\n\n${longSentence}\n`,
+  });
+
+  Bun.spawnSync(["git", "init", "-q"], { cwd: rootDirectory });
+  await Bun.write(`${rootDirectory}/.git/info/exclude`, "/.delta/worktrees/\n**/.claude/worktrees/\n");
+
+  expect(await listProseFiles({ rootDirectory })).toEqual(["README.md", "docs/guide.md"]);
+});
