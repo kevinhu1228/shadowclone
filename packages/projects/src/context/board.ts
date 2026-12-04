@@ -88,13 +88,22 @@ export function projectBoard(options: Store & { readonly projectId: string }): B
   });
 }
 
+function ambiguousStep(options: { readonly step: string; readonly first: Step; readonly matches: readonly Step[] }): string {
+  const plans = new Set(options.matches.map((entry) => entry.plan));
+  const sameText = options.matches.every((entry) => entry.step === options.first.step);
+  if (sameText && plans.size === 1)
+    return `${options.matches.length} open steps in ${options.first.plan} have the text "${options.first.step}". Make each step text unique in the plan, then claim the step.`;
+  if (sameText) return `"${options.first.step}" is an open step in ${plans.size} plans. Name the plan too.`;
+  return `"${options.step}" matches ${options.matches.length} open steps. Give more of the step text.`;
+}
+
 function findStep(options: { readonly steps: readonly Step[]; readonly plan: string; readonly step: string }): Step {
   const open = options.steps.filter((entry) => !entry.done && (options.plan === "" || entry.plan === options.plan || entry.planTitle === options.plan));
   const exact = open.filter((entry) => entry.step === options.step);
   const matches = exact.length ? exact : open.filter((entry) => entry.step.toLowerCase().startsWith(options.step.toLowerCase()));
   const [only, ...others] = matches;
   if (!only) throw new Error(`No open step starts with "${options.step}". Run shadowclone project board to see the open steps.`);
-  if (others.length) throw new Error(`"${options.step}" matches ${matches.length} open steps. Give more of the step text.`);
+  if (others.length) throw new Error(ambiguousStep({ step: options.step, first: only, matches }));
   return only;
 }
 
