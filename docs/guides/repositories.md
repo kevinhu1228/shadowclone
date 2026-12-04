@@ -1,5 +1,7 @@
 # Repository setup
 
+This guide is part of [what your agents know](../overview.md#what-they-know).
+
 Use `shadowclone init --repo` to share instructions, skills, and checks with everyone who works in a repository.
 
 ## Set up the repository

@@ -1,6 +1,6 @@
 # MCP server
 
-The MCP server gives a connected agent ten tools. It runs on your machine and needs no shadowclone credentials.
+The MCP server gives a connected agent 13 tools. It runs on your machine and needs no shadowclone credentials.
 
 ## Start the server
 
@@ -33,6 +33,9 @@ The server reads one JSON-RPC 2.0 message from standard input on each line. It u
 - `shadowclone_clone` starts, steers, answers, or stops a clone.
 - `shadowclone_peer` sends a note to the live session that the owner paired with this session.
 - `shadowclone_ask` lets a live session ask the owner a question, and waits for the answer.
+- `shadowclone_project` connects a native session to a local project. An IDE agent joins with the one-time code that the owner gives it.
+- `shadowclone_project_work` reads the goal and the threads of a project. The lead and its workers take and give back board steps with it.
+- `shadowclone_project_context` returns the context path, one file, or the board of a project. It works for a project that the owner named, or one where the session holds a seat.
 
 Tools other than `shadowclone_context` reject unlisted input fields.
 
@@ -110,6 +113,6 @@ Only the hub serves `shadowclone_pair`. It takes `operation`: `pair` with two `l
 
 ## Local project tools
 
-An enrolled agent uses `shadowclone_project` to join, receive and acknowledge work. It uses `shadowclone_project_work` to read threads, assign steps, report results, ask questions and publish files. A project has one lead and any number of workers, named `worker`, `worker-2`, and so on. The lead sends a thread or a step to one worker by its role. The owner's messages go to the lead. The local server handles both tools when connected to a hub. See the [Projects guide](projects.md).
+An enrolled agent uses `shadowclone_project` to join, receive and acknowledge work. It uses `shadowclone_project_work` to read threads, assign steps, report results, ask questions and publish files. A project has one lead and any number of worker seats, with up to 4 workers live at once. Workers are named `worker`, `worker-2`, and so on. The lead sends a thread or a step to one worker by its role. The owner's messages go to the lead. The local server handles both tools when connected to a hub. See the [Projects guide](projects.md).
 
 `shadowclone_project_context` finds the project that links the repository of the MCP server. Operation `here` returns the context path and the file list. Operation `read` returns one context file, for an agent whose sandbox blocks the context folder. It reads only files inside that project context. Operations `board`, `claim`, and `release` show the plan steps and take or give back a step for a named session.

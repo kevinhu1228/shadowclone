@@ -1,5 +1,7 @@
 # Clones
 
+This guide is part of [where your agents run](../overview.md#where-they-run).
+
 A clone is Claude Code or Codex that works for you while you are away. You start it with a task, and it works as you, with your skills, on your own subscription or key. It opens a draft pull request with your name on it and stops when CI is green.
 
 Each clone runs in a fresh Docker container on a machine that you own. That can be your laptop, a spare machine, or a cloud VM. There is no shadowclone server, and your tokens stay in a file on that machine.

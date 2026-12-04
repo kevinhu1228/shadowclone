@@ -54,3 +54,4 @@ Start a new decision with the [template](template.md), or extend the relevant re
 | [055: Design library](055-design-library.md) | One package holds the Cutout lo-fi look for the product, prototype, website, hub board, and skill pages |
 | [056: Project folders](056-project-folders.md) | A project references folders and threads, any number of projects share a folder, and sessions join only on request |
 | [057: Project membership](057-project-seats.md) | The creator leads, only the lead starts workers, other sessions get no note, and the page lists only project sessions |
+| [058: Control plane](058-control-plane.md) | shadowclone is a control plane for coding agents: what they know, what they work on, and where they run |

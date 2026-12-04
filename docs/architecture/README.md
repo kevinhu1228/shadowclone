@@ -1,6 +1,17 @@
 # Architecture
 
-shadowclone turns durable guidance from consented sessions into skills that coding agents use. Local records keep evidence, scope, publication decisions, and revisions. Native instructions keep universal rules automatic and require a scoped catalog lookup for task-specific learned skills.
+shadowclone is a control plane for coding agents. This page shows its packages, how they depend on each other, how data moves, and where the trust boundaries are. For skills, local records keep evidence, scope, publication decisions, and revisions. Native instructions keep universal rules automatic and require a scoped catalog lookup for task-specific learned skills.
+
+## The three parts
+
+shadowclone is a control plane for coding agents. [What is shadowclone](../overview.md) explains the three parts. Each package serves one part, or the base that the parts share.
+
+| Part | Packages |
+| --- | --- |
+| What they know | `sessions`, `redact`, `profile`, `learning`, `skills`, `changes`, `environment`, `builds`, `harness` |
+| What they work on | `projects`, `live`, `briefs` |
+| Where they run | `agents`, `clones`, `bot`, `review`, `hub` |
+| Shared base and surfaces | `core`, `design`, `web`, `mcp`, `cli` |
 
 ## Packages
 

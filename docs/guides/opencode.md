@@ -1,5 +1,7 @@
 # OpenCode setup
 
+This guide is part of [what your agents know](../overview.md#what-they-know).
+
 shadowclone gives OpenCode the same skills and native guidance as your other agents, and it can learn from the OpenCode sessions that you allow. It supports OpenCode 1.x (`opencode-ai`) and 2.x (`@opencode/cli`). OpenCode is not a learning model runner, so learning from its sessions uses another agent CLI that you configured, such as `claude` or `codex`.
 
 The integration targets OpenCode 1.19.0 and 2.0.28. The [provider design record](../design/003-provider-expansion.md#opencode-integration) explains the choices.

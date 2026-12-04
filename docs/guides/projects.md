@@ -1,6 +1,8 @@
 # Projects
 
-A project is a ledger of one piece of work. It keeps the context, plans, decisions, and handoffs for every agent that you use. It also lists the folders that the work uses and the agent threads that worked on it. One lead and any number of Claude Code, Codex, and Cursor agents can work in it at the same time. A new session starts where the last one stopped. A project does not limit where an agent works. Shadowclone is not a harness. Each agent stays in its own tool.
+This guide is part of [what your agents work on](../overview.md#what-they-work-on).
+
+A project is a ledger of one piece of work. It keeps the context, plans, decisions, and handoffs for every agent that you use. It also lists the folders that the work uses and the agent threads that worked on it. One lead and up to 4 live workers can work in it at the same time. The owner can change that limit. A new session starts where the last one stopped. A project does not limit where an agent works. shadowclone is not a harness. Each agent stays in its own tool.
 
 ## Start a project
 
@@ -57,7 +59,7 @@ Run `shadowclone project open`, or ask the lead to show you the page. The comman
 
 ## Work with many agents at once
 
-A project has one lead and any number of workers. Each one can be Claude Code, Codex, or an IDE agent such as Cursor.
+A project has one lead and any number of worker seats, with up to 4 workers live at once. Each one can be Claude Code, Codex, or an IDE agent such as Cursor.
 
 - **You talk to the lead.** Give the lead your context and goals. The lead passes each worker the context that its step needs, and it owns the result.
 - **The creator leads.** Turn on live sessions. The Claude Code or Codex session that creates the project takes the lead seat. If the lead session ends, tell another session "lead the cart fix project". It runs `shadowclone project lead "<name>"`, which takes the lead seat only while no live session holds it.

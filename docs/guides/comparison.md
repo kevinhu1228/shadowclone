@@ -1,6 +1,6 @@
 # Compare shadowclone with related tools
 
-shadowclone is not a separate agent. It maintains one set of skills and instructions for Claude Code, Codex, Cursor, Pi, Antigravity, and OpenCode. The same skills reach a GitHub bot that runs Claude Code, Codex, or Cursor. So local and cloud agents write and review code with the same preferences.
+shadowclone is a control plane for coding agents, not a separate agent. It controls what Claude Code, Codex, Cursor, Pi, Antigravity, and OpenCode know, what they work on, and where they run. The same skills reach a GitHub bot that runs Claude Code, Codex, or Cursor. So local and cloud agents write and review code with the same preferences.
 
 Each section below uses only the project's own repository or documentation. The check date is 2 December 2026. "Not stated" means that those pages do not answer the question. It does not mean that the feature is missing.
 
@@ -8,7 +8,7 @@ Each section below uses only the project's own repository or documentation. The 
 
 | Tool                    | What it is                                                                                   | Runs in the agent that you use | Agents                                                |
 | ----------------------- | -------------------------------------------------------------------------------------------- | ------------------------------ | ----------------------------------------------------- |
-| shadowclone             | Skills, instructions, learning, and a GitHub Actions bot for the agents that you already use | Yes                            | Claude Code, Codex, Cursor, Pi, Antigravity, OpenCode |
+| shadowclone             | A control plane for the agents that you already use: skills, learning, projects, clones, and a GitHub Actions bot | Yes                            | Claude Code, Codex, Cursor, Pi, Antigravity, OpenCode |
 | pstack                  | A skill and principle pack                                                                   | Yes                            | Cursor and Claude Code                                |
 | Hermes Agent            | Its own agent with a learning loop                                                           | No, you run Hermes             | Hermes, on any model and provider that you pick       |
 | Claude Code auto memory | Built-in notes from corrections                                                              | Yes                            | Claude Code                                           |
