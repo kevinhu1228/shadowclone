@@ -1,6 +1,6 @@
 # @shadowclone/web
 
-Serves the local pages: projects with their editable plans and live sessions, the skill tree, and settings. It also serves build naming, voice capture, and skill drafts. The CLI starts it.
+Serves the local pages: the Overview, projects with their editable plans and live sessions, the skill tree, and settings. It also serves build naming, voice capture, and skill drafts. The CLI starts it.
 
 <!-- package-facts:start -->
 
@@ -24,6 +24,7 @@ Serves the local pages: projects with their editable plans and live sessions, th
 ## Rules
 
 - The Projects page uses the same loopback token and origin checks as the skill editor.
+- The Overview (`/overview`) shows the three parts of shadowclone. It reads the build, project, and clone APIs, and it adds no API route.
 
 - The server listens on loopback only. Every request needs the ephemeral token and a matching origin (`authorizeBrowserRequest`).
 - JSON responses send `Cache-Control: no-store` and a strict Content Security Policy.

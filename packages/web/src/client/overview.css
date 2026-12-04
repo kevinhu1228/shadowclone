@@ -1,0 +1,30 @@
+.part-list {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.part-card {
+  gap: 10px;
+  padding: 24px;
+}
+
+.part-number {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.part-name {
+  font-size: 22px;
+}
+
+.part-fact {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.part-link {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+}

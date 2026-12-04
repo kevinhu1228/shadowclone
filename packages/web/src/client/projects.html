@@ -19,23 +19,25 @@
     <link rel="stylesheet" href="./plan.css" />
     <link rel="stylesheet" href="./board.css" />
     <link rel="stylesheet" href="./projects.css" />
+    <link rel="stylesheet" href="./overview.css" />
     <link rel="stylesheet" href="./responsive.css" />
     <script type="module" src="./projects.ts"></script>
   </head>
   <body>
     <header class="bar">
-      <a class="brand" href="/projects"><img src="./assets/favicon.svg" alt="" />shadowclone</a>
+      <a class="brand" href="/overview"><img src="./assets/favicon.svg" alt="" />shadowclone</a>
       <nav aria-label="Sections">
-        <a id="nav-projects" href="/projects">Projects</a><a href="/">Skills</a><a id="nav-settings" href="/projects?settings=agents">Settings</a>
+        <a id="nav-overview" href="/overview">Overview</a><a href="/">Skills</a><a id="nav-projects" href="/projects">Projects</a><a id="nav-settings" href="/projects?settings=agents">Settings</a>
       </nav>
     </header>
     <main class="page">
       <div id="error" class="notice error" role="alert" hidden></div>
       <div id="notice" class="notice" role="status" hidden></div>
+      <section id="overview" hidden></section>
       <section id="home" hidden>
         <div class="intro">
           <h1>Your projects</h1>
-          <p class="muted">Every agent you use reads these projects and writes back to them. One lead and any number of Claude Code, Codex, and Cursor agents work at the same time, and nothing is lost.</p>
+          <p class="muted">A project keeps the plans, decisions, board, and handoffs for one piece of work. A lead and up to 4 live workers, in any agent that you use, work on it at the same time.</p>
         </div>
         <section id="needs-section"><h2>Needs you</h2><ul id="needs" class="needs"></ul></section>
         <section>

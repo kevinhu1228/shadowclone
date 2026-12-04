@@ -47,7 +47,7 @@ A claim ends after 24 hours. A member without a shell uses the `takeStep` and `g
 
 ## Read and edit on the local page
 
-Run `shadowclone project open`, or ask the lead to show you the page. The command opens the page in your browser, prints its address, and returns. The start page lists what needs you across all projects, then one card for each project. The queue shows plan decisions and live session questions. It also shows clone questions that you answer there, clone pull requests ready for review, and folders that a session used without a project. Add such a folder to a project, or dismiss it.
+Run `shadowclone project open`, or ask the lead to show you the page. The command opens the page in your browser, prints its address, and returns. The Projects page lists what needs you across all projects, then one card for each project. The Overview page in the bar counts these items next to your skills and clones. The queue shows plan decisions and live session questions. It also shows clone questions that you answer there, clone pull requests ready for review, and folders that a session used without a project. Add such a folder to a project, or dismiss it.
 
 - **Overview:** where the project is, what needs you, the live sessions, the latest handoffs, and the note that agents get.
 - **Plans:** each plan file. Open a plan to read the part for you or the part for the next agent. Click any part to edit it as Markdown. Click outside it to save, or press Esc to cancel. Answer a decision with one click. If an agent changed the file while you edited it, the page shows both versions and you keep one.

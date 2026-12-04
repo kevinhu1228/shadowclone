@@ -24,6 +24,7 @@ Holds the Cutout lo-fi look that the product, the prototype, the website, the hu
 - `css/controls.css`: tags, counts, toasts, copy buttons, and stage marks.
 - `css/forms.css`: switches, inputs, selects, and segmented controls.
 - `css/cards.css`: queue items, project cards, rows, and copy lines.
+- `css/parts.css`: the Overview cards for the three parts of shadowclone.
 - `css/doc.css`: plan paper, its headings, its editor, and diagrams.
 - `css/decisions.css`: decision cards and their choices.
 - `css/tree.css`: the skill map.

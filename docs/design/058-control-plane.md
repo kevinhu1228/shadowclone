@@ -31,7 +31,7 @@ shadowclone is not a coding agent, a model, a harness, or a hosted service. shad
 1. **README and `docs/`.** The README leads with the story and the three parts. The quick start ends with one next step for each part. `docs/README.md` groups the guides by part. The comparison table moves to the comparison guide.
 2. **Docs site.** `docs-site/` builds `docs.shadowclone.co` with Astro Starlight. A copy step reads `docs/` at build time, so the Markdown in `docs/` stays the one source. The site uses the Cutout look and its own security policy.
 3. **Website.** The hero title is plain text. The new three.js scene shows six agents under three stacked planes, one for each part, and plays one short scene for each part. The page leaves out the comparison table.
-4. **Prototype and product.** The local pages get an Overview start page with one panel for each part and the list of what needs the owner. The bar becomes Overview, Skills, Projects, and Settings. The package and plugin descriptions use the story.
+4. **Prototype and product.** The local pages get an Overview page at `/overview`, with one panel for each part. Each panel shows a count and links to its page. The mark and the bar open it, and the commands open the same pages as before. The bar becomes Overview, Skills, Projects, and Settings. The package and plugin descriptions use the story.
 
 ### Order
 

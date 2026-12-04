@@ -1,5 +1,6 @@
 import type { BrowserItem, BuildView } from "../protocol";
 import type { BuildInput } from "@shadowclone/environment/browser";
+import { isEquipped } from "./equipped";
 
 type EditorState = {
   view: BuildView | null;
@@ -18,26 +19,12 @@ export const editor: EditorState = {
 };
 
 export function equipped(item: BrowserItem): boolean {
-  const locked = editor.view?.locked[item.id];
-
-  if (locked !== undefined) {
-    return locked;
-  }
-
-  const configured = editor.input.choices[item.id];
-
-  if (configured !== undefined) {
-    return configured;
-  }
-
-  if (
-    item.id.startsWith("custom:") &&
-    editor.input.custom.some((skill) => item.id === `custom:${skill.name}`)
-  ) {
-    return true;
-  }
-
-  return editor.view?.inherited[item.id] === true;
+  return isEquipped({
+    item,
+    input: editor.input,
+    locked: editor.view?.locked ?? {},
+    inherited: editor.view?.inherited ?? {},
+  });
 }
 
 export function setEquipped(item: BrowserItem): void {
