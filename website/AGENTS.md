@@ -19,12 +19,12 @@ Builds the static marketing site for shadowclone.co. The site uses the Cutout lo
 - `src/layout.html` and `src/footer.html`: the page frame.
 - `src/sections/`: one file for each section, in the order that `build/page.ts` lists.
 - `src/styles/`: the layout of the site. Colors, fonts, and components come from `@shadowclone/design`.
-- `src/main.ts` and `src/scripts/`: the ransom title and the copy buttons.
-- `src/hero/`: the three.js hero. `index.ts` loads `scene.ts` only when WebGL works, pauses when the hero leaves the screen, and draws one still frame under reduced motion. `timeline.ts` holds the timing, with the shared ease-out curve.
+- `src/main.ts` and `src/scripts/`: the hero and the copy buttons. The hero title is plain text, with no ransom-note letters.
+- `src/hero/`: the three.js hero. It shows six agents under three planes: what they know, what they work on, and where they run. `story.ts` holds the labels and the timed beats of each scene. `frame.ts` turns a time into a frame. `scene.ts` and `slabs.ts` draw the planes. `labels.ts` puts the text as HTML over the canvas. `index.ts` loads the scene only when WebGL works, pauses when the hero leaves the screen, and draws one still frame under reduced motion.
 
 ## Rules
 
-- Take every claim, number, command, and table from `README.md` or `evals.md`.
+- Take every claim, number, command, and table from `README.md`, `docs/overview.md`, or `evals.md`.
 - Do not copy the design CSS or fonts into this folder. The build reads them from `packages/design`.
 - The page loads nothing from another origin. The build fails on inline styles, inline scripts, and remote assets.
 - Keep the security policy in `src/layout.html` the same as the one in the root `netlify.toml`. Only `frame-ancestors` stays out of the page, because a meta tag cannot set it.

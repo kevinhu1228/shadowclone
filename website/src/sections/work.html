@@ -1,20 +1,20 @@
-        <section class="section" id="projects" aria-labelledby="projects-label">
-          <h2 id="projects-label">Projects</h2>
-          <p class="headline">One project for every agent</p>
-          <p class="lead">Your skills already make every agent work the same way. A project adds the shared memory: it is like a Claude Project that every coding agent can use. shadowclone is not a new agent or a new harness. Each agent stays in its own tool, and the project follows the work.</p>
+        <section class="section" id="work" aria-labelledby="work-label">
+          <h2 id="work-label">What they work on</h2>
+          <p class="headline">One project that every agent can work in</p>
+          <p class="lead">A project keeps one piece of work in a private Git folder on your machine. Any agent reads it by path, so you can switch agents and continue where the work stopped.</p>
           <ul class="project-list feature-grid">
             <li>
               <article class="project-card">
-                <h3 class="project-card-name">One lead, many agents</h3>
-                <p>Talk to one lead agent. In the same project, it works with any number of Claude Code, Codex, and Cursor agents on this machine.</p>
+                <h3 class="project-card-name">A lead and its workers</h3>
+                <p>Ask an agent to start a project, and it becomes the lead. The lead starts each worker as a new Claude Code or Codex session.</p>
                 <p>Another local MCP client joins with a one-time join code.</p>
               </article>
             </li>
             <li>
               <article class="project-card">
                 <h3 class="project-card-name">Every agent knows where the work is</h3>
-                <p>A project keeps its context in a private Git folder on your machine: what the project is, its rules, plans, decisions, and handoffs.</p>
-                <p>An agent gets the path of that folder. It reads only the files that its task needs.</p>
+                <p>The folder holds what the project is, its rules, its plans, its decisions, and a handoff from each session.</p>
+                <p>An agent reads only the files that its task needs.</p>
               </article>
             </li>
             <li>
@@ -33,16 +33,9 @@
             </li>
             <li>
               <article class="project-card">
-                <h3 class="project-card-name">One list of what needs you</h3>
-                <p>Decisions in plans, questions from your clones, finished clone pull requests, and repositories that no project links yet all wait on the home page.</p>
-                <p>Answer them there, or on your phone through the hub.</p>
-              </article>
-            </li>
-            <li>
-              <article class="project-card">
-                <h3 class="project-card-name">Works in every agent</h3>
-                <p>With live sessions on, Claude Code and Codex get the project note at start. Any other agent runs <code>shadowclone project here</code>.</p>
-                <p>An agent in a sandbox uses the <code>shadowclone_project_context</code> MCP tool.</p>
+                <h3 class="project-card-name">Only the agents that you bring in</h3>
+                <p>A session that you open for other work hears nothing about the project, even in a project folder.</p>
+                <p>To read a project in another agent, paste <code>shadowclone resume "&lt;name&gt;"</code>.</p>
               </article>
             </li>
           </ul>
@@ -62,9 +55,9 @@
               <button class="button-ghost copy-button" type="button">Copy</button>
             </div>
             <div class="prompt-line">
-              <code>shadowclone project claim "Return Retry-After" --as "Codex"</code>
+              <code>shadowclone project spawn codex "Return Retry-After on each 429"</code>
               <button class="button-ghost copy-button" type="button">Copy</button>
             </div>
           </div>
-          <p class="more"><a href="https://github.com/theonly1me/shadowclone/blob/main/docs/guides/projects.md">Read the Projects guide</a></p>
+          <p class="more"><a href="https://docs.shadowclone.co/guides/projects/">Read the Projects guide</a></p>
         </section>
