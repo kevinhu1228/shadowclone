@@ -38,6 +38,10 @@ flowchart TB
 
 ## The three parts
 
+The Overview page of `shadowclone project open` shows each part with its count and a link to its page.
+
+![The Overview page: 9 skills in every agent, 2 projects, and no clone that needs you](assets/overview.jpg)
+
 ### What they know
 
 How should my agents work?
