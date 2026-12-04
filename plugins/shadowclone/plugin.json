@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "shadowclone",
   "version": "0.0.62",
-  "description": "Teach one agent, and every agent knows: shared skills and projects for Claude Code, Codex, Cursor, and more.",
+  "description": "A control plane for coding agents: shared skills, learning, projects, and clones for Claude Code, Codex, Cursor, Pi, Antigravity, and OpenCode.",
   "author": {
     "name": "shadowclone",
     "url": "https://shadowclone.co"

@@ -1,6 +1,6 @@
 # Working on shadowclone
 
-shadowclone maintains portable coding-agent skills from consented sessions and memory. It delivers skills and small native instruction sections.
+shadowclone is a control plane for coding agents. It controls what agents know: skills and small native instruction sections, learned from consented sessions and memory. It also controls what they work on (projects) and where they run (workers, clones, the Actions bot, and the hub).
 
 Follow `CONTRIBUTING.md` when you edit code or prose. Read `.claude/skills/data-handling/SKILL.md` before you change capture, storage, model access, or user actions. Read `.claude/skills/ui-design/SKILL.md` before you change a page that a person sees. Read a package `AGENTS.md` before you change that package.
 

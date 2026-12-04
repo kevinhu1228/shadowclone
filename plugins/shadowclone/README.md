@@ -1,6 +1,6 @@
 # shadowclone plugin
 
-Teach one agent, and every agent knows. Correct one agent, and every agent learns. Switch agents, and the work picks up where it stopped.
+shadowclone is a control plane for coding agents. It controls what your agents know, what they work on, and where they run. It works with the agents and harnesses that you already use.
 
 This plugin includes setup, clones and local Projects. Ask “Use shadowclone Projects and have Codex check my work.” The Projects skill uses the agent in your current IDE. [Projects guide](https://github.com/theonly1me/shadowclone/blob/main/docs/guides/projects.md).
 
