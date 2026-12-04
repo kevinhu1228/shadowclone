@@ -20,7 +20,7 @@ The build writes a static site to `website/dist`. It takes the look from `packag
 - To change the text of a section, edit its file in `website/src/sections`.
 - To change the order of the sections, edit the list in `website/build/page.ts`.
 - To change a color, a font, or a component, edit `packages/design`. The site gets the change at the next build.
-- To change a screenshot, replace the file in `docs/assets` with the same name. `control-plane.jpg` and `shadowclone-banner.jpg` are stills of the hero under reduced motion.
+- To change a screenshot, replace the file in `docs/assets` with the same name. `control-plane.jpg` is a still of the hero under reduced motion. The README banner `shadowclone-banner.jpg` and the link preview `social-card.jpg` use the cut-out title from `packages/design`.
 
 Take every claim and number from `README.md`, `docs/overview.md`, or `evals.md`. Do not add a claim that those files do not make.
 

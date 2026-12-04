@@ -19,9 +19,9 @@ export default defineConfig({
         MarkdownContent: "./src/components/MarkdownContent.astro",
       },
       head: [
-        { tag: "meta", attrs: { property: "og:image", content: "https://shadowclone.co/images/shadowclone-banner.jpg" } },
-        { tag: "meta", attrs: { property: "og:image:width", content: "1600" } },
-        { tag: "meta", attrs: { property: "og:image:height", content: "805" } },
+        { tag: "meta", attrs: { property: "og:image", content: "https://shadowclone.co/images/social-card.jpg" } },
+        { tag: "meta", attrs: { property: "og:image:width", content: "2400" } },
+        { tag: "meta", attrs: { property: "og:image:height", content: "1260" } },
       ],
     }),
   ],

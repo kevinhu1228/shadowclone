@@ -3,7 +3,7 @@ import path from "node:path";
 
 const productScreenshots = [
   "control-plane.jpg",
-  "shadowclone-banner.jpg",
+  "social-card.jpg",
   "project-plan.jpg",
   "project-board.jpg",
   "agent-builds.jpg",
