@@ -53,3 +53,19 @@ test("a step text that matches two steps asks for more text", async () => {
     f.remove();
   }
 });
+
+test("two open steps with the same text ask for unique text in the plan, or for the plan", async () => {
+  const f = projectFixture();
+  try {
+    const phases = "---\ntitle: Release\n---\n\n## Phase 1\n\n- [ ] Run tests.\n\n## Phase 2\n\n- [ ] Run tests.\n";
+    await f.owner({ operation: "writeFile", file: "plans/release.md", text: phases });
+    const claim = (plan: string) => () => claimStep({ ...f.context, projectId: f.project.id, plan, step: "Run tests.", session: "Codex" });
+    expect(claim("")).toThrow('2 open steps in plans/release.md have the text "Run tests.". Make each step text unique in the plan, then claim the step.');
+    await f.owner({ operation: "writeFile", file: "plans/release.md", text: phases.replace("## Phase 2\n\n- [ ] Run tests.", "## Phase 2\n\n- [ ] Run tests on the build.") });
+    await f.owner({ operation: "writeFile", file: "plans/hotfix.md", text: "---\ntitle: Hotfix\n---\n\n- [ ] Run tests.\n" });
+    expect(claim("")).toThrow('"Run tests." is an open step in 2 plans. Name the plan too.');
+    expect(claim("Hotfix")()).toMatchObject({ claimed: true, plan: "plans/hotfix.md" });
+  } finally {
+    f.remove();
+  }
+});
