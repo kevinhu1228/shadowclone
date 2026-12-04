@@ -36,6 +36,11 @@ export function serveBuildWizard(
         entryRoute: "/projects",
         directory: import.meta.dir,
       }),
+      ...browserAssetRoutes({
+        page: projects,
+        entryRoute: "/overview",
+        directory: import.meta.dir,
+      }),
       "/assets/mermaid.js": new Response(Bun.file(path.resolve(import.meta.dir, mermaidScript)), {
         headers: {
           "Content-Type": "text/javascript; charset=utf-8",

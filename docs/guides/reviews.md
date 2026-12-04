@@ -1,5 +1,7 @@
 # Pull request reviews
 
+This guide is part of [where your agents run](../overview.md#where-they-run).
+
 shadowclone reviews a pull request against the standards of its own repository. Code collects the facts and runs the mechanical checks, and the `shadowclone-review` skill does the judgment.
 
 ## Guided review with your agent

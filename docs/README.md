@@ -1,23 +1,38 @@
 # Documentation
 
-Start with the [README](../README.md) to install shadowclone and pick your first skills.
+shadowclone is a control plane for coding agents. It controls what your agents know, what they work on, and where they run. The docs follow those three parts. You can read them on GitHub or at [docs.shadowclone.co](https://docs.shadowclone.co).
 
-## Guides
+## Start here
 
-- [Projects](guides/projects.md) connects a lead and a worker on this machine.
+- [What is shadowclone](overview.md): the control plane, its three parts, what it is not, and who it is for.
+- [Why I built shadowclone](motivation.md): the problem and how the product grew.
+- [Quick start](../README.md#quick-start): paste one line into your agent, and it sets up shadowclone in about 5 minutes.
+
+## What they know
+
 - [Agent builds](guides/agent-builds.md): pick skills and a build scope.
 - [Learning](guides/learning.md): run deep or background learning, or record a rule.
 - [Skill maintenance](guides/skills.md): review updates and conflicts, and undo a change.
 - [Repository setup](guides/repositories.md): share checks and skills with a repository.
 - [Pi setup](guides/pi.md): use Pi models, including local models.
 - [OpenCode setup](guides/opencode.md): use shadowclone with OpenCode 1.x and 2.x.
+
+## What they work on
+
+- [Projects](guides/projects.md): share one piece of work between a lead and its workers in any agent.
+
+## Where they run
+
 - [Delegated work](guides/delegated-work.md): take a change to a verified merge.
-- [Actions bot](guides/actions-bot.md): set up a GitHub bot on a provider API key.
-- [Hub](guides/hub.md): reach your clones from the Claude app or any MCP client.
 - [Clones](guides/clones.md): run Claude Code or Codex as you on a machine that you own, with your own subscription.
+- [Actions bot](guides/actions-bot.md): set up a GitHub bot on a provider API key.
 - [Reviews](guides/reviews.md): follow a guided review, or review a PR locally or in the cloud.
-- [MCP server](guides/mcp.md): give a connected agent the shadowclone tools.
+- [Hub](guides/hub.md): reach your clones from the Claude app or any MCP client.
+
+## Reference
+
 - [Command reference](guides/commands.md): find every command.
+- [MCP server](guides/mcp.md): give a connected agent the shadowclone tools.
 - [Enterprise controls](guides/enterprise.md): set scope and managed policy.
 - [Comparison](guides/comparison.md): compare shadowclone with related tools.
 
@@ -28,7 +43,6 @@ Start with the [README](../README.md) to install shadowclone and pick your first
 
 ## Understand and contribute
 
-- [Motivation](motivation.md): why the project exists.
 - [Architecture](architecture/README.md): packages, dependencies, data flow, and trust boundaries.
 - [Design records](design/README.md): the decisions behind current behavior.
 - [Design prototype](../prototype/README.md): a clickable prototype of the local pages, with synthetic data.

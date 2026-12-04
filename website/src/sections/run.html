@@ -1,0 +1,53 @@
+        <section class="section" id="run" aria-labelledby="run-label">
+          <h2 id="run-label">Where they run</h2>
+          <p class="headline">Run your agents where the work is</p>
+          <p class="lead">The same skills go with each run: on this machine, in a container, on GitHub, and in reviews. You check and answer from your phone.</p>
+          <ul class="project-list feature-grid">
+            <li>
+              <article class="project-card">
+                <h3 class="project-card-name">On this machine</h3>
+                <p>The lead starts workers in tmux or in the background. One list shows what needs you: decisions in plans, questions from your clones, and finished clone pull requests.</p>
+              </article>
+            </li>
+            <li>
+              <article class="project-card">
+                <h3 class="project-card-name">In a clone, while you are away</h3>
+                <p>Tell your agent "start a clone to fix the flaky date parser test". Claude Code or Codex works as you, with your skills, on your Claude or ChatGPT plan or a key.</p>
+                <p>Each clone runs in a fresh Docker container on a machine that you own. It stops when its draft pull request has green CI.</p>
+              </article>
+            </li>
+            <li>
+              <article class="project-card">
+                <h3 class="project-card-name">On GitHub, for your team</h3>
+                <p>The Actions bot runs your selected skills in GitHub Actions on one provider API key. Anyone with write access can tag it. You decide when to merge.</p>
+                <p>The bot reads your API key from a GitHub environment, and shadowclone never sees it.</p>
+              </article>
+            </li>
+            <li>
+              <article class="project-card">
+                <h3 class="project-card-name">In reviews</h3>
+                <p>Review a pull request on your machine with <code>shadowclone review 123</code>. Follow a guided review, and form your own view before you see the agent's findings.</p>
+                <p>Or comment <code>@&lt;bot&gt; review</code> on GitHub.</p>
+              </article>
+            </li>
+            <li>
+              <article class="project-card">
+                <h3 class="project-card-name">On your phone</h3>
+                <p>The hub puts your clones and projects behind Tailscale Funnel as an MCP connector. Ask Claude on your phone what your clones are doing, and answer their questions there.</p>
+              </article>
+            </li>
+          </ul>
+          <figure class="terminal">
+            <pre><code>$ shadowclone clone start --repo you/app "fix the flaky date parser test"
+Queued clone k3x9m2qa for you/app: fix the flaky date parser test
+$ shadowclone clone list
+k3x9m2qa done you/app shadowclone/k3x9m2qa #43 2026-10-18T14:02:11Z fix the flaky date parser test</code></pre>
+            <figcaption>Start a clone, then check it. This one finished with pull request #43.</figcaption>
+          </figure>
+          <p class="more">
+            <a href="https://docs.shadowclone.co/guides/clones/">Clones guide</a>
+            <a href="https://docs.shadowclone.co/guides/actions-bot/">Actions bot guide</a>
+            <a href="https://docs.shadowclone.co/guides/reviews/">Reviews guide</a>
+            <a href="https://docs.shadowclone.co/guides/hub/">Hub guide</a>
+          </p>
+        </section>

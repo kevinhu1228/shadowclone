@@ -2,13 +2,13 @@ import path from "node:path";
 
 const mainSectionsInPageOrder = [
   "hero",
+  "problem",
+  "plane",
+  "know",
+  "work",
+  "run",
   "start",
-  "skills",
-  "projects",
-  "clones",
-  "reviews",
   "results",
-  "compare",
   "privacy",
 ] as const;
 

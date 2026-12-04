@@ -5,6 +5,7 @@ import { mountSky } from "./sky.js";
 import { showToast } from "./toast.js";
 import { editor } from "./state.js";
 import { renderHome } from "./views/home.js";
+import { renderOverview } from "./views/overview.js";
 import { renderPlan } from "./views/plan.js";
 import { renderProject } from "./views/project.js";
 import { renderSettings } from "./views/settings.js";
@@ -17,7 +18,8 @@ function renderRoute() {
   if (view === "project") return renderProject({ projectId: first, view: second });
   if (view === "plan") return renderPlan({ tab: second === "agent" ? "agent" : "you" });
   if (view === "settings") return renderSettings({ sectionId: first });
-  return renderHome();
+  if (view === "projects") return renderHome();
+  return renderOverview();
 }
 
 function focusEditor() {

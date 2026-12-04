@@ -1,5 +1,7 @@
 # Hub
 
+This guide is part of [where your agents run](../overview.md#where-they-run).
+
 The hub lets you check, start, steer, and answer your clones from the Claude app on your phone, or from any MCP client. It is an MCP server on a machine that stays on, behind Tailscale Funnel. It needs no domain and no shadowclone account.
 
 ```text

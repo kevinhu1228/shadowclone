@@ -1,7 +1,7 @@
 {
   "name": "shadowclone",
   "version": "0.0.62",
-  "description": "Teach one agent, and every agent knows: shared skills and projects for Claude Code, Codex, Cursor, and more.",
+  "description": "A control plane for coding agents: shared skills, learning, projects, and clones for Claude Code, Codex, Cursor, Pi, Antigravity, and OpenCode.",
   "author": {
     "name": "shadowclone",
     "url": "https://shadowclone.co"
@@ -19,8 +19,8 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "shadowclone",
-    "shortDescription": "Set up portable skills for your coding agents",
-    "longDescription": "Set up shadowclone locally, choose consent settings, build a skill constellation, and keep guidance synchronized across supported coding agents.",
+    "shortDescription": "A control plane for your coding agents",
+    "longDescription": "Set up shadowclone locally with explicit consent. It keeps one set of skills current in every coding agent that you use, shares projects between them, and starts clones when you ask.",
     "developerName": "shadowclone",
     "category": "Developer Tools",
     "capabilities": [

@@ -1,6 +1,6 @@
 # Working on shadowclone
 
-shadowclone maintains portable coding-agent skills from consented sessions and memory. It delivers skills and small native instruction sections.
+shadowclone is a control plane for coding agents. It controls what agents know: skills and small native instruction sections, learned from consented sessions and memory. It also controls what they work on (projects) and where they run (workers, clones, the Actions bot, and the hub).
 
 Follow `CONTRIBUTING.md` when you edit code or prose. Read `.claude/skills/data-handling/SKILL.md` before you change capture, storage, model access, or user actions. Read `.claude/skills/ui-design/SKILL.md` before you change a page that a person sees. Read a package `AGENTS.md` before you change that package.
 
@@ -10,6 +10,7 @@ Follow `CONTRIBUTING.md` when you edit code or prose. Read `.claude/skills/data-
 - `skills/`, `preferences/`, `plugins/`: bundled content that installers find at the root.
 - `evals/`, `tooling/`: private workspaces for evaluations and repository checks.
 - `website/`: the shadowclone.co site. Netlify builds it from `netlify.toml`. It takes its look from `packages/design`.
+- `docs-site/`: the docs.shadowclone.co site. It builds the pages in `docs/` with Astro Starlight, and Netlify builds it from `docs-site/netlify.toml`.
 - `prototype/`: the clickable design prototype, built from the same design library.
 
 ## Package rules

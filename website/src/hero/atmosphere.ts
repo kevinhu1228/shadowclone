@@ -1,18 +1,4 @@
-import { BufferAttribute, BufferGeometry, Group, LineBasicMaterial, LineLoop, Points, PointsMaterial } from "three";
-
-export function orbitPath(radius: number): LineLoop {
-  const segments = 120;
-  const positions = new Float32Array(segments * 3);
-  for (let index = 0; index < segments; index += 1) {
-    const angle = (index / segments) * Math.PI * 2;
-    positions.set([Math.cos(angle) * radius, -0.05, Math.sin(angle) * radius], index * 3);
-  }
-  const geometry = new BufferGeometry();
-  geometry.setAttribute("position", new BufferAttribute(positions, 3));
-  const ring = new LineLoop(geometry, new LineBasicMaterial({ color: 0x9a7bff, transparent: true, opacity: 0.6, depthWrite: false }));
-  ring.renderOrder = -1;
-  return ring;
-}
+import { BufferAttribute, BufferGeometry, Group, Points, PointsMaterial } from "three";
 
 export function driftField(options: { readonly count: number; readonly spread: number }): Group {
   const positions = new Float32Array(options.count * 3);

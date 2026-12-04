@@ -7,7 +7,8 @@
     "packages/*",
     "evals",
     "tooling",
-    "website"
+    "website",
+    "docs-site"
   ],
   "scripts": {
     "start": "bun run packages/cli/src/main.ts",

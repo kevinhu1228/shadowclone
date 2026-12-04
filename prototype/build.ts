@@ -44,14 +44,14 @@ const pageReplacements = [
   { name: "head", pattern: /<\/head>/, replacement: `    ${prototypeHead}\n  </head>` },
   {
     name: "brand link",
-    pattern: /<a class="brand" href="\/projects">/,
+    pattern: /<a class="brand" href="\/overview">/,
     replacement: '<a class="brand" href="/#/">',
   },
   {
     name: "section links",
     pattern: /<nav aria-label="Sections">.*?<\/nav>/s,
     replacement:
-      '<nav class="prototype-nav" aria-label="Sections"><a href="/#/">Projects</a><a href="/skills/" aria-current="page">Skills</a><a href="/#/settings/agents">Settings</a></nav>',
+      '<nav class="prototype-nav" aria-label="Sections"><a href="/#/">Overview</a><a href="/skills/" aria-current="page">Skills</a><a href="/#/projects">Projects</a><a href="/#/settings/agents">Settings</a></nav>',
   },
   { name: "page title", pattern: /<h1 id="page-title">[^<]*<\/h1>/, replacement: '<h1 id="page-title">Skills</h1>' },
   {

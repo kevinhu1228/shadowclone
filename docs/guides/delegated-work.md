@@ -1,5 +1,7 @@
 # Delegated work
 
+This guide is part of [where your agents run](../overview.md#where-they-run).
+
 The `shadowclone-work` skill takes a request, an issue, or a pull request to a verified merge. It works in your Claude Code or Codex session, with the permissions of that agent. The [Actions bot](actions-bot.md) follows the same skill.
 
 ## Equip and invoke

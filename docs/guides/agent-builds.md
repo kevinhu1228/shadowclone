@@ -1,5 +1,7 @@
 # Agent builds
 
+This guide is part of [what your agents know](../overview.md#what-they-know).
+
 An Agent build is the set of workflow skills that your agents load. You pick the skills on a browser skill map, and shadowclone installs them.
 
 ```bash

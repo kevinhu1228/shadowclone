@@ -61,6 +61,10 @@ When the user equipped a build and `init` is done:
 5. Tell the user the number of rules learned, the skills that are active, and each step that failed or that you skipped.
 6. If learning stopped at its setup budget and background learning is off, tell the user that `shadowclone learn --deep` continues it for up to 5 minutes.
 7. Tell the user to restart each open coding-agent session. This loads the plugin, the MCP server, and the native guidance.
+8. Tell the user one next step for each part of shadowclone:
+   - What they know: correct an agent once, and the correction reaches the others.
+   - What they work on: ask an agent to "start a project for this".
+   - Where they run: ask an agent to "set up shadowclone clones for this repository".
 
 Do not turn on a source, call a model, read sessions, or publish files without the matching consent. Keep command output that holds local paths or user content out of shared artifacts.
 

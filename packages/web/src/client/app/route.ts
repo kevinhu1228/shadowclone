@@ -1,5 +1,6 @@
 export type ProjectView = "overview" | "plans" | "board" | "sessions" | "knowledge";
 export type Route =
+  | { readonly kind: "overview" }
   | { readonly kind: "home" }
   | { readonly kind: "project"; readonly id: string; readonly view: ProjectView }
   | {
@@ -12,12 +13,15 @@ export type Route =
 
 const views: readonly ProjectView[] = ["overview", "plans", "board", "sessions", "knowledge"];
 
+export const overviewPath = "/overview";
+
 function isView(value: string | null): value is ProjectView {
   return views.some((view) => view === value);
 }
 
-export function currentRoute(search: string): Route {
-  const parameters = new URLSearchParams(search);
+export function currentRoute(options: { readonly pathname: string; readonly search: string }): Route {
+  if (options.pathname === overviewPath) return { kind: "overview" };
+  const parameters = new URLSearchParams(options.search);
   const settings = parameters.get("settings");
   if (settings) return { kind: "settings", section: settings };
   const id = parameters.get("id");

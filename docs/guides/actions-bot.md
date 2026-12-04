@@ -1,5 +1,7 @@
 # GitHub Actions bot
 
+This guide is part of [where your agents run](../overview.md#where-they-run).
+
 An Actions bot is a coding agent that runs in GitHub Actions on your repository, with your engineering skills. People with write access tag it on issues and pull requests. It works on issues, answers tags, and reviews pull requests. You merge. Live installation qualification is pending.
 
 The bot is a **machine account**: a GitHub account that you create and name, such as `octo-shadow`. GitHub allows one free machine account for each person. The bot runs on one provider API key that you add on GitHub.

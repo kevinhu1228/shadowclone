@@ -1,4 +1,4 @@
-import { liveTimeline, stillTimeline } from "./timeline";
+import { liveFrame, stillFrame } from "./frame";
 
 function webglAvailable(): boolean {
   const probe = document.createElement("canvas");
@@ -6,33 +6,42 @@ function webglAvailable(): boolean {
 }
 
 async function fontsReady(): Promise<void> {
-  await Promise.all([document.fonts.load("400 64px Anton"), document.fonts.load("600 26px 'IBM Plex Mono'")]).catch(() => []);
+  await Promise.all([document.fonts.load("400 16px Anton"), document.fonts.load("600 12px 'IBM Plex Mono'")]).catch(() => []);
 }
 
 export async function mountHero(): Promise<void> {
   const stage = document.querySelector<HTMLElement>("[data-hero-stage]");
   const canvas = stage?.querySelector("canvas");
-  if (!stage || !(canvas instanceof HTMLCanvasElement) || !webglAvailable()) return;
+  const layer = stage?.querySelector<HTMLElement>("[data-hero-labels]");
+  if (!stage || !layer || !(canvas instanceof HTMLCanvasElement) || !webglAvailable()) return;
   await fontsReady();
-  const { createHeroScene } = await import("./scene");
+  const [{ createHeroScene }, { mountLabels }] = await Promise.all([import("./scene"), import("./labels")]);
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const narrow = window.innerWidth < 700;
   const scene = createHeroScene({ canvas, pixelRatio: Math.min(window.devicePixelRatio, narrow ? 1.5 : 2) });
+  const labels = mountLabels({ layer, caption: stage.querySelector<HTMLElement>("[data-hero-caption]") });
   const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
   let visible = true;
   let frame = 0;
   let last = performance.now();
   let clock = 0;
+  const drawStill = () => {
+    const still = stillFrame();
+    labels.update({ frame: still, points: scene.render({ frame: still, pointerX: 0, pointerY: 0 }) });
+  };
   const size = () => scene.resize({ width: stage.clientWidth, height: stage.clientHeight });
-  new ResizeObserver(size).observe(stage);
   size();
   stage.dataset.ready = "true";
   if (reduced) {
-    scene.render({ timeline: stillTimeline(), pointerX: 0, pointerY: 0 });
-    new ResizeObserver(() => scene.render({ timeline: stillTimeline(), pointerX: 0, pointerY: 0 })).observe(stage);
+    drawStill();
+    new ResizeObserver(() => {
+      size();
+      drawStill();
+    }).observe(stage);
     return;
   }
+  new ResizeObserver(size).observe(stage);
   if (fine)
     window.addEventListener("pointermove", (event) => {
       pointer.targetX = (event.clientX / window.innerWidth) * 2 - 1;
@@ -45,7 +54,8 @@ export async function mountHero(): Promise<void> {
     const ease = 1 - Math.exp(-5 * seconds);
     pointer.x += (pointer.targetX - pointer.x) * ease;
     pointer.y += (pointer.targetY - pointer.y) * ease;
-    scene.render({ timeline: liveTimeline(clock), pointerX: pointer.x, pointerY: pointer.y });
+    const current = liveFrame(clock);
+    labels.update({ frame: current, points: scene.render({ frame: current, pointerX: pointer.x, pointerY: pointer.y }) });
     frame = visible && !document.hidden ? requestAnimationFrame(tick) : 0;
   };
   const resume = () => {

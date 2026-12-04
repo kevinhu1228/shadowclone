@@ -38,6 +38,7 @@ Put text on paper in dark ink, and text on the dark page in paper or white. Do n
 - DM Serif Display only inside cut-out titles.
 - Every page loads fonts from its own origin or embeds them. The licenses sit next to the files as `OFL-<font>.txt`.
 - Page titles (`h1`) become ransom-note letters through `watchHeadings`. Keep titles short, because each letter is a block.
+- The website hero title is plain display text. A long title in ransom-note letters is hard to read.
 
 ## Components
 
@@ -57,7 +58,7 @@ Put text on paper in dark ink, and text on the dark page in paper or white. Do n
 ## Layout
 
 - Page width 1120px, with 32px side padding. The skill tree page is 1240px.
-- One bar: the mark, then Projects, Skills, and Settings, with the current one as a white slanted tab.
+- One bar: the mark, then Overview, Skills, Projects, and Settings, with the current one as a white slanted tab. The mark opens the Overview.
 - Check every view at 390px wide. Nothing scrolls sideways. Grid columns use `minmax(0, 1fr)`, and long paths wrap.
 - Keep the grain, the dots, and the vignette behind the content. Never put a texture over text.
 

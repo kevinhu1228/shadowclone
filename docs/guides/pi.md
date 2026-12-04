@@ -1,5 +1,7 @@
 # Pi setup
 
+This guide is part of [what your agents know](../overview.md#what-they-know).
+
 Configure a model in Pi, then keep coding in Pi. shadowclone supplies skills, native guidance, and consented learning. Pi owns the coding loop, tools, endpoints, credentials, and provider extensions, so shadowclone works with any model that you configure in Pi, including local models.
 
 The integration uses `@earendil-works/pi-coding-agent` 1.0.0 and needs its `agent_settled` event and `modelRegistry.streamSimple` extension API. The [provider design record](../design/003-provider-expansion.md#qualification-results) lists the checks.

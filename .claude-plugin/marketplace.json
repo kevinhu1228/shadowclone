@@ -9,7 +9,7 @@
       "name": "shadowclone",
       "source": "./plugins/shadowclone",
       "strict": true,
-      "description": "Teach one agent, and every agent knows: shared skills and projects for Claude Code, Codex, Cursor, and more"
+      "description": "A control plane for coding agents: shared skills, learning, projects, and clones for Claude Code, Codex, Cursor, Pi, Antigravity, and OpenCode"
     }
   ]
 }

@@ -1,129 +1,111 @@
-import {
-  AmbientLight,
-  BufferGeometry,
-  CanvasTexture,
-  DirectionalLight,
-  Group,
-  Line,
-  LineBasicMaterial,
-  Mesh,
-  MeshBasicMaterial,
-  PerspectiveCamera,
-  PlaneGeometry,
-  Quaternion,
-  Scene,
-  SRGBColorSpace,
-  Vector3,
-  WebGLRenderer,
-} from "three";
-import { agents, cardAspect, cardCanvas, sharedSkills } from "./cards";
-import { driftField, orbitPath } from "./atmosphere";
-import { skillCrystal } from "./crystal";
-import { pulseProgress, type Timeline } from "./timeline";
+import { AmbientLight, BufferGeometry, Group, Line, LineBasicMaterial, Mesh, MeshBasicMaterial, PerspectiveCamera, PlaneGeometry, Scene, Vector3, WebGLRenderer } from "three";
+import { driftField } from "./atmosphere";
+import type { Frame } from "./frame";
+import { type Slab, makePosts, makeSlab } from "./slabs";
+import { type Chip, chips, type Layer, layerHeights } from "./story";
 
-type Card = {
-  readonly group: Group;
-  readonly face: MeshBasicMaterial;
-  readonly textures: readonly CanvasTexture[];
-  readonly beam: Line;
-  readonly pulse: Mesh;
-  readonly angle: number;
-};
-
-const ringTilt = (17 * Math.PI) / 180;
-const ringRadius = 3.9;
-const cardHeight = 1.8;
-const fieldOfView = 36;
-const ringHalfWidth = ringRadius + (cardHeight * cardAspect) / 2;
-
-function texture(canvas: HTMLCanvasElement): CanvasTexture {
-  const map = new CanvasTexture(canvas);
-  map.colorSpace = SRGBColorSpace;
-  map.anisotropy = 4;
-  return map;
-}
-
-function makeCard(options: { readonly agent: string; readonly index: number }): Card {
-  const textures = [null, 0, 1, 2].map((lit) => texture(cardCanvas({ agent: options.agent, lit })));
-  const face = new MeshBasicMaterial({ map: textures[0], transparent: true });
-  const plane = new PlaneGeometry(cardHeight * cardAspect, cardHeight);
-  const shadow = new Mesh(plane, new MeshBasicMaterial({ color: 0x4b2fb0, transparent: true }));
-  shadow.position.set(0.09, -0.09, -0.02);
-  const group = new Group();
-  group.add(shadow, new Mesh(plane, face));
-  const beam = new Line(
-    new BufferGeometry().setFromPoints([new Vector3(), new Vector3()]),
-    new LineBasicMaterial({ color: 0x9a7bff, transparent: true, opacity: 0.55, depthWrite: false }),
-  );
-  beam.renderOrder = -1;
-  const pulse = new Mesh(new PlaneGeometry(0.28, 0.28), new MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false }));
-  pulse.renderOrder = -1;
-  return { group, face, textures, beam, pulse, angle: (options.index / agents.length) * Math.PI * 2 };
-}
+export type ScreenPoint = { readonly x: number; readonly y: number; readonly visible: boolean };
 
 export type HeroScene = {
-  readonly render: (options: { readonly timeline: Timeline; readonly pointerX: number; readonly pointerY: number }) => void;
+  readonly render: (options: { readonly frame: Frame; readonly pointerX: number; readonly pointerY: number }) => ReadonlyMap<string, ScreenPoint>;
   readonly resize: (options: { readonly width: number; readonly height: number }) => void;
   readonly dispose: () => void;
 };
+
+type Spark = { readonly dot: Mesh; readonly trail: Line };
+
+const fieldOfView = 34;
+const elevation = (25 * Math.PI) / 180;
+const baseYaw = -0.3;
+const halfWidth = 4.55;
+const compactHalfWidth = 4.45;
+const compactWidth = 520;
+const halfHeight = 4.1;
+const lift = 0.14;
+const sparkCount = 8;
+const layers: readonly Layer[] = ["agents", "know", "work", "run"];
+
+function makeSpark(): Spark {
+  const dot = new Mesh(new PlaneGeometry(0.2, 0.2), new MeshBasicMaterial({ color: 0xffffff, transparent: true, depthTest: false }));
+  dot.renderOrder = 5;
+  const trail = new Line(
+    new BufferGeometry().setFromPoints([new Vector3(), new Vector3()]),
+    new LineBasicMaterial({ color: 0xb6a2ee, transparent: true, opacity: 0.85, depthTest: false }),
+  );
+  trail.renderOrder = 4;
+  return { dot, trail };
+}
+
+function anchorOf(options: { readonly chip: Chip; readonly frame: Frame; readonly target: Vector3 }): Vector3 {
+  const height = layerHeights[options.chip.layer] + lift * options.frame.focus(options.chip.layer) + 0.06;
+  return options.target.set(options.chip.x, height, options.chip.z);
+}
 
 export function createHeroScene(options: { readonly canvas: HTMLCanvasElement; readonly pixelRatio: number }): HeroScene {
   const renderer = new WebGLRenderer({ canvas: options.canvas, antialias: true, alpha: true, powerPreference: "low-power" });
   renderer.setPixelRatio(options.pixelRatio);
   const scene = new Scene();
   const camera = new PerspectiveCamera(fieldOfView, 1, 0.1, 80);
-  camera.position.set(0, 3.6, 10.5);
-  camera.lookAt(0, 0, 0);
-  scene.add(new AmbientLight(0xffffff, 1.1));
-  const light = new DirectionalLight(0xffffff, 2.4);
-  light.position.set(3, 5, 6);
-  scene.add(light);
+  scene.add(new AmbientLight(0xffffff, 1));
   const tilt = new Group();
-  tilt.rotation.z = ringTilt;
   scene.add(tilt);
   const world = new Group();
   tilt.add(world);
-  const drift = driftField({ count: 140, spread: 6.5 });
+  const drift = driftField({ count: 120, spread: 7 });
   scene.add(drift);
-  world.add(orbitPath(ringRadius));
-  const crystal = skillCrystal();
-  world.add(crystal);
-  const cards = agents.map((agent, index) => makeCard({ agent, index }));
-  for (const card of cards) world.add(card.beam, card.pulse, card.group);
-  const position = new Vector3();
-  const facing = new Quaternion();
-  const worldTurn = new Quaternion();
+  const slabs: readonly Slab[] = layers.map((layer) => makeSlab(layer));
+  for (const slab of slabs) world.add(slab.group);
+  world.add(makePosts());
+  const sparks = Array.from({ length: sparkCount }, makeSpark);
+  for (const spark of sparks) world.add(spark.trail, spark.dot);
+  const byId = new Map(chips.map((chip) => [chip.id, chip]));
+  const from = new Vector3();
+  const to = new Vector3();
+  const point = new Vector3();
+  let yaw = baseYaw;
 
-  function render(frame: { readonly timeline: Timeline; readonly pointerX: number; readonly pointerY: number }): void {
-    const { timeline } = frame;
-    world.rotation.y = timeline.spin + frame.pointerX * 0.28;
-    tilt.rotation.x = frame.pointerY * 0.1;
-    drift.rotation.y = timeline.seconds * 0.03 + frame.pointerX * 0.12;
-    crystal.rotation.set(timeline.seconds * 0.21, timeline.seconds * 0.34, 0);
-    crystal.scale.setScalar((0.9 + 0.1 * timeline.intro(0)) * (1 + 0.06 * timeline.beat));
-    world.updateMatrixWorld();
-    world.getWorldQuaternion(worldTurn);
-    facing.copy(worldTurn).invert().multiply(camera.quaternion);
-    cards.forEach((card, index) => {
-      const arrive = timeline.intro(index + 1);
-      const radius = ringRadius * arrive;
-      position.set(Math.cos(card.angle) * radius, Math.sin(timeline.seconds * 0.7 + index) * 0.16, Math.sin(card.angle) * radius);
-      card.group.position.copy(position);
-      card.group.scale.setScalar(0.62 + 0.38 * arrive + 0.05 * timeline.glow(index));
-      card.group.quaternion.copy(facing);
-      card.group.rotateZ(index % 2 ? 0.05 : -0.05);
-      card.face.opacity = arrive;
-      const lit = timeline.glow(index) > 0.15 ? (timeline.syncs(index) % sharedSkills.length) + 1 : 0;
-      const map = card.textures[lit] ?? card.textures[0];
-      if (card.face.map !== map) card.face.map = map ?? null;
-      card.beam.geometry.setFromPoints([new Vector3(), position]);
-      const along = pulseProgress({ timeline, index });
-      card.pulse.visible = along !== null;
-      card.pulse.position.copy(position).multiplyScalar(along ?? 0);
-      card.pulse.quaternion.copy(facing);
-      card.pulse.rotateZ(Math.PI / 4);
+  function placeSparks(frame: Frame): void {
+    sparks.forEach((spark, index) => {
+      const pulse = frame.pulses[index];
+      const start = pulse ? byId.get(pulse.from) : undefined;
+      const end = pulse ? byId.get(pulse.to) : undefined;
+      const active = pulse !== undefined && start !== undefined && end !== undefined;
+      spark.dot.visible = active;
+      spark.trail.visible = active;
+      if (!active) return;
+      anchorOf({ chip: start, frame, target: from });
+      anchorOf({ chip: end, frame, target: to });
+      point.copy(from).lerp(to, pulse.progress);
+      spark.dot.position.copy(point);
+      spark.dot.quaternion.copy(world.quaternion).invert().multiply(camera.quaternion);
+      spark.dot.rotateZ(Math.PI / 4);
+      spark.trail.geometry.setFromPoints([from, point]);
     });
+  }
+
+  function project(frame: Frame): ReadonlyMap<string, ScreenPoint> {
+    const width = renderer.domElement.clientWidth;
+    const height = renderer.domElement.clientHeight;
+    const points = new Map<string, ScreenPoint>();
+    for (const chip of chips) {
+      anchorOf({ chip, frame, target: point });
+      point.applyMatrix4(world.matrixWorld).project(camera);
+      points.set(chip.id, { x: ((point.x + 1) / 2) * width, y: ((1 - point.y) / 2) * height, visible: point.z < 1 });
+    }
+    return points;
+  }
+
+  function render(input: { readonly frame: Frame; readonly pointerX: number; readonly pointerY: number }): ReadonlyMap<string, ScreenPoint> {
+    const { frame } = input;
+    world.rotation.y = yaw + Math.sin(frame.seconds * 0.25) * 0.05 + input.pointerX * 0.1;
+    tilt.rotation.x = input.pointerY * 0.04;
+    world.scale.setScalar(0.94 + 0.06 * frame.intro);
+    drift.rotation.y = frame.seconds * 0.02 + input.pointerX * 0.08;
+    for (const slab of slabs) slab.update({ focus: frame.focus(slab.layer), intro: frame.intro, lift });
+    scene.updateMatrixWorld();
+    placeSparks(frame);
     renderer.render(scene, camera);
+    return project(frame);
   }
 
   return {
@@ -131,15 +113,15 @@ export function createHeroScene(options: { readonly canvas: HTMLCanvasElement; r
     resize: (size) => {
       renderer.setSize(size.width, size.height, false);
       camera.aspect = size.width / Math.max(size.height, 1);
-      const halfView = Math.tan(((fieldOfView / 2) * Math.PI) / 180) * Math.min(camera.aspect, 1.6);
-      const distance = Math.max(8.5, (ringHalfWidth / halfView) * 0.98);
-      camera.position.set(0, distance * 0.34, distance);
-      camera.lookAt(0, -0.2, 0);
+      const compact = size.width < compactWidth;
+      yaw = compact ? -0.06 : baseYaw;
+      const tangent = Math.tan(((fieldOfView / 2) * Math.PI) / 180);
+      const width = compact ? compactHalfWidth : halfWidth;
+      const distance = Math.max(halfHeight / tangent, width / (tangent * camera.aspect)) * 1.04;
+      camera.position.set(0, Math.sin(elevation) * distance, Math.cos(elevation) * distance);
+      camera.lookAt(0, -0.25, 0);
       camera.updateProjectionMatrix();
     },
-    dispose: () => {
-      for (const card of cards) for (const map of card.textures) map.dispose();
-      renderer.dispose();
-    },
+    dispose: () => renderer.dispose(),
   };
 }

@@ -1,7 +1,13 @@
 import { cp, mkdir } from "node:fs/promises";
 import path from "node:path";
 
-const productScreenshots = ["projects-home.jpg", "project-plan.jpg", "project-board.jpg", "agent-builds.jpg"] as const;
+const productScreenshots = [
+  "control-plane.jpg",
+  "shadowclone-banner.jpg",
+  "project-plan.jpg",
+  "project-board.jpg",
+  "agent-builds.jpg",
+] as const;
 
 export async function copyStaticFiles(options: {
   readonly rootDirectory: string;
