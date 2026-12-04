@@ -84,7 +84,7 @@ export { skillPublication } from "./publication";
 
 export { registerWorkingRepository, type RepositoryDelivery } from "./registerRepository";
 
-export { publishSkillResources } from "./resources";
+export { publishSkillResources, skillResourceChanges } from "./resources";
 
 export { publishEnvironmentRevision } from "./revision";
 

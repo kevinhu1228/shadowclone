@@ -3,7 +3,7 @@ import type { FileUpdate } from "@shadowclone/changes";
 import {
   type EnvironmentArtifact,
   type EnvironmentState,
-  publishSkillResources,
+  skillResourceChanges,
 } from "@shadowclone/environment";
 import { fingerprint, readLocalFile, seedSkillsDirectory } from "@shadowclone/core";
 import { parseSkillDocument, isBundledVersion, loadSeedLibrary } from "@shadowclone/skills";
@@ -115,13 +115,19 @@ export async function syncBuildSkills(options: {
       }
 
       const packagedText = await Bun.file(path.join(packagedDirectory, entryId, "SKILL.md")).text();
-      const resources = await publishSkillResources({
+      const resources = await skillResourceChanges({
         source: path.join(packagedDirectory, entryId),
         destinations: copies.map((artifact) => artifact.filePath),
         state: { ...options.state, artifacts },
         scope: build.id,
         name: entryId,
       });
+
+      if (resources.conflicts.length > 0) {
+        kept.push(...resources.conflicts.map((filePath) => ({ name: entryId, filePath })));
+
+        continue;
+      }
       const entryUpdates = [
         ...files
           .filter((file) => file.artifact.kind === "skill" && file.text !== packagedText)

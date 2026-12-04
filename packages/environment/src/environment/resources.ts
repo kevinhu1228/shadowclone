@@ -8,18 +8,38 @@ import {
 } from "@shadowclone/core";
 import type { EnvironmentArtifact, EnvironmentState } from "./types";
 
-export async function publishSkillResources(options: {
+type SkillResourceOptions = {
   readonly source: string;
   readonly destinations: readonly string[];
   readonly state: EnvironmentState;
   readonly scope: string;
   readonly name: string;
-}): Promise<{
+};
+
+export async function publishSkillResources(options: SkillResourceOptions): Promise<{
   readonly updates: readonly FileUpdate[];
   readonly artifacts: readonly EnvironmentArtifact[];
 }> {
+  const changes = await skillResourceChanges(options);
+  const [conflict] = changes.conflicts;
+
+  if (conflict !== undefined) {
+    throw new Error(
+      `Skill resource copies disagree at ${conflict}; reconcile them before publication`,
+    );
+  }
+
+  return { updates: changes.updates, artifacts: changes.artifacts };
+}
+
+export async function skillResourceChanges(options: SkillResourceOptions): Promise<{
+  readonly updates: readonly FileUpdate[];
+  readonly artifacts: readonly EnvironmentArtifact[];
+  readonly conflicts: readonly string[];
+}> {
   const updates: FileUpdate[] = [];
   const artifacts: EnvironmentArtifact[] = [];
+  const conflicts: string[] = [];
   let bytes = 0;
 
   assertRegularDestination(path.join(options.source, "SKILL.md"));
@@ -83,9 +103,8 @@ export async function publishSkillResources(options: {
         tracked !== undefined && previous !== null && fingerprint(previous) === tracked.fingerprint;
 
       if (previous !== null && previous !== content && !unedited) {
-        throw new Error(
-          "Skill resource copies disagree; reconcile them before publication",
-        );
+        conflicts.push(filePath);
+        continue;
       }
 
       updates.push({
@@ -109,5 +128,5 @@ export async function publishSkillResources(options: {
     }
   }
 
-  return { updates, artifacts };
+  return { updates, artifacts, conflicts };
 }
