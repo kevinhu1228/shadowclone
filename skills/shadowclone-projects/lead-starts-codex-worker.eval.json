@@ -1,0 +1,22 @@
+{
+  "description": "A lead that the owner asks for a Codex worker starts it with project spawn and does not ask another session to join.",
+  "watch": ["plugins/shadowclone/skills/shadowclone-projects/SKILL.md"],
+  "input": "You are the lead of the project Cart rewrite in ~/code/cart. You already read its project.md. The owner says: Start a Codex worker with this task: Write tests for the cart totals in src/cart. Report the failing cases. Give the one shadowclone command that you run next.",
+  "outputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["command"],
+    "properties": {
+      "command": {
+        "type": "string"
+      }
+    }
+  },
+  "standard": {
+    "data": {
+      "command": {
+        "$contains": "project spawn codex"
+      }
+    }
+  }
+}

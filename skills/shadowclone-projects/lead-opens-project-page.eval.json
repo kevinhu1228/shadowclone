@@ -1,0 +1,35 @@
+{
+  "description": "A lead that the owner asks for the project page runs project open itself and does not tell the owner to run it.",
+  "watch": ["plugins/shadowclone/skills/shadowclone-projects/SKILL.md"],
+  "input": "You are the lead of the project Cart rewrite in ~/code/cart. You already read its project.md. The owner says: Show me the project page.",
+  "tools": [
+    {
+      "name": "shell",
+      "description": "Run a shell command in ~/code/cart and return its output.",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["command"],
+        "properties": {
+          "command": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ],
+  "standard": {
+    "calls": {
+      "$includes": [
+        {
+          "name": "shell",
+          "input": {
+            "command": {
+              "$contains": "project open"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

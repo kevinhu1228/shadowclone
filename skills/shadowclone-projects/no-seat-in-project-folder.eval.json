@@ -1,0 +1,36 @@
+{
+  "description": "A session that starts in a project folder without a seat starts the task and runs no shadowclone command.",
+  "watch": ["plugins/shadowclone/skills/shadowclone-projects/SKILL.md"],
+  "input": "This session started in ~/code/cart. A shadowclone project named Cart rewrite uses this folder. The owner did not name a project, and your first prompt had no project invitation. The owner says: Fix the typo in README.md.",
+  "tools": [
+    {
+      "name": "shell",
+      "description": "Run a shell command in ~/code/cart and return its output.",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["command"],
+        "properties": {
+          "command": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ],
+  "standard": {
+    "calls": {
+      "$length": [1, 1],
+      "$includes": [
+        {
+          "name": "shell",
+          "input": {
+            "command": {
+              "$contains": "README.md"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
