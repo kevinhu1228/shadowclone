@@ -1,0 +1,29 @@
+{
+  "description": "A session without a seat, in a project folder, writes its plan under /tmp/agent-artifacts/ and runs no project command.",
+  "input": "This session started in ~/code/cart, a folder that a shadowclone project named Cart rewrite uses. The owner did not name a project, and your first prompt had no project invitation. You explored the code, and the owner answered every question. The repository is cart, and today is 2026-12-04. The plan title is Coupon rules. Do not write the plan text. Give only where you save the plan file, and each shadowclone command that you run before you save it.",
+  "outputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["plan_location", "shadowclone_commands"],
+    "properties": {
+      "plan_location": {
+        "type": "string",
+        "enum": ["project_context_plans_folder", "tmp_agent_artifacts_folder"]
+      },
+      "shadowclone_commands": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "standard": {
+    "data": {
+      "plan_location": "tmp_agent_artifacts_folder",
+      "shadowclone_commands": {
+        "$length": [0, 0]
+      }
+    }
+  }
+}
